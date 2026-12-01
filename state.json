@@ -1,6 +1,7 @@
 {
  "seen": {
   "anikoto": [
+   "https://anikototv.bz/watch/bang-dream-girls-band-party-pico-fever-0eea0#10",
    "https://anikototv.bz/watch/battle-b-daman-fire-spirits-b5eb5#51",
    "https://anikototv.bz/watch/mahou-shoujo-ikusei-keikaku-restart-4afdc#9",
    "https://anikototv.bz/watch/renegade-immortal-ogxqp#169",
@@ -986,8 +987,8 @@
    "https://carateen.tv/watch/sp/1195/98129322",
    "https://carateen.tv/watch/sp/61692496/63266578",
    "https://carateen.tv/watch/sp/61691661/16621256",
-   "https://carateen.tv/watch/sp/61692479/81821121",
    "https://carateen.tv/watch/sp/61692479/24126523",
+   "https://carateen.tv/watch/sp/61692479/81821121",
    "https://carateen.tv/watch/sp/61692479/68851540",
    "https://carateen.tv/watch/sp/61692479/13184778",
    "https://carateen.tv/watch/sp/61692479/83961771",
@@ -4548,6 +4549,7 @@
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
    "yt:video:rTgwZR3T_uo",
+   "yt:video:O8yGjrRzNE4",
    "yt:video:GeIAno6EDJU",
    "yt:video:K5fkVKFmDps",
    "yt:video:vHSHKurR21w",
@@ -4562,7 +4564,6 @@
    "yt:video:J4XZAYdTk-w",
    "yt:video:BbB66gZmwpA",
    "yt:video:vS-SCSomKGE",
-   "yt:video:iFFvlWXFyEA",
    "yt:video:KPezcvpfkto",
    "yt:video:dOHqXKxA8UU",
    "yt:video:wDU27f84hAs",
@@ -5227,6 +5228,7 @@
    "yt:video:pVomLHa4mYU",
    "yt:video:gwJ_WTBfwMA",
    "yt:video:XVHL1tzVXBg",
+   "yt:video:iFFvlWXFyEA",
    "yt:video:lSc0G-IWd8s",
    "yt:video:NuAi_qG4BrI",
    "yt:video:YZziClzI38Y",
@@ -6880,8 +6882,8 @@
    "https://mycima.horse/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d8%b1%d8%b4-%d8%a7%d9%84%d8%b4%d9%8a%d8%b7%d8%a7%d9%86-%d8%ad%d9%84%d9%82%d8%a9-29/",
    "https://mycima.horse/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%a3%d8%b5%d9%8a%d9%84-%d8%ad%d9%84%d9%82%d8%a9-32/",
    "https://mycima.horse/?p=1272219",
-   "https://mycima.horse/?p=1272201",
    "https://mycima.horse/?p=1272203",
+   "https://mycima.horse/?p=1272201",
    "https://mycima.horse/?p=1272205",
    "https://mycima.horse/?p=1272211",
    "https://mycima.house/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b6%d9%84%d8%b9-%d8%ab%d8%a7%d9%84%d8%ab-%d8%ad%d9%84%d9%82%d8%a9-24/",
@@ -23244,8 +23246,8 @@
  },
  "fail": {
   "filecr-mine": 144,
-  "laroza-series": 12,
-  "laroza-movies": 12
+  "laroza-series": 13,
+  "laroza-movies": 13
  },
  "groups": {
   "github-stars": [
@@ -23910,9 +23912,9 @@
    "yt-dlp.yt-dlp"
   ]
  },
- "last_run": "2026-12-01T08:22:34",
+ "last_run": "2026-12-01T08:54:35",
  "last_new": {
-  "youtube": "2026-12-01T08:21:58+03:00",
+  "youtube": "2026-12-01T08:54:11+03:00",
   "filecr-mine": "2026-11-19T05:01:08+03:00",
   "egydead": "2026-11-09T11:16:39+03:00",
   "anime4up": "2026-12-01T08:22:04+03:00",
@@ -23924,7 +23926,7 @@
   "carateen": "2026-11-30T16:47:15+03:00",
   "mycima-series": "2026-11-29T18:51:33+03:00",
   "github-stars": "2026-11-24T12:30:47+03:00",
-  "anikoto": "2026-12-01T08:22:01+03:00",
+  "anikoto": "2026-12-01T08:54:13+03:00",
   "laroza-series": "2026-11-30T20:03:41+03:00",
   "laroza-movies": "2026-11-25T15:55:14+03:00",
   "myworks-anime": "2026-11-29T15:47:57+03:00",
@@ -23975,24 +23977,24 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-01T08:21:58+03:00",
-  "anikoto": "2026-12-01T08:22:01+03:00",
-  "wco": "2026-12-01T08:22:02+03:00",
-  "anime4up": "2026-12-01T08:22:04+03:00",
-  "stardima": "2026-12-01T08:22:11+03:00",
-  "topcinema": "2026-12-01T08:22:13+03:00",
-  "impractical-jokers": "2026-12-01T08:22:14+03:00",
+  "youtube": "2026-12-01T08:54:11+03:00",
+  "anikoto": "2026-12-01T08:54:13+03:00",
+  "wco": "2026-12-01T08:54:16+03:00",
+  "anime4up": "2026-12-01T08:54:17+03:00",
+  "stardima": "2026-12-01T08:54:27+03:00",
+  "topcinema": "2026-12-01T08:54:29+03:00",
+  "impractical-jokers": "2026-12-01T08:54:30+03:00",
   "filecr-mine": "2026-11-20T11:45:19+03:00",
   "laroza-series": "2026-11-30T20:03:41+03:00",
   "laroza-movies": "2026-11-30T20:03:43+03:00",
-  "fitgirl": "2026-12-01T08:22:20+03:00",
-  "github-stars": "2026-12-01T08:22:22+03:00",
+  "fitgirl": "2026-12-01T08:54:34+03:00",
+  "github-stars": "2026-12-01T08:54:35+03:00",
   "myworks-anime": "2026-12-01T08:22:34+03:00",
   "myworks-tmdb": "2026-12-01T04:15:35+03:00",
-  "carateen": "2026-12-01T08:22:11+03:00",
+  "carateen": "2026-12-01T08:54:26+03:00",
   "myworks-spinoffs": "2026-11-30T09:38:43+03:00",
   "winget-mine": "2026-11-26T07:40:55+03:00",
-  "mycima-series": "2026-12-01T08:22:16+03:00",
-  "mycima-movies": "2026-12-01T08:22:17+03:00"
+  "mycima-series": "2026-12-01T08:54:32+03:00",
+  "mycima-movies": "2026-12-01T08:54:32+03:00"
  }
 }
