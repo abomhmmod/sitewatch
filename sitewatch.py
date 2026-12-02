@@ -405,6 +405,7 @@ def read_tvmaze(src):
             url = (src['episode_link'].format(season=e['season'], number=e.get('number') or 0)
                    if src.get('episode_link') else src.get('link') or e['url'])
             out.append({'key': str(e['id']), 'url': url, 'date': utc(e['airstamp']),
+                        'img': ((e.get('image') or show.get('image') or {}).get('original')),
                         'title': f"{show['name']} S{e['season']:02d}E{(e.get('number') or 0):02d}: {clean(e['name'])} ({e['airdate']})"})
     return out[::-1]
 
@@ -623,6 +624,7 @@ def read_tmdb_works(src):
     if not key or not w:
         return None
     salt, api = w['salt'], 'https://api.themoviedb.org/3'
+    poster = lambda path: f'https://image.tmdb.org/t/p/w500{path}' if path else None   # صفحات TMDB محميّة، فالصورة من بياناته
 
     def col(c):
         j = jget(f'{api}/collection/{c}', {'api_key': key})
@@ -631,6 +633,7 @@ def read_tmdb_works(src):
             d = p.get('release_date') or ''
             out.append({'key': hide(salt, f"m:{p['id']}"), 'group': hide(salt, f'c:{c}'),
                         'url': f"https://www.themoviedb.org/movie/{p['id']}",
+                        'img': poster(p.get('poster_path')),
                         'title': f"{p.get('title', '')}{f' ({d[:4]})' if d else ''} (فيلم) — "
                                  f"جزءٌ في «{j.get('name', '')}» · {when_ar(d, True)}"})
         return out
@@ -639,6 +642,7 @@ def read_tmdb_works(src):
         j = jget(f'{api}/tv/{t}', {'api_key': key})
         return [{'key': hide(salt, f"s:{t}:{s['season_number']}"), 'group': hide(salt, f't:{t}'),
                  'url': f"https://www.themoviedb.org/tv/{t}/season/{s['season_number']}",
+                 'img': poster(s.get('poster_path') or j.get('poster_path')),
                  'title': f"{j.get('name', '')} (مسلسل) — الموسم {s['season_number']} · {when_ar(s.get('air_date'))}"}
                 for s in j.get('seasons', []) if s.get('season_number')]
 
@@ -808,13 +812,14 @@ READERS = {'rss': read_rss, 'anikoto': read_anikoto, 'carateen': read_carateen,
 
 # ------------------------------------------------------------------ تيلغرام
 
-def tg(method, **data):
-    """طلبٌ إلى واجهة تيلغرام، مع الانتظار إن طلبت ذلك (429)."""
+def tg(method, files=None, **data):
+    """طلبٌ إلى واجهة تيلغرام، مع الانتظار إن طلبت ذلك (429). وfiles: ملفّاتٌ تُرفع معه ({الاسم: (اسم الملفّ، بايتات)})."""
     token = os.environ['TELEGRAM_TOKEN']
     data = {k: json.dumps(v) if isinstance(v, (dict, list, bool)) else v for k, v in data.items()}
     for _ in range(5):
         try:
-            j = requests.post(f'https://api.telegram.org/bot{token}/{method}', timeout=30, data=data).json()
+            j = requests.post(f'https://api.telegram.org/bot{token}/{method}', timeout=90 if files else 30,
+                              data=data, files=files).json()
         except Exception as e:
             print(f'{method}:', e)
             time.sleep(5)
@@ -826,9 +831,11 @@ def tg(method, **data):
     return {'ok': False, 'description': 'لم يُرسل بعد عدّة محاولات'}
 
 
-def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, photo=None):
+def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, photo=None, album=None, fallback=None):
     """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيلغرام كما هو.
-    ومع photo (رابط صورة): صورةٌ والنصّ تحتها، فإن رفض تيلغرام الصورة أُرسل النصّ وحده بمعاينة رابطه."""
+    ومع photo (رابط صورةٍ أو بايتاتها): صورةٌ والنصّ تحتها. ومع album (صورتان إلى عشر، روابط أو بايتات):
+    ألبومٌ والنصّ تحته (والألبوم لا يقبل أزرارًا). فإن رفض تيلغرام الصور أُرسل fallback نصًّا،
+    أو النصّ نفسه بمعاينة رابطه إن لم يكن."""
     data = {'chat_id': chat, 'parse_mode': 'HTML'}
     if thread:
         data['message_thread_id'] = thread
@@ -836,25 +843,46 @@ def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, p
         data['reply_markup'] = markup
     if silent:
         data['disable_notification'] = True
-    if photo:
-        j = tg('sendPhoto', photo=photo, caption=text, **data)
+    pics = album or ([photo] if photo else [])
+    if pics:
+        files, refs = {}, []
+        for n, p in enumerate(pics):
+            if isinstance(p, bytes):
+                files[f'p{n}'] = (f'p{n}.jpg', p)
+                refs.append(f'attach://p{n}')
+            else:
+                refs.append(p)
+        if len(pics) == 1:
+            one = {'photo': ('p0.jpg', pics[0])} if isinstance(pics[0], bytes) else None
+            j = tg('sendPhoto', files=one, caption=text, **data, **({} if one else {'photo': refs[0]}))
+        else:
+            media = [{'type': 'photo', 'media': r} for r in refs]
+            media[0].update(caption=text, parse_mode='HTML')
+            j = tg('sendMediaGroup', files=files or None, media=media,
+                   **{k: v for k, v in data.items() if k not in ('reply_markup', 'parse_mode')})
+            if j.get('ok'):
+                j['result'] = j['result'][0]
         if j.get('ok'):
-            time.sleep(1.1)
+            time.sleep(1.1 * len(pics))
             return j
         why = j.get('description', '')
         if j.get('error_code') == 403 or THREAD_GONE.search(why) or GROUP_GONE.search(why):
             return j        # العلّة في الوجهة لا في الصورة: يعالجها المرسِل
-        print('    الصورة رُفضت، فيُرسل النصّ بمعاينة الرابط:', why)
-        preview = True
+        print('    الصور رُفضت، فيُرسل النصّ وحده:', why)
+        if fallback is None:
+            preview = True
+        else:
+            text = fallback
     j = tg('sendMessage', text=text[:4096], link_preview_options={'is_disabled': not preview}, **data)
     if j.get('ok'):
         time.sleep(1.1)
     return j
 
 
-def tg_send(text, preview=False, markup=None, silent=False, photo=None):
+def tg_send(text, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None):
     """رسالةٌ إلى محادثتك الخاصّة مع البوت."""
-    j = tg_post(os.environ['TELEGRAM_CHAT_ID'], text, preview, markup, silent, photo=photo)
+    j = tg_post(os.environ['TELEGRAM_CHAT_ID'], text, preview, markup, silent,
+                photo=photo, album=album, fallback=fallback)
     if not j.get('ok'):
         print('send failed:', j)
         return False
@@ -973,7 +1001,7 @@ class Group:
                     if s and self.on:
                         self.topic(s)
 
-    def send(self, src, text, preview=False, markup=None, silent=False, photo=None):
+    def send(self, src, text, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None):
         """جديد الموقع إلى موضوعه؛ ويعيد رقم الرسالة أو False كما تفعل tg_send."""
         for attempt in (1, 2):
             if not self.on:
@@ -981,7 +1009,7 @@ class Group:
             tid = self.topic(src)
             if tid is False:
                 break
-            j = tg_post(self.id, text, preview, markup, silent, thread=tid, photo=photo)
+            j = tg_post(self.id, text, preview, markup, silent, thread=tid, photo=photo, album=album, fallback=fallback)
             if j.get('ok'):
                 self.worked()
                 if tid and topic_key(src) in self.g['unpin']:
@@ -996,7 +1024,7 @@ class Group:
                 break
             print('send failed:', j)
             return False
-        return tg_send(text, preview, markup, silent, photo)
+        return tg_send(text, preview, markup, silent, photo, album, fallback)
 
     def general(self, text, silent=False):
         """رسالةٌ إلى General في المجموعة، أو إلى الخاصّ إن لم تكن."""
@@ -1065,6 +1093,11 @@ def ranges(nums):
 
 def site_lines(items):
     """أسطر رسالة الموقع: حلقات المسلسل الواحد في سطرٍ واحد، برابط أحدثها."""
+    return ['• ' + body for _, body in site_entries(items)]
+
+
+def site_entries(items):
+    """(أحدث عنصرٍ في السطر، نصّ السطر بلا علامته) لكلّ سطرٍ من أسطر رسالة الموقع."""
     groups, order = {}, []
     for it in items:
         name, ep, rest = split_episode(it['title'])
@@ -1079,11 +1112,11 @@ def site_lines(items):
         ep, rest, last = max(g, key=lambda x: x[0] or 0)
         final = ' (الأخيرة)' if FINAL.search(last['title']) else ''
         if ep is None:
-            lines.append('• ' + a(last['url'], tidy(last['title'])[:200]))
+            lines.append((last, a(last['url'], tidy(last['title'])[:200])))
         elif len(g) == 1:
-            lines.append(f"• {a(last['url'], k)} — الحلقة {ep}{html.escape(rest, False)}{final}")
+            lines.append((last, f"{a(last['url'], k)} — الحلقة {ep}{html.escape(rest, False)}{final}"))
         else:
-            lines.append(f"• {a(last['url'], k)} — الحلقات {ranges(e for e, _, _ in g)}{final}")
+            lines.append((last, f"{a(last['url'], k)} — الحلقات {ranges(e for e, _, _ in g)}{final}"))
     return lines
 
 
@@ -1106,6 +1139,119 @@ def fmt_site(src, items, limit=3500):
         cur += '\n' + line
     msgs.append(cur)
     return msgs
+
+
+# ------------------------------------------------------------------ صور الإصدارات (قرار المستخدم 2026-12-02)
+# جديد المواقع يصل ألبومًا: حتّى عشر صور، وتحتها القائمة نفسها، وكلّ سطرٍ له صورةٌ مرقّمٌ برقم صورته.
+KEYCAPS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟']
+ALBUM_MAX = 10
+BAD_IMG = re.compile(r'favicon|logo|(?:^|[-_.])icon|avatar|placeholder', re.I)
+
+
+def page_image(html_text):
+    """صورة الصفحة: og:image أو twitter:image أو صورة بياناتها المنظّمة (ld+json)، ما لم تكن شعار الموقع."""
+    cands = []
+    for prop in ('og:image', 'twitter:image'):
+        cands += re.findall(rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]*content=["\']([^"\']+)', html_text)
+        cands += re.findall(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']{prop}["\']', html_text)
+    cands += re.findall(r'"image"\s*:\s*"([^"]+)"', html_text)
+    cands += re.findall(r'"image"\s*:\s*\{[^}]*"url"\s*:\s*"([^"]+)"', html_text)
+    for c in cands:
+        c = html.unescape(c).replace('\\/', '/').strip()
+        if c.startswith('//'):
+            c = 'https:' + c
+        if c.startswith('http') and not BAD_IMG.search(c.rsplit('/', 1)[-1]):
+            return c
+    return None
+
+
+def item_image(src, it):
+    """رابط صورة العنصر: من قارئه إن أعطاها (img)، وإلّا من صفحته؛ وفي WCO من صفحة المسلسل
+    (حلقاته الجديدة بلا صورة). أو None."""
+    if it.get('img'):
+        return it['img']
+    url = it.get('url')
+    if not url:
+        return None
+    h = get(url, timeout=20).text
+    if src.get('image') == 'wco_series':
+        m = re.search(r'href="(/anime/[^"?]+)', h)
+        if not m:
+            return None
+        s = get(re.sub(r'^(https?://[^/]+).*', r'\1', url) + m.group(1), timeout=20).text
+        m = re.search(r'<img[^>]+class="img5"[^>]+src="([^"]+)"', s)
+        return ('https:' + m.group(1) if m.group(1).startswith('//') else m.group(1)) if m else None
+    img = page_image(h)
+    if img:     # carateen: الصورة الأصليّة لا نسختها المصغّرة بصيغة webp
+        m = re.search(r'/THUMBOR_GENERATED/.*?/(https?://.+)$', img)
+        img = m.group(1) if m else img
+    return img
+
+
+def image_bytes(url, referer):
+    """الصورة نفسها (JPEG أو PNG، دون 10 م.ب) تُنزَّل هنا ثمّ تُرفع، فلا يتعثّر بها خادم تيلغرام. أو None."""
+    for ref in (None, referer):     # بلا Referer أوّلًا (مخزن carateen يرفضه)، ثمّ به (مواقع تمنع الربط من خارجها)
+        try:
+            r = requests.get(url, headers={**UA, **({'Referer': ref} if ref else {})}, timeout=20)
+            b = r.content
+            if r.status_code == 200 and 2000 < len(b) < 10_000_000 and (b[:3] == b'\xff\xd8\xff' or b[:8] == b'\x89PNG\r\n\x1a\n'):
+                return b
+        except requests.RequestException:
+            pass
+        if not referer:
+            break
+    return None
+
+
+def entry_photo(src, it):
+    try:
+        url = item_image(src, it)
+        return image_bytes(url, it.get('url')) if url else None
+    except Exception as e:
+        print(f"    صورة «{it.get('title', '')[:40]}»: {type(e).__name__}")
+        return None
+
+
+def site_albums(src, items):
+    """جديد الموقع رسائلَ: (نصّ تحت الصور، صورها، النصّ نفسه بلا صور). حتّى عشر صورٍ في الرسالة،
+    ونصّها في حدود ما يقبله تيلغرام تحت الصور (1024)، أو 3500 إن لم تكن فيها صورة."""
+    entries = site_entries(items)
+    with ThreadPoolExecutor(6) as ex:
+        photos = list(ex.map(lambda e: entry_photo(src, e[0]), entries))
+    got = sum(1 for p in photos if p)
+    if got < len(entries):
+        print(f"    {src['id']}: صور {got} من {len(entries)}")
+    icon, name = src.get('icon', '🔔'), html.escape(src['name'])
+    first = f"{icon} <b>{name}</b> · {count_ar(len(items))}"
+
+    def build(head, chunk):
+        pics = [p for _, p in chunk if p]
+        numbered = len(pics) > 1
+        lines, n = [head], 0
+        for body, p in chunk:
+            if p and numbered:
+                lines.append(f'{KEYCAPS[n]} {body}')
+                n += 1
+            else:
+                lines.append('• ' + body)
+        plain = '\n'.join([head] + ['• ' + b for b, _ in chunk])
+        return '\n'.join(lines), pics, plain
+
+    def fits(head, chunk):
+        if sum(1 for _, p in chunk if p) > ALBUM_MAX:
+            return False
+        text, pics, _ = build(head, chunk)
+        return u16(html.unescape(re.sub(r'<[^>]+>', '', text))) <= (CAPTION_MAX if pics else 3500)
+
+    out, head, cur = [], first, []
+    for (it, body), p in zip(entries, photos):
+        if cur and not fits(head, cur + [(body, p)]):
+            out.append(build(head, cur))
+            head, cur = f"{icon} <b>{name}</b> (تابع)", []
+        cur.append((body, p))
+    if cur:
+        out.append(build(head, cur))
+    return out
 
 
 def iso_secs(d):
@@ -1218,8 +1364,13 @@ def send_new(cfg, src, items, out=None):
     ok = True
     if src['type'] != 'youtube':
         one = len(items) == 1 and src.get('preview', False)
-        for m in fmt_site(src, items):
-            ok = bool(out(src, m, preview=one)) and ok
+        for text, pics, plain in site_albums(src, items):
+            if len(pics) > 1:
+                ok = bool(out(src, text, album=pics, fallback=plain)) and ok
+            elif pics:
+                ok = bool(out(src, text, photo=pics[0], fallback=plain)) and ok
+            else:
+                ok = bool(out(src, text, preview=one)) and ok
         return ok
     det = yt_details(items)
     shorts = shorts_of(src)
@@ -1419,8 +1570,9 @@ def send_recent(hours, dry=False):
     cfg = load_json(CFG_PATH, None)
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec='seconds')
     grp = Group(load_json(STATE_PATH, {}), create=False)     # مواضيع المواقع من state.json، وGeneral للعناوين
-    show = (lambda t, preview=False, markup=None, silent=False, photo=None:
-            print('---\n' + (f'[صورة: {photo}]\n' if photo else '') + t
+    show = (lambda t, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None:
+            print('---\n' + (f'[صورة: {photo if isinstance(photo, str) else "مرفوعة"}]\n' if photo else '')
+                  + (f'[ألبوم: {len(album)} صور]\n' if album else '') + t
                   + (f'\n[أزرار: {len(markup["inline_keyboard"])} صفّ]' if markup else '')) or True)
     out = show if dry else grp.general
     out(f'🕒 ما نُشر في آخر {hours_ar(hours)}')

@@ -9,7 +9,7 @@
     {"id": "anikoto", "icon": "🍥", "name": "Anikoto", "type": "anikoto",
      "url": "https://anikototv.to/filter?keyword=&type=&language%5B%5D=sub&sort=latest-updated"},
     {"id": "wco", "icon": "🧸", "name": "WCO Cartoons", "topic_name": "🧸 WCO Cartoons", "type": "rss", "url": "https://www.wco.tv/feed/", "pages_hours": 3,
-     "series_list": "https://www.wco.tv/cartoon-list"},
+     "series_list": "https://www.wco.tv/cartoon-list", "image": "wco_series"},
     {"id": "anime4up", "icon": "🌸", "name": "Anime4up", "topic_name": "🌸 Anime4up", "type": "rss", "url": "https://w1.anime4up.rest/episode/feed/", "pages_hours": 3},
     {"id": "carateen", "icon": "🎨", "name": "Carateen", "type": "carateen", "url": "https://carateen.tv/",
      "topic_name": "🎨 Carateen & Stardima", "_topic": "موضوعٌ واحد مع ستارديما (قرار المستخدم 2026-11-16)"},
