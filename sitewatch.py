@@ -826,25 +826,35 @@ def tg(method, **data):
     return {'ok': False, 'description': 'لم يُرسل بعد عدّة محاولات'}
 
 
-def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None):
-    """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيلغرام كما هو."""
-    data = {'chat_id': chat, 'text': text[:4096], 'parse_mode': 'HTML',
-            'link_preview_options': {'is_disabled': not preview}}
+def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, photo=None):
+    """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيلغرام كما هو.
+    ومع photo (رابط صورة): صورةٌ والنصّ تحتها، فإن رفض تيلغرام الصورة أُرسل النصّ وحده بمعاينة رابطه."""
+    data = {'chat_id': chat, 'parse_mode': 'HTML'}
     if thread:
         data['message_thread_id'] = thread
     if markup:
         data['reply_markup'] = markup
     if silent:
         data['disable_notification'] = True
-    j = tg('sendMessage', **data)
+    if photo:
+        j = tg('sendPhoto', photo=photo, caption=text, **data)
+        if j.get('ok'):
+            time.sleep(1.1)
+            return j
+        why = j.get('description', '')
+        if j.get('error_code') == 403 or THREAD_GONE.search(why) or GROUP_GONE.search(why):
+            return j        # العلّة في الوجهة لا في الصورة: يعالجها المرسِل
+        print('    الصورة رُفضت، فيُرسل النصّ بمعاينة الرابط:', why)
+        preview = True
+    j = tg('sendMessage', text=text[:4096], link_preview_options={'is_disabled': not preview}, **data)
     if j.get('ok'):
         time.sleep(1.1)
     return j
 
 
-def tg_send(text, preview=False, markup=None, silent=False):
+def tg_send(text, preview=False, markup=None, silent=False, photo=None):
     """رسالةٌ إلى محادثتك الخاصّة مع البوت."""
-    j = tg_post(os.environ['TELEGRAM_CHAT_ID'], text, preview, markup, silent)
+    j = tg_post(os.environ['TELEGRAM_CHAT_ID'], text, preview, markup, silent, photo=photo)
     if not j.get('ok'):
         print('send failed:', j)
         return False
@@ -963,7 +973,7 @@ class Group:
                     if s and self.on:
                         self.topic(s)
 
-    def send(self, src, text, preview=False, markup=None, silent=False):
+    def send(self, src, text, preview=False, markup=None, silent=False, photo=None):
         """جديد الموقع إلى موضوعه؛ ويعيد رقم الرسالة أو False كما تفعل tg_send."""
         for attempt in (1, 2):
             if not self.on:
@@ -971,7 +981,7 @@ class Group:
             tid = self.topic(src)
             if tid is False:
                 break
-            j = tg_post(self.id, text, preview, markup, silent, thread=tid)
+            j = tg_post(self.id, text, preview, markup, silent, thread=tid, photo=photo)
             if j.get('ok'):
                 self.worked()
                 if tid and topic_key(src) in self.g['unpin']:
@@ -986,7 +996,7 @@ class Group:
                 break
             print('send failed:', j)
             return False
-        return tg_send(text, preview, markup, silent)
+        return tg_send(text, preview, markup, silent, photo)
 
     def general(self, text, silent=False):
         """رسالةٌ إلى General في المجموعة، أو إلى الخاصّ إن لم تكن."""
@@ -1133,7 +1143,10 @@ def yt_details(items):
                         short = r.status_code == 200
                     except requests.RequestException:
                         pass
-                out[v['id']] = {'secs': secs, 'live': live, 'start': start, 'short': short}
+                th = v.get('snippet', {}).get('thumbnails', {})
+                thumb = next((th[q]['url'] for q in ('maxres', 'standard', 'high', 'medium', 'default') if q in th), None)
+                out[v['id']] = {'secs': secs, 'live': live, 'start': start, 'short': short,
+                                'thumb': thumb, 'desc': v.get('snippet', {}).get('description', '')}
     except Exception as e:
         print('    تفاصيل الفيديوهات:', e)
     return out
@@ -1150,7 +1163,24 @@ def fmt_video(src, it, d):
         lines.append(f'🕒 يبدأ {day_time(st)}')
     elif d.get('secs'):
         lines.append(f"⏱ {clock(d['secs'])}")
-    return '\n'.join(lines)
+    text = '\n'.join(lines)
+    # نبذة الفيديو في اقتباسٍ مطويّ (تُفتح بالضغط)، على قدر ما يبقى من 1024 حرفًا تحت الصورة (قرار المستخدم 2026-12-02)
+    desc = re.sub(r'\n{3,}', '\n\n', (d.get('desc') or '').strip())
+    room = CAPTION_MAX - u16(html.unescape(re.sub(r'<[^>]+>', '', text))) - 1
+    if desc and room > 40:
+        if u16(desc) > room:
+            while u16(desc) > room - 1:
+                desc = desc[:-max(1, (u16(desc) - room) // 2)]
+            desc = desc.rstrip() + '…'
+        text += '\n<blockquote expandable>' + html.escape(desc, False) + '</blockquote>'
+    return text
+
+
+CAPTION_MAX = 1024      # أقصى نصٍّ تحت صورةٍ في تيلغرام، بوحدات UTF-16 (الرمز التعبيريّ بوحدتين)
+
+
+def u16(s):
+    return len(s.encode('utf-16-le')) // 2
 
 
 DAYS = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
@@ -1207,8 +1237,9 @@ def send_new(cfg, src, items, out=None):
     for to, part in parts.values():
         print(f"    {to['id']}: {len(part)}")
         if len(part) <= src.get('max_single', MAX_SINGLE):
-            for it in part:
-                ok = bool(out(to, fmt_video(src, it, det.get(it['key'][9:])), preview=True,
+            for it in part:     # صورة الفيديو يرسلها البوت بنفسه: معاينة تيلغرام لرابط يوتيوب تغيب أحيانًا (2026-12-02)
+                d = det.get(it['key'][9:]) or {}
+                ok = bool(out(to, fmt_video(src, it, d), preview=True, photo=d.get('thumb'),
                               markup=yt_buttons(cfg, it))) and ok
         else:
             for m in fmt_site(to, part):
@@ -1388,8 +1419,9 @@ def send_recent(hours, dry=False):
     cfg = load_json(CFG_PATH, None)
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec='seconds')
     grp = Group(load_json(STATE_PATH, {}), create=False)     # مواضيع المواقع من state.json، وGeneral للعناوين
-    show = (lambda t, preview=False, markup=None, silent=False:
-            print('---\n' + t + (f'\n[أزرار: {len(markup["inline_keyboard"])} صفّ]' if markup else '')) or True)
+    show = (lambda t, preview=False, markup=None, silent=False, photo=None:
+            print('---\n' + (f'[صورة: {photo}]\n' if photo else '') + t
+                  + (f'\n[أزرار: {len(markup["inline_keyboard"])} صفّ]' if markup else '')) or True)
     out = show if dry else grp.general
     out(f'🕒 ما نُشر في آخر {hours_ar(hours)}')
     undated, total = [], 0
