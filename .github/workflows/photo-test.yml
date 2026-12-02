@@ -1,0 +1,64 @@
+name: photo-test
+
+# تجربةٌ مؤقّتة (2026-12-02): فيديوهات بعينها إلى موضوع YouTube صورًا يرسلها البوت بنفسه، ومعها
+# نبذة الفيديو في اقتباسٍ مطويّ. تُحذف بعد التجربة.
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      TZ: Asia/Damascus
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: send
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_GROUP_ID: ${{ secrets.TELEGRAM_GROUP_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        shell: python
+        run: |
+          import os, sys, re, html
+          sys.path.insert(0, os.getcwd())
+          import sitewatch as sw
+          cfg = sw.load_json(sw.CFG_PATH, None)
+          state = sw.load_json(sw.STATE_PATH, {})
+          src = next(s for s in cfg['sources'] if s['id'] == 'youtube')
+          topic = state['group']['topics']['youtube']
+          group = os.environ['TELEGRAM_GROUP_ID'].strip()
+          key = os.environ['YT_API_KEY'].strip()
+          ids = ['5k4Zvz1bc20', 'or7wE0ArAU0', 'Of4LeUhkp_I']     # الأقدم أوّلًا
+          snip = {v['id']: v['snippet'] for v in sw.yt_get('videos', key, part='snippet', id=','.join(ids)).get('items', [])}
+          det = sw.yt_details([{'key': 'yt:video:' + i} for i in ids])
+          for i in ids:
+              s = snip[i]
+              th = s.get('thumbnails', {})
+              photo = next((th[q]['url'] for q in ('maxres', 'standard', 'high', 'medium', 'default') if q in th), None)
+              it = {'key': 'yt:video:' + i, 'url': f'https://www.youtube.com/watch?v={i}',
+                    'author': s.get('channelTitle'), 'title': s.get('title'), 'vtitle': s.get('title')}
+              head = sw.fmt_video(src, it, det.get(i))
+              desc = re.sub(r'\n{3,}', '\n\n', (s.get('description') or '').strip())
+              room = 1024 - len(head) - 2
+              if desc and room > 40:
+                  if len(desc) > room:
+                      desc = desc[:room - 1].rstrip() + '…'
+                  cap = head + '\n<blockquote expandable>' + html.escape(desc, False) + '</blockquote>'
+              else:
+                  cap = head
+              data = {'chat_id': group, 'message_thread_id': topic, 'photo': photo, 'caption': cap, 'parse_mode': 'HTML'}
+              mk = sw.yt_buttons(cfg, it)
+              if mk:
+                  data['reply_markup'] = mk
+              r = sw.tg('sendPhoto', **data)
+              print(i, len(desc), r.get('ok'), (r.get('result') or {}).get('message_id'), r.get('description', ''))
