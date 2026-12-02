@@ -30,7 +30,8 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         shell: python
         run: |
-          import os, json
+          import os, sys
+          sys.path.insert(0, os.getcwd())
           import sitewatch as sw
           cfg = sw.load_json(sw.CFG_PATH, None)
           state = sw.load_json(sw.STATE_PATH, {})
