@@ -18,7 +18,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40     # فحص «My Works · أعمال فرعيّة» مرّةً في اليوم نحو 10 دقائق
+    timeout-minutes: 20     # فحص المواقع كلّها نحو دقيقتين إلى خمس؛ والباقي احتياطٌ لبطء موقع
     concurrency:
       group: sitewatch
       cancel-in-progress: false
@@ -94,11 +94,16 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          MYWORKS: ${{ secrets.MYWORKS }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python sitewatch.py
+
+      - name: نبضة الصحّة (اختياريّة)
+        if: success() && env.TEST_NOTIFY != 'true'
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          [ -n "$HEALTHCHECK_URL" ] || { echo "لا رابط نبضة"; exit 0; }
+          curl -fsS -m 10 "$HEALTHCHECK_URL" > /dev/null || echo "لم تصل النبضة (لا يؤثّر في الفحص)"
 
       - name: حفظ state.json
         if: always() && env.TEST_NOTIFY != 'true'
