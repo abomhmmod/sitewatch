@@ -1,7 +1,7 @@
 {
   "playlists": "all",
-  "_keep_topics": "مواضيع في المجموعة لا يرسل إليها مصدرٌ هنا فلا تُحذف، بمفتاحها أو برقمها: 11 «💿 My Programs» (مفتاحه القديم filecr-mine) يكتب فيه مراقب التحديثات UpdateWatch منذ 2026-11-26؛ و1614 و1631 موضوعا Gmail وMicrosoft يكتب فيهما مراقب البريد MailWatch؛ و1709 «🎬 My Works» يكتب فيه مراقب أعمالي WorksWatch منذ 2026-12-04 (كان مصادر هنا)",
-  "keep_topics": ["filecr-mine", 11, 1614, 1631, 1709],
+  "_keep_topics": "مواضيع في المجموعة لا يرسل إليها مصدرٌ هنا فلا تُحذف، بمفتاحها أو برقمها: 11 «💿 My Programs» (مفتاحه القديم filecr-mine) يكتب فيه مراقب التحديثات UpdateWatch منذ 2026-11-26؛ و1614 و1631 موضوعا Gmail وMicrosoft يكتب فيهما مراقب البريد MailWatch؛ و1709 «🎬 My Works» يكتب فيه مراقب أعمالي WorksWatch منذ 2026-12-04 (كان مصادر هنا)؛ و3936 «حال البوتات» تكتب فيه خدمة Healthchecks.io حين يتوقّف بوت (منذ 2026-12-04)",
+  "keep_topics": ["filecr-mine", 11, 1614, 1631, 1709, 3936],
   "sources": [
     {"id": "youtube", "icon": "📺", "name": "YouTube", "topic_name": "📺 YouTube", "type": "youtube", "preview": true, "fail_alert": 24, "max_single": 60,
      "shorts": "skip", "_shorts": "الـShorts لا تُرسل (قرار المستخدم 2026-11-16)، وحُذف موضوعها",
