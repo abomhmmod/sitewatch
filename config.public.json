@@ -36,7 +36,7 @@
      "key": "title", "keep": 3000,
      "_note": "بديل ماي سيما؛ رقم القسم يتغيّر (33 و34 يحوّلان إلى 35 بوسم meta refresh)"},
     {"id": "fitgirl", "icon": "🎮", "name": "FitGirl Repacks", "topic_name": "🎮 ألعاب FitGirl", "type": "rss", "url": "https://fitgirl-repacks.site/feed/"},
-    {"id": "github-stars", "icon": "⭐", "name": "GitHub", "topic_name": "⭐ إصدارات GitHub", "type": "github_releases", "user": "abomhmmod", "stable_only": true,
+    {"id": "github-stars", "icon": "⭐", "name": "GitHub", "topic_name": "🐙 إصدارات GitHub", "type": "github_releases", "user": "abomhmmod", "stable_only": true,
      "_note": "الإصدارات التجريبيّة (beta، rc، alpha…) تُسجَّل ولا تُرسل (قرار المستخدم 2026-11-16)"},
 
     {"id": "witanime", "icon": "🌙", "name": "WitAnime", "topic_name": "🎌 ويت أنمي", "type": "page_links", "enabled": false,
