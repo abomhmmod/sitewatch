@@ -732,11 +732,9 @@ class Group:
         return tg_send(text, silent=silent)
 
     def alert(self, text):
-        """تنبيهٌ إلى الخاصّ وإلى General معًا."""
-        ok = tg_send(text)
-        if self.on:
-            self.refused(tg_post(self.id, text))
-        return ok
+        """تنبيهٌ في مكانٍ واحد: General في المجموعة، وإلى الخاصّ إن لم تكن المجموعة أو رفضت
+        (2026-12-04: كان يذهب إلى الاثنين معًا فيصل مرّتين)."""
+        return bool(self.general(text))
 
 
 def a(url, text):
