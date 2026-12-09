@@ -1,6 +1,6 @@
 /**
- * SiteWatch: أزرار «أضف إلى قائمة» تحت فيديوهات يوتيوب في بوت المواقع.
- * يعمل كلّ دقيقة على حسابك في Google: يقرأ الضغطات من تيلغرام، ويضيف الفيديو إلى قائمته باسمك،
+ * SiteWatch · مراقب المواقع: أزرار «أضف إلى قائمة» تحت فيديوهات يوتيوب.
+ * يعمل كلّ دقيقة على حسابك في Google: يقرأ الضغطات من تيليغرام، ويضيف الفيديو إلى قائمته باسمك،
  * ثمّ يجعل الزرّ «✅» (أو «⚠️ … أعد الضغط» إن تعذّرت الإضافة).
  *  - إن كان الفيديو في القائمة من قبل لا يُضاف ثانيةً («موجود مسبقًا»).
  *  - الضغط على «✅» يحذفه من القائمة ويعيد الزرّ «➕» (للتراجع عن ضغطةٍ خاطئة).
@@ -62,11 +62,8 @@ function handle_(cq, done, boards) {
       return;
     }
   }
-  if (/^m:/.test(cq.data || '')) {   // أزرار MailWatch القديمة: لبوت البريد اليوم بوتُه، ولم يعد هذا المشروع وسيطًا
-    tg_('answerCallbackQuery', { callback_query_id: cq.id, text: 'هذا زرٌّ قديم: أزرار البريد صارت في بوت «مراقب البريد».' });
-    return;
-  }
-  // p: أضف، u: احذف (زرّ «✅»). والأزرار القديمة «✅» بلا تراجع (x) تُترك كما هي.
+  // p: أضف، u: احذف (زرّ «✅»). وكلّ زرٍّ آخر (الأزرار القديمة «✅» بلا تراجع x، وأزرار البريد القديمة m: التي
+  // صارت لبوت «مراقب البريد» منذ 2026-12-04) يُجاب بلا شيء ويُترك كما هو.
   const m = /^([pu]):([\w-]+):([\w-]{11})$/.exec(cq.data || '');
   if (!m || done[cq.data]) { tg_('answerCallbackQuery', { callback_query_id: cq.id }); return; }
   done[cq.data] = true;
@@ -169,7 +166,7 @@ function tg_(method, payload) {
       method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true,
     });
   } catch (e) {   // رسالة الخطأ فيها الرابط وفيه الرمز، فلا تُسجَّل كما هي
-    throw new Error('تعذّر الاتّصال بتيلغرام (' + method + '): ' + String(e.message).split(token).join('***'));
+    throw new Error('تعذّر الاتّصال بتيليغرام (' + method + '): ' + String(e.message).split(token).join('***'));
   }
   try { return JSON.parse(r.getContentText()); } catch (e) { return { ok: false, description: 'HTTP ' + r.getResponseCode() }; }
 }

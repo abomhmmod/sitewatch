@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-SiteWatch — يفحص المواقع التي تتابعها، ويرسل جديدها إلى بوت تيلغرام واحد.
+SiteWatch · مراقب المواقع — يفحص المواقع التي تتابعها، ويرسل جديدها إلى مجموعة المواضيع «SiteWatch» في تيليغرام.
 
   python sitewatch.py            فحص وإرسال (يحفظ ما أرسله في state.json)
   python sitewatch.py --dry      فحص بلا إرسال وبلا حفظ: يطبع ما كان سيُرسل
@@ -8,13 +8,15 @@ SiteWatch — يفحص المواقع التي تتابعها، ويرسل جد�
   python sitewatch.py --test     رسالة اختبار فقط
 
 المصادر في config.public.json. والأسرار من متغيّرات البيئة:
-  TELEGRAM_TOKEN و TELEGRAM_CHAT_ID  البوت والمحادثة
+  TELEGRAM_TOKEN و TELEGRAM_CHAT_ID  البوت والمحادثة الخاصّة (احتياطٌ إن رفضت المجموعة)
+  TELEGRAM_GROUP_ID                  مجموعة المواضيع: موضوعٌ لكلّ موقع، و«حال المواقع» والتنبيهات في «عامّ»
   YT_API_KEY                         مفتاح YouTube Data API
   YT_SUBSCRIBER                      رابط قناتك: تؤخذ القنوات من اشتراكاتك العامّة، فتتحدّث وحدها
   YT_CHANNELS                        احتياط: معرّفات قنوات (UC...)، إن لم تُقرأ الاشتراكات
   YT_CLIENT_ID و YT_CLIENT_SECRET و YT_REFRESH_TOKEN
                                      إذنك لحسابك في يوتيوب (auth_youtube.py): أزرار «أضف إلى قائمة» تحت كلّ فيديو
-  GITHUB_TOKEN                       اختياريّ: يرفع حدّ طلبات واجهة GitHub
+
+إصدارات GitHub للمستودعات المميّزة بنجمة ليست هنا منذ 2026-12-10: يتابعها مراقب التحديثات UpdateWatch.
 """
 import argparse
 import html
@@ -188,40 +190,6 @@ def read_carateen(src):
     if not out:
         raise ValueError('لم أجد روابط حلقات في الصفحة')
     return out
-
-
-def gh_get(path):
-    hdr = {'Accept': 'application/vnd.github+json'}
-    if os.environ.get('GITHUB_TOKEN'):
-        hdr['Authorization'] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    return get(f'https://api.github.com/{path}', headers=hdr).json()
-
-
-BETA = re.compile(r'(?<![a-z])(?:alpha|beta|rc|pre|preview|prerelease|nightly|canary|dev|insiders?)(?![a-z])', re.I)
-
-
-def beta(r):
-    """هل الإصدار تجريبيّ: معلَّمٌ prerelease، أو في اسمه أو وسمه beta أو alpha أو rc وأمثالها."""
-    return bool(r.get('prerelease') or BETA.search(f"{r.get('name') or ''} {r.get('tag_name') or ''}"))
-
-
-def read_github_releases(src):
-    """إصدارات المستودعات المميّزة بنجمة. والمستودع المميّز حديثًا تُسجَّل إصداراته الحاليّة بلا إرسال،
-    والتجريبيّة تُسجَّل ولا تُرسل إن كان «stable_only»."""
-    repos = gh_get(f"users/{src['user']}/starred?per_page=100")
-
-    def releases(repo):
-        rel = gh_get(f"repos/{repo['full_name']}/releases?per_page=5")
-        return [{'key': f"{repo['full_name']}#{r['id']}", 'group': repo['full_name'],
-                 'title': f"{repo['full_name']}: {clean(r.get('name') or r['tag_name'])}"
-                          + (' (تجريبيّ)' if beta(r) else ''),
-                 'url': r['html_url'], 'date': utc(r.get('published_at')),
-                 'quiet': bool(src.get('stable_only') and beta(r))}
-                for r in rel if not r.get('draft')]
-
-    with ThreadPoolExecutor(6) as ex:
-        out = [x for lst in ex.map(releases, repos) for x in lst]
-    return sorted(out, key=lambda x: x['date'], reverse=True)
 
 
 def yt_get(endpoint, key, **params):
@@ -496,14 +464,14 @@ def read_stardima(src):
 
 
 READERS = {'rss': read_rss, 'anikoto': read_anikoto, 'carateen': read_carateen,
-           'github_releases': read_github_releases, 'youtube': read_youtube, 'tvmaze': read_tvmaze,
+           'youtube': read_youtube, 'tvmaze': read_tvmaze,
            'page_links': read_page_links, 'stardima': read_stardima}
 
 
-# ------------------------------------------------------------------ تيلغرام
+# ------------------------------------------------------------------ تيليغرام
 
 def tg(method, files=None, **data):
-    """طلبٌ إلى واجهة تيلغرام، مع الانتظار إن طلبت ذلك (429). وfiles: ملفّاتٌ تُرفع معه ({الاسم: (اسم الملفّ، بايتات)})."""
+    """طلبٌ إلى واجهة تيليغرام، مع الانتظار إن طلبت ذلك (429). وfiles: ملفّاتٌ تُرفع معه ({الاسم: (اسم الملفّ، بايتات)})."""
     token = os.environ['TELEGRAM_TOKEN']
     data = {k: json.dumps(v) if isinstance(v, (dict, list, bool)) else v for k, v in data.items()}
     for _ in range(5):
@@ -522,9 +490,9 @@ def tg(method, files=None, **data):
 
 
 def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, photo=None, album=None, fallback=None):
-    """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيلغرام كما هو.
+    """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيليغرام كما هو.
     ومع photo (رابط صورةٍ أو بايتاتها): صورةٌ والنصّ تحتها. ومع album (صورتان إلى عشر، روابط أو بايتات):
-    ألبومٌ والنصّ تحته (والألبوم لا يقبل أزرارًا). فإن رفض تيلغرام الصور أُرسل fallback نصًّا،
+    ألبومٌ والنصّ تحته (والألبوم لا يقبل أزرارًا). فإن رفض تيليغرام الصور أُرسل fallback نصًّا،
     أو النصّ نفسه بمعاينة رابطه إن لم يكن."""
     data = {'chat_id': chat, 'parse_mode': 'HTML'}
     if thread:
@@ -594,13 +562,21 @@ def topic_title(src):
     return src.get('topic_name') or f"{src.get('icon', '🔔')} {src['name']}"
 
 
+GENERAL_THREAD = 1       # موضوع «عامّ» في مجموعة المواضيع: يُكتب فيه بلا رقم موضوع، ولا يُحذف ولا يُسمّى من هنا أبدًا
+
+
+def foreign_topics(cfg):
+    """أرقام المواضيع التي لا يمسّها مراقب المواقع: «عامّ»، ومواضيع البوتات الأخرى المذكورة بأرقامها في keep_topics."""
+    return {GENERAL_THREAD} | {int(k) for k in (cfg or {}).get('keep_topics', []) if not isinstance(k, str)}
+
+
 class Group:
-    """مجموعة المواضيع (السرّ TELEGRAM_GROUP_ID): موضوعٌ لكلّ موقع يصنعه البوت، و«حال المواقع» والتنبيهات في General.
+    """مجموعة المواضيع (السرّ TELEGRAM_GROUP_ID): موضوعٌ لكلّ موقع يصنعه البوت، و«حال المواقع» والتنبيهات في «عامّ».
     فإن لم تُضبط، أو رفضت الإرسال، وصل كلّ شيءٍ إلى المحادثة الخاصّة كما كان، مع تنبيهٍ واحد."""
 
-    def __init__(self, state, create=True):
+    def __init__(self, state, create=True, cfg=None):
         self.id = os.environ.get('TELEGRAM_GROUP_ID', '').strip()
-        self.create = create     # send-recent لا يحفظ state.json، فلا يصنع مواضيع: ما لا موضوع له يذهب إلى General
+        self.create = create     # send-recent لا يحفظ state.json، فلا يصنع مواضيع: ما لا موضوع له يذهب إلى «عامّ»
         self.skip = False        # رفضت المجموعة في هذا الفحص، فلا تُجرَّب ثانيةً حتّى الفحص القادم
         g = state.get('group') or {}
         if g.get('id') != self.id:   # مجموعةٌ أخرى: مواضيعها غير مواضيع القديمة
@@ -609,6 +585,7 @@ class Group:
             state['group'] = g
         self.g = g
         self.titles = {}         # مفتاح الموضوع ← اسمه، من الإعداد (ensure_topics)
+        self.foreign = foreign_topics(cfg)      # لا تُحذف ولا تُسمّى، مهما كان ما في السجلّ
 
     @property
     def on(self):
@@ -632,7 +609,7 @@ class Group:
             tg_send('✅ عادت مجموعة المواضيع تعمل، فصار الجديد يصل إليها.')
 
     def topic(self, src):
-        """رقم موضوع الموقع (يُصنع إن لم يكن)، أو None لـ General، أو False إن رفضت المجموعة."""
+        """رقم موضوع الموقع (يُصنع إن لم يكن)، أو None لموضوع «عامّ»، أو False إن رفضت المجموعة."""
         sid = topic_key(src)
         if sid in self.g['topics'] or not self.create:
             return self.g['topics'].get(sid)
@@ -645,40 +622,54 @@ class Group:
             return None
         self.g['topics'][sid] = j['result']['message_thread_id']
         self.g.setdefault('names', {})[sid] = name
-        self.g['unpin'].append(sid)       # تيلغرام يثبّت أوّل رسالةٍ في الموضوع الجديد، فيُلغى تثبيتها بعدها
+        self.g['unpin'].append(sid)       # تيليغرام يثبّت أوّل رسالةٍ في الموضوع الجديد، فيُلغى تثبيتها بعدها
         return self.g['topics'][sid]
 
+    def forget(self, key):
+        """ينسى موضوعًا من السجلّ دون أن يمسّه في تيليغرام."""
+        self.g['topics'].pop(key, None)
+        self.g.get('names', {}).pop(key, None)
+        if key in self.g['unpin']:
+            self.g['unpin'].remove(key)
+
     def drop(self, key):
-        """يحذف موضوعًا لم يعد مصدرٌ يرسل إليه (أُزيل مصدره أو ضُمّ إلى موضوعٍ آخر)، برسائله."""
+        """يحذف موضوعًا لم يعد مصدرٌ يرسل إليه (أُزيل مصدره أو ضُمّ إلى موضوعٍ آخر)، برسائله.
+        وموضوع «عامّ» ومواضيع البوتات الأخرى (self.foreign) لا تُحذف مهما كان: تُنسى من السجلّ فقط."""
         tid = self.g['topics'][key]
+        if tid in self.foreign:
+            print(f'موضوع {key} ({tid}) ليس لمراقب المواقع: يُنسى من السجلّ ولا يُحذف')
+            self.forget(key)
+            return
         j = tg('deleteForumTopic', chat_id=self.id, message_thread_id=tid)
         if j.get('ok') or THREAD_GONE.search(j.get('description', '')):
             print(f'حُذف موضوع {key} ({tid})')
-            self.g['topics'].pop(key)
-            self.g.get('names', {}).pop(key, None)
-            if key in self.g['unpin']:
-                self.g['unpin'].remove(key)
+            self.forget(key)
         elif not self.refused(j):
             print(f'تعذّر حذف موضوع {key}:', j.get('description'))
 
     def ensure_topics(self, cfg):
         """يرتّب المواضيع على الإعداد: يحذف ما لا يرسل إليه مصدر، ويعيد تسمية ما تغيّر اسمه،
-        ويصنع موضوع كلّ موقعٍ مفعّل بترتيب الإعداد فتظهر كلّها من أوّل فحص."""
+        ويصنع موضوع كلّ موقعٍ مفعّل بترتيب الإعداد فتظهر كلّها من أوّل فحص.
+        ولا يمسّ «عامّ» ولا مواضيع البوتات الأخرى (keep_topics بأرقامها): لا حذف ولا تسمية."""
+        self.foreign = foreign_topics(cfg)
         srcs = [s for src in cfg['sources'] for s in (src, shorts_of(src)) if s]
         for s in srcs:      # اسم الموضوع من المصدر الذي يحمل مفتاحه، وإلّا من أوّل مصدرٍ يرسل إليه
             if topic_key(s) == s['id'] or topic_key(s) not in self.titles:
                 self.titles[topic_key(s)] = topic_title(s)
         keep = {topic_key(s) for s in srcs}     # والمصادر الموقوفة تبقى مواضيعها، فإن أُعيدت عادت إليها
-        # ومواضيع تكتب فيها بوتاتٌ أخرى (مراقب البريد ومراقب التحديثات ومراقب أعمالي) لا تُحذف:
-        # keep_topics فيه مفتاح الموضوع (معرّف مصدرٍ قديم) أو رقمه (message_thread_id)
+        # ومفتاح موضوعٍ في keep_topics (معرّف مصدرٍ قديم) يبقى موضوعه بعد حذف مصدره
         keep |= {k for k in cfg.get('keep_topics', []) if isinstance(k, str)}
-        keep_ids = {int(k) for k in cfg.get('keep_topics', []) if not isinstance(k, str)}
-        for key in [k for k, tid in self.g['topics'].items() if k not in keep and tid not in keep_ids]:
-            if self.on:
+        for key, tid in list(self.g['topics'].items()):
+            if key in keep:
+                continue
+            # موضوع بوتٍ آخر بقي في السجلّ من أيّام كان مصدرًا هنا (filecr-mine ← 11 «💿 برامجي»): drop ينساه ولا يحذفه
+            if tid in self.foreign or self.on:
                 self.drop(key)
         names = self.g.setdefault('names', {})
         for key, tid in list(self.g['topics'].items()):
             want = self.titles.get(key)
+            if tid in self.foreign:
+                continue
             if want and names.get(key) != want and self.on:
                 j = tg('editForumTopic', chat_id=self.id, message_thread_id=tid, name=want[:128])
                 if j.get('ok') or 'NOT_MODIFIED' in j.get('description', ''):
@@ -720,7 +711,7 @@ class Group:
         return tg_send(text, preview, markup, silent, photo, album, fallback)
 
     def general(self, text, silent=False):
-        """رسالةٌ إلى General في المجموعة، أو إلى الخاصّ إن لم تكن."""
+        """رسالةٌ إلى موضوع «عامّ» في المجموعة (بلا رقم موضوع)، أو إلى الخاصّ إن لم تكن."""
         if self.on:
             j = tg_post(self.id, text, silent=silent)
             if j.get('ok'):
@@ -732,7 +723,7 @@ class Group:
         return tg_send(text, silent=silent)
 
     def alert(self, text):
-        """تنبيهٌ في مكانٍ واحد: General في المجموعة، وإلى الخاصّ إن لم تكن المجموعة أو رفضت
+        """تنبيهٌ في مكانٍ واحد: «عامّ» في المجموعة، وإلى الخاصّ إن لم تكن المجموعة أو رفضت
         (2026-12-04: كان يذهب إلى الاثنين معًا فيصل مرّتين)."""
         return bool(self.general(text))
 
@@ -880,7 +871,7 @@ def item_image(src, it):
 
 
 def image_bytes(url, referer):
-    """الصورة نفسها (JPEG أو PNG، دون 10 م.ب) تُنزَّل هنا ثمّ تُرفع، فلا يتعثّر بها خادم تيلغرام. أو None."""
+    """الصورة نفسها (JPEG أو PNG، دون 10 م.ب) تُنزَّل هنا ثمّ تُرفع، فلا يتعثّر بها خادم تيليغرام. أو None."""
     for ref in (None, referer):     # بلا Referer أوّلًا (مخزن carateen يرفضه)، ثمّ به (مواقع تمنع الربط من خارجها)
         try:
             r = requests.get(url, headers={**UA, **({'Referer': ref} if ref else {})}, timeout=20)
@@ -905,7 +896,7 @@ def entry_photo(src, it):
 
 def site_albums(src, items):
     """جديد الموقع رسائلَ: (نصّ تحت الصور، صورها، النصّ نفسه بلا صور). حتّى عشر صورٍ في الرسالة،
-    ونصّها في حدود ما يقبله تيلغرام تحت الصور (1024)، أو 3500 إن لم تكن فيها صورة."""
+    ونصّها في حدود ما يقبله تيليغرام تحت الصور (1024)، أو 3500 إن لم تكن فيها صورة."""
     entries = site_entries(items)
     with ThreadPoolExecutor(6) as ex:
         photos = list(ex.map(lambda e: entry_photo(src, e[0]), entries))
@@ -1013,7 +1004,7 @@ def fmt_video(src, it, d):
     return text
 
 
-CAPTION_MAX = 1024      # أقصى نصٍّ تحت صورةٍ في تيلغرام، بوحدات UTF-16 (الرمز التعبيريّ بوحدتين)
+CAPTION_MAX = 1024      # أقصى نصٍّ تحت صورةٍ في تيليغرام، بوحدات UTF-16 (الرمز التعبيريّ بوحدتين)
 
 
 def u16(s):
@@ -1079,7 +1070,7 @@ def send_new(cfg, src, items, out=None):
     for to, part in parts.values():
         print(f"    {to['id']}: {len(part)}")
         if len(part) <= src.get('max_single', MAX_SINGLE):
-            for it in part:     # صورة الفيديو يرسلها البوت بنفسه: معاينة تيلغرام لرابط يوتيوب تغيب أحيانًا (2026-12-02)
+            for it in part:     # صورة الفيديو يرسلها البوت بنفسه: معاينة تيليغرام لرابط يوتيوب تغيب أحيانًا (2026-12-02)
                 d = det.get(it['key'][9:]) or {}
                 ok = bool(out(to, fmt_video(src, it, d), preview=True, photo=d.get('thumb'),
                               markup=yt_buttons(cfg, it))) and ok
@@ -1110,7 +1101,7 @@ def update_status(cfg, state, results, grp):
         else:
             lines.append(f'⚠️ {html.escape(src["name"])} — تعذّر فحصه آخر {times_ar(r[1])}{since}')
     text = '\n'.join(lines)
-    # في General من المجموعة إن كانت، وإلّا في الخاصّ؛ وإن انتقلت حُذفت القديمة
+    # في «عامّ» من المجموعة إن كانت، وإلّا في الخاصّ؛ وإن انتقلت حُذفت القديمة
     private = os.environ['TELEGRAM_CHAT_ID']
     chat = grp.id if grp.on else private
     mid, old = state.get('status_msg'), str(state.get('status_chat') or private)
@@ -1147,6 +1138,23 @@ def same(key):
     return re.sub(r'^https?://[^/]+', '', key)
 
 
+def prune_state(cfg, state):
+    """يحذف من الحالة سجلّ كلّ مصدرٍ لم يعد في الإعداد (أُزيل مصدره، مثل github-stars في 2026-12-10)، فلا يبقى فيها
+    ما لا يقرؤه أحد. والمصدر الموقوف (enabled: false) باقٍ في الإعداد فيبقى سجلّه. ويعيد ما حُذف."""
+    ids = {s['id'] for s in cfg['sources']}
+    gone = set()
+    for part in ('seen', 'groups', 'last_new', 'checked', 'fail'):
+        for sid in [k for k in state.get(part, {}) if k not in ids]:
+            state[part].pop(sid)
+            gone.add(sid)
+    if 'off' in state:
+        gone |= {sid for sid in state['off'] if sid not in ids}
+        state['off'] = [sid for sid in state['off'] if sid in ids]
+    if gone:
+        print('حُذف من الحالة سجلّ ما لم يعد في الإعداد:', '، '.join(sorted(gone)))
+    return sorted(gone)
+
+
 def run(args):
     cfg = load_json(CFG_PATH, None)
     state = load_json(STATE_PATH, {})
@@ -1157,9 +1165,10 @@ def run(args):
     state.setdefault('off', [])
     state.setdefault('checked', {})
     send = not (args.dry or args.probe)
-    grp = Group(state)
+    grp = Group(state, cfg=cfg)
     if send:
         grp.ensure_topics(cfg)
+        prune_state(cfg, state)
     total = 0
     results = {}
     for src in cfg['sources']:
@@ -1171,7 +1180,8 @@ def run(args):
         seen_list = state['seen'].get(sid, [])
         seen = {same(k) for k in seen_list}
         every, last = src.get('every_hours'), state['checked'].get(sid)
-        if every and last and not args.probe and seen_list and                 datetime.now().astimezone() - datetime.fromisoformat(last) < timedelta(hours=every, minutes=-10):
+        due_gap = timedelta(hours=every or 0, minutes=-10)
+        if every and last and not args.probe and seen_list and datetime.now().astimezone() - datetime.fromisoformat(last) < due_gap:
             results[sid] = ('none', 0)      # لا يُفحص في كلّ نبضة (every_hours)
             continue
         t0 = time.time()
@@ -1203,7 +1213,6 @@ def run(args):
             # مجموعةٌ جديدة (قناة أو مستودع أُضيف): تُسجَّل عناصرها بلا إرسال
             fresh = [it for it in fresh if it['group'] in groups]
             groups |= {it['group'] for it in items}
-        fresh = [it for it in fresh if not it.get('quiet')]     # يُسجَّل ولا يُرسل (إصدارٌ تجريبيّ)
         revived = sid in state['off'] and src.get('enabled', True)    # مصدرٌ أُعيد بعد إيقافه: ما فاته قديم
         # مصدرٌ صار يُعرف عنصره بعنوانه (key: title) وسجلّه كلّه روابط: كلّ ما في الصفحة «جديد» بمفتاحه الجديد
         rekeyed = src.get('key') == 'title' and bool(seen_list) and not any(k.startswith('t:') for k in seen_list)
@@ -1259,7 +1268,7 @@ def send_recent(hours, dry=False):
     والمصدر الذي لا تاريخ فيه يُذكر في آخر رسالة."""
     cfg = load_json(CFG_PATH, None)
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec='seconds')
-    grp = Group(load_json(STATE_PATH, {}), create=False)     # مواضيع المواقع من state.json، وGeneral للعناوين
+    grp = Group(load_json(STATE_PATH, {}), create=False, cfg=cfg)     # مواضيع المواقع من state.json، و«عامّ» للعناوين
     show = (lambda t, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None:
             print('---\n' + (f'[صورة: {photo if isinstance(photo, str) else "مرفوعة"}]\n' if photo else '')
                   + (f'[ألبوم: {len(album)} صور]\n' if album else '') + t
@@ -1281,8 +1290,7 @@ def send_recent(hours, dry=False):
         if not any(it.get('date') for it in items):
             undated.append(src['name'])
             continue
-        recent = sorted((it for it in items if it.get('date', '') >= cutoff and not it.get('quiet')),
-                        key=lambda it: it['date'])
+        recent = sorted((it for it in items if it.get('date', '') >= cutoff), key=lambda it: it['date'])
         print(f"✓ {src['id']}: {len(recent)} في آخر {hours_ar(hours)}")
         total += len(recent)
         if recent:
@@ -1305,10 +1313,10 @@ def main():
                     help='أرسل ما نُشر في آخر عددٍ من الساعات (مع --dry: اطبعه فقط)')
     args = ap.parse_args()
     if args.test:
-        ok = bool(tg_send('✅ بوت المواقع يعمل.'))
+        ok = bool(tg_send('✅ مراقب المواقع يعمل.'))
         grp = Group({}, create=False)
-        if grp.id:      # والمجموعة: رسالةٌ في General
-            j = tg_post(grp.id, '✅ بوت المواقع يعمل في مجموعة المواضيع.')
+        if grp.id:      # والمجموعة: رسالةٌ في «عامّ»
+            j = tg_post(grp.id, '✅ مراقب المواقع يعمل في مجموعة المواضيع.')
             print('المجموعة:', 'تعمل' if j.get('ok') else j.get('description'))
             ok = bool(j.get('ok')) and ok
         sys.exit(0 if ok else 1)

@@ -1,6 +1,6 @@
 name: send-recent
 
-# يرسل إلى تيلغرام ما نُشر في آخر عددٍ من الساعات، من كلّ مصدرٍ يذكر وقت النشر. لا يغيّر state.json.
+# يرسل إلى تيليغرام ما نُشر في آخر عددٍ من الساعات، من كلّ مصدرٍ يذكر وقت النشر. لا يغيّر state.json.
 on:
   workflow_dispatch:
     inputs:
@@ -38,6 +38,5 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
           HOURS: ${{ inputs.hours }}
         run: python sitewatch.py --recent "$HOURS"

@@ -40,16 +40,16 @@ jobs:
             echo "::error::السرّ TELEGRAM_TOKEN أو TELEGRAM_CHAT_ID غير موجود. توقّف التشغيل قبل الفحص."
             exit 1
           fi
-          # أربع محاولات: انقطاعٌ عابر في الاتّصال بتيلغرام لا يُسقط الفحص
+          # أربع محاولات: انقطاعٌ عابر في الاتّصال بتيليغرام لا يُسقط الفحص
           resp=$(curl -sS --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors "https://api.telegram.org/bot${TELEGRAM_TOKEN}/getMe" || true)
           case "$resp" in
             *'"ok":true'*)
               echo "البوت يردّ." ;;
             *'"ok":false'*)
-              echo "::error::رفض تيلغرام رمز البوت: ${resp}. توقّف التشغيل قبل الفحص حتّى لا يضيع جديد."
+              echo "::error::رفض تيليغرام رمز البوت: ${resp}. توقّف التشغيل قبل الفحص حتّى لا يضيع جديد."
               exit 1 ;;
             *)
-              echo "::error::لم يردّ تيلغرام بعد أربع محاولات (والرمز لم يُرفض). توقّف هذا التشغيل قبل الفحص حتّى لا يضيع جديد، والتالي في موعده."
+              echo "::error::لم يردّ تيليغرام بعد أربع محاولات (والرمز لم يُرفض). توقّف هذا التشغيل قبل الفحص حتّى لا يضيع جديد، والتالي في موعده."
               exit 1 ;;
           esac
 
@@ -94,7 +94,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: python sitewatch.py
 
       - name: نبضة الصحّة (اختياريّة)
@@ -142,14 +141,23 @@ jobs:
           # التشغيلات بلا توقّف إن لم يُطبَّق مؤقّت الانتظار.
           MIN_AGE: 300
         run: |
+          # تنبيهٌ واحد: في «عامّ» من مجموعة المواضيع، وإلى المحادثة الخاصّة إن لم تكن المجموعة أو رفضت
+          # (كان يذهب إلى الاثنين معًا فيصل مرّتين).
+          say() {
+            curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --data-urlencode "chat_id=$1" --data-urlencode "text=⚠️ مراقب المواقع: $2" || true
+          }
           warn() {
             echo "::error::$1"
             [ -n "$TG_TOKEN" ] || return 0
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${TG_CHAT}" \
-              --data-urlencode "text=⚠️ ${GITHUB_REPOSITORY}: $2") || true
-            echo "Telegram warning: HTTP ${code:-none}"
-            [ -n "$TG_GROUP" ] && curl -sS -o /dev/null --max-time 30 "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --data-urlencode "chat_id=${TG_GROUP}" --data-urlencode "text=⚠️ ${GITHUB_REPOSITORY}: $2" || true
+            code=""
+            if [ -n "$TG_GROUP" ]; then
+              code=$(say "$TG_GROUP" "$2")
+              echo "Telegram warning (group): HTTP ${code:-none}"
+            fi
+            if [ "$code" != "200" ]; then
+              code=$(say "$TG_CHAT" "$2")
+              echo "Telegram warning (private chat): HTTP ${code:-none}"
+            fi
           }
           if [ -z "$TG_TOKEN" ]; then
             echo "No bot token yet, so the chain stops here."
