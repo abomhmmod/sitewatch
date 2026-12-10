@@ -341,7 +341,7 @@ class Run(Base):
             sys.argv = argv
         self.assertEqual(e.exception.code, 0)
         texts = [d['text'] for d in self.tg.of('sendMessage')]
-        self.assertEqual(texts, ['✅ مراقب المواقع يعمل.', '✅ مراقب المواقع يعمل في مجموعة المواضيع.'])
+        self.assertEqual(texts, ['✅ مراقب المواقع يعمل.', '✅ مراقب المواقع يعمل في مجموعة «صندوق التنبيهات».'])
 
 
 class Messages(Base):

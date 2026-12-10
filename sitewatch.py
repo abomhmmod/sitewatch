@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-SiteWatch · مراقب المواقع — يفحص المواقع التي تتابعها، ويرسل جديدها إلى مجموعة المواضيع «صندوق التنبيهات» في تيليغرام.
+SiteWatch · مراقب المواقع — يفحص المواقع التي تتابعها، ويرسل جديدها إلى مجموعة التبويبات «صندوق التنبيهات» في تيليغرام.
 
   python sitewatch.py            فحص وإرسال (يحفظ ما أرسله في state.json)
   python sitewatch.py --dry      فحص بلا إرسال وبلا حفظ: يطبع ما كان سيُرسل
@@ -9,7 +9,7 @@ SiteWatch · مراقب المواقع — يفحص المواقع التي تت
 
 المصادر في config.public.json. والأسرار من متغيّرات البيئة:
   TELEGRAM_TOKEN و TELEGRAM_CHAT_ID  البوت والمحادثة الخاصّة (احتياطٌ إن رفضت المجموعة)
-  TELEGRAM_GROUP_ID                  مجموعة المواضيع: موضوعٌ لكلّ موقع، و«حال المواقع» والتنبيهات في «عامّ»
+  TELEGRAM_GROUP_ID                  مجموعة التبويبات: تبويبٌ لكلّ موقع، و«حال المواقع» والتنبيهات في «عامّ»
   YT_API_KEY                         مفتاح YouTube Data API
   YT_SUBSCRIBER                      رابط قناتك: تؤخذ القنوات من اشتراكاتك العامّة، فتتحدّث وحدها
   YT_CHANNELS                        احتياط: معرّفات قنوات (UC...)، إن لم تُقرأ الاشتراكات
@@ -490,7 +490,7 @@ def tg(method, files=None, **data):
 
 
 def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, photo=None, album=None, fallback=None):
-    """رسالةٌ إلى محادثة، أو إلى موضوعٍ فيها؛ ويعيد ردّ تيليغرام كما هو.
+    """رسالةٌ إلى محادثة، أو إلى تبويبٍ فيها؛ ويعيد ردّ تيليغرام كما هو.
     ومع photo (رابط صورةٍ أو بايتاتها): صورةٌ والنصّ تحتها. ومع album (صورتان إلى عشر، روابط أو بايتات):
     ألبومٌ والنصّ تحته (والألبوم لا يقبل أزرارًا). فإن رفض تيليغرام الصور أُرسل fallback نصًّا،
     أو النصّ نفسه بمعاينة رابطه إن لم يكن."""
@@ -553,38 +553,38 @@ GROUP_GONE = re.compile(r'chat not found|not enough rights|not a forum|have no r
 
 
 def topic_key(src):
-    """مفتاح موضوع المصدر في المجموعة: «topic» إن ضُمّ إلى موضوع مصدرٍ آخر، وإلّا معرّفه."""
+    """مفتاح تبويب المصدر في المجموعة: «topic» إن ضُمّ إلى تبويب مصدرٍ آخر، وإلّا معرّفه."""
     return src.get('topic') or src['id']
 
 
 def topic_title(src):
-    """اسم موضوع المصدر: «topic_name» إن كان (لموضوعٍ يجمع مصدرين)، وإلّا رمزه واسمه."""
+    """اسم تبويب المصدر: «topic_name» إن كان (لتبويبٍ يجمع مصدرين)، وإلّا رمزه واسمه."""
     return src.get('topic_name') or f"{src.get('icon', '🔔')} {src['name']}"
 
 
-GENERAL_THREAD = 1       # موضوع «عامّ» في مجموعة المواضيع: يُكتب فيه بلا رقم موضوع، ولا يُحذف ولا يُسمّى من هنا أبدًا
+GENERAL_THREAD = 1       # تبويب «عامّ» في مجموعة التبويبات: يُكتب فيه بلا رقم تبويب، ولا يُحذف ولا يُسمّى من هنا أبدًا
 
 
 def foreign_topics(cfg):
-    """أرقام المواضيع التي لا يمسّها مراقب المواقع: «عامّ»، ومواضيع البوتات الأخرى المذكورة بأرقامها في keep_topics."""
+    """أرقام التبويبات التي لا يمسّها مراقب المواقع: «عامّ»، وتبويبات البوتات الأخرى المذكورة بأرقامها في keep_topics."""
     return {GENERAL_THREAD} | {int(k) for k in (cfg or {}).get('keep_topics', []) if not isinstance(k, str)}
 
 
 class Group:
-    """مجموعة المواضيع (السرّ TELEGRAM_GROUP_ID): موضوعٌ لكلّ موقع يصنعه البوت، و«حال المواقع» والتنبيهات في «عامّ».
+    """مجموعة التبويبات (السرّ TELEGRAM_GROUP_ID): تبويبٌ لكلّ موقع يصنعه البوت، و«حال المواقع» والتنبيهات في «عامّ».
     فإن لم تُضبط، أو رفضت الإرسال، وصل كلّ شيءٍ إلى المحادثة الخاصّة كما كان، مع تنبيهٍ واحد."""
 
     def __init__(self, state, create=True, cfg=None):
         self.id = os.environ.get('TELEGRAM_GROUP_ID', '').strip()
-        self.create = create     # send-recent لا يحفظ state.json، فلا يصنع مواضيع: ما لا موضوع له يذهب إلى «عامّ»
+        self.create = create     # send-recent لا يحفظ state.json، فلا يصنع تبويبات: ما لا تبويب له يذهب إلى «عامّ»
         self.skip = False        # رفضت المجموعة في هذا الفحص، فلا تُجرَّب ثانيةً حتّى الفحص القادم
         g = state.get('group') or {}
-        if g.get('id') != self.id:   # مجموعةٌ أخرى: مواضيعها غير مواضيع القديمة
+        if g.get('id') != self.id:   # مجموعةٌ أخرى: تبويباتها غير تبويبات القديمة
             g = {'id': self.id, 'topics': {}, 'unpin': []}
         if create:
             state['group'] = g
         self.g = g
-        self.titles = {}         # مفتاح الموضوع ← اسمه، من الإعداد (ensure_topics)
+        self.titles = {}         # مفتاح التبويب ← اسمه، من الإعداد (ensure_topics)
         self.foreign = foreign_topics(cfg)      # لا تُحذف ولا تُسمّى، مهما كان ما في السجلّ
 
     @property
@@ -600,16 +600,16 @@ class Group:
         self.skip = True
         if not self.g.get('down'):
             self.g['down'] = True
-            tg_send(f'⚠️ مجموعة المواضيع رفضت الإرسال ({html.escape(why[:150])})، '
-                    'فصار الجديد يصلك هنا حتّى تُصلَح. أعد البوت مشرفًا فيها بصلاحيّة إدارة المواضيع.')
+            tg_send(f'⚠️ مجموعة «صندوق التنبيهات» رفضت الإرسال ({html.escape(why[:150])})، '
+                    'فصار الجديد يصلك هنا حتّى تُصلَح. أعد البوت مشرفًا فيها بصلاحيّة «إدارة المواضيع» (Manage Topics).')
         return True
 
     def worked(self):
         if self.g.pop('down', None):
-            tg_send('✅ عادت مجموعة المواضيع تعمل، فصار الجديد يصل إليها.')
+            tg_send('✅ عادت مجموعة «صندوق التنبيهات» تعمل، فصار الجديد يصل إليها.')
 
     def topic(self, src):
-        """رقم موضوع الموقع (يُصنع إن لم يكن)، أو None لموضوع «عامّ»، أو False إن رفضت المجموعة."""
+        """رقم تبويب الموقع (يُصنع إن لم يكن)، أو None لتبويب «عامّ»، أو False إن رفضت المجموعة."""
         sid = topic_key(src)
         if sid in self.g['topics'] or not self.create:
             return self.g['topics'].get(sid)
@@ -618,51 +618,51 @@ class Group:
         if not j.get('ok'):
             if self.refused(j):
                 return False
-            print(f'تعذّر صنع موضوع {sid}:', j.get('description'))
+            print(f'تعذّر صنع تبويب {sid}:', j.get('description'))
             return None
         self.g['topics'][sid] = j['result']['message_thread_id']
         self.g.setdefault('names', {})[sid] = name
-        self.g['unpin'].append(sid)       # تيليغرام يثبّت أوّل رسالةٍ في الموضوع الجديد، فيُلغى تثبيتها بعدها
+        self.g['unpin'].append(sid)       # تيليغرام يثبّت أوّل رسالةٍ في التبويب الجديد، فيُلغى تثبيتها بعدها
         return self.g['topics'][sid]
 
     def forget(self, key):
-        """ينسى موضوعًا من السجلّ دون أن يمسّه في تيليغرام."""
+        """ينسى تبويبًا من السجلّ دون أن يمسّه في تيليغرام."""
         self.g['topics'].pop(key, None)
         self.g.get('names', {}).pop(key, None)
         if key in self.g['unpin']:
             self.g['unpin'].remove(key)
 
     def drop(self, key):
-        """يحذف موضوعًا لم يعد مصدرٌ يرسل إليه (أُزيل مصدره أو ضُمّ إلى موضوعٍ آخر)، برسائله.
-        وموضوع «عامّ» ومواضيع البوتات الأخرى (self.foreign) لا تُحذف مهما كان: تُنسى من السجلّ فقط."""
+        """يحذف تبويبًا لم يعد مصدرٌ يرسل إليه (أُزيل مصدره أو ضُمّ إلى تبويبٍ آخر)، برسائله.
+        وتبويب «عامّ» وتبويبات البوتات الأخرى (self.foreign) لا تُحذف مهما كان: تُنسى من السجلّ فقط."""
         tid = self.g['topics'][key]
         if tid in self.foreign:
-            print(f'موضوع {key} ({tid}) ليس لمراقب المواقع: يُنسى من السجلّ ولا يُحذف')
+            print(f'تبويب {key} ({tid}) ليس لمراقب المواقع: يُنسى من السجلّ ولا يُحذف')
             self.forget(key)
             return
         j = tg('deleteForumTopic', chat_id=self.id, message_thread_id=tid)
         if j.get('ok') or THREAD_GONE.search(j.get('description', '')):
-            print(f'حُذف موضوع {key} ({tid})')
+            print(f'حُذف تبويب {key} ({tid})')
             self.forget(key)
         elif not self.refused(j):
-            print(f'تعذّر حذف موضوع {key}:', j.get('description'))
+            print(f'تعذّر حذف تبويب {key}:', j.get('description'))
 
     def ensure_topics(self, cfg):
-        """يرتّب المواضيع على الإعداد: يحذف ما لا يرسل إليه مصدر، ويعيد تسمية ما تغيّر اسمه،
-        ويصنع موضوع كلّ موقعٍ مفعّل بترتيب الإعداد فتظهر كلّها من أوّل فحص.
-        ولا يمسّ «عامّ» ولا مواضيع البوتات الأخرى (keep_topics بأرقامها): لا حذف ولا تسمية."""
+        """يرتّب التبويبات على الإعداد: يحذف ما لا يرسل إليه مصدر، ويعيد تسمية ما تغيّر اسمه،
+        ويصنع تبويب كلّ موقعٍ مفعّل بترتيب الإعداد فتظهر كلّها من أوّل فحص.
+        ولا يمسّ «عامّ» ولا تبويبات البوتات الأخرى (keep_topics بأرقامها): لا حذف ولا تسمية."""
         self.foreign = foreign_topics(cfg)
         srcs = [s for src in cfg['sources'] for s in (src, shorts_of(src)) if s]
-        for s in srcs:      # اسم الموضوع من المصدر الذي يحمل مفتاحه، وإلّا من أوّل مصدرٍ يرسل إليه
+        for s in srcs:      # اسم التبويب من المصدر الذي يحمل مفتاحه، وإلّا من أوّل مصدرٍ يرسل إليه
             if topic_key(s) == s['id'] or topic_key(s) not in self.titles:
                 self.titles[topic_key(s)] = topic_title(s)
-        keep = {topic_key(s) for s in srcs}     # والمصادر الموقوفة تبقى مواضيعها، فإن أُعيدت عادت إليها
-        # ومفتاح موضوعٍ في keep_topics (معرّف مصدرٍ قديم) يبقى موضوعه بعد حذف مصدره
+        keep = {topic_key(s) for s in srcs}     # والمصادر الموقوفة تبقى تبويباتها، فإن أُعيدت عادت إليها
+        # ومفتاح تبويبٍ في keep_topics (معرّف مصدرٍ قديم) يبقى تبويبه بعد حذف مصدره
         keep |= {k for k in cfg.get('keep_topics', []) if isinstance(k, str)}
         for key, tid in list(self.g['topics'].items()):
             if key in keep:
                 continue
-            # موضوع بوتٍ آخر بقي في السجلّ من أيّام كان مصدرًا هنا (filecr-mine ← 11 «💿 برامجي»): drop ينساه ولا يحذفه
+            # تبويب بوتٍ آخر بقي في السجلّ من أيّام كان مصدرًا هنا (filecr-mine ← 11 «💿 برامجي»): drop ينساه ولا يحذفه
             if tid in self.foreign or self.on:
                 self.drop(key)
         names = self.g.setdefault('names', {})
@@ -675,10 +675,10 @@ class Group:
                 if j.get('ok') or 'NOT_MODIFIED' in j.get('description', ''):
                     names[key] = want
                 elif THREAD_GONE.search(j.get('description', '')):
-                    print(f'موضوع {key} ({tid}) لم يعد في المجموعة، فيُنسى (ويُصنع إن أُرسل إليه)')
+                    print(f'تبويب {key} ({tid}) لم يعد في المجموعة، فيُنسى (ويُصنع إن أُرسل إليه)')
                     self.g['topics'].pop(key)
                 elif not self.refused(j):
-                    print(f'تعذّرت تسمية موضوع {key}:', j.get('description'))
+                    print(f'تعذّرت تسمية تبويب {key}:', j.get('description'))
         for src in cfg['sources']:
             if src.get('enabled', True):
                 for s in (src, shorts_of(src)):
@@ -686,7 +686,7 @@ class Group:
                         self.topic(s)
 
     def send(self, src, text, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None):
-        """جديد الموقع إلى موضوعه؛ ويعيد رقم الرسالة أو False كما تفعل tg_send."""
+        """جديد الموقع إلى تبويبه؛ ويعيد رقم الرسالة أو False كما تفعل tg_send."""
         for attempt in (1, 2):
             if not self.on:
                 break
@@ -701,7 +701,7 @@ class Group:
                     self.g['unpin'].remove(topic_key(src))
                 return j['result']['message_id']
             if attempt == 1 and tid and THREAD_GONE.search(j.get('description', '')):
-                print(f'موضوع {topic_key(src)} حُذف، فيُصنع من جديد')
+                print(f'تبويب {topic_key(src)} حُذف، فيُصنع من جديد')
                 self.g['topics'].pop(topic_key(src), None)
                 continue
             if self.refused(j):
@@ -711,7 +711,7 @@ class Group:
         return tg_send(text, preview, markup, silent, photo, album, fallback)
 
     def general(self, text, silent=False):
-        """رسالةٌ إلى موضوع «عامّ» في المجموعة (بلا رقم موضوع)، أو إلى الخاصّ إن لم تكن."""
+        """رسالةٌ إلى تبويب «عامّ» في المجموعة (بلا رقم تبويب)، أو إلى الخاصّ إن لم تكن."""
         if self.on:
             j = tg_post(self.id, text, silent=silent)
             if j.get('ok'):
@@ -1031,9 +1031,9 @@ def day_time(t):
 
 
 def shorts_of(src):
-    """موضوع Shorts يوتيوب (إعداد «shorts» في مصدر يوتيوب): وجهة إرسالٍ فقط، ومفاتيحه وحاله في مصدر يوتيوب نفسه."""
+    """تبويب Shorts يوتيوب (إعداد «shorts» في مصدر يوتيوب): وجهة إرسالٍ فقط، ومفاتيحه وحاله في مصدر يوتيوب نفسه."""
     s = src.get('shorts') if src.get('type') == 'youtube' else None
-    if not isinstance(s, dict):     # ولا موضوع لها إن لم تُضبط، أو كانت "skip" (لا تُرسل أصلًا)
+    if not isinstance(s, dict):     # ولا تبويب لها إن لم تُضبط، أو كانت "skip" (لا تُرسل أصلًا)
         return None
     return {'id': s.get('id', src['id'] + '-shorts'), 'icon': s.get('icon', '📱'),
             'name': s.get('name', src['name'] + ' · Shorts'), 'type': 'youtube'}
@@ -1041,7 +1041,7 @@ def shorts_of(src):
 
 def send_new(cfg, src, items, out=None):
     """يرسل جديد مصدرٍ (الأقدم أوّلًا) بـ out(وجهة، نصّ): فيديوهات يوتيوب كلٌّ في رسالة بأزرارها،
-    والـShorts في موضوعها إن كان لها موضوع، ولا تُرسل إن كان إعدادها "skip"؛ وغيرها رسالةٌ للموقع."""
+    والـShorts في تبويبها إن كان لها تبويب، ولا تُرسل إن كان إعدادها "skip"؛ وغيرها رسالةٌ للموقع."""
     out = out or (lambda to, t, **k: tg_send(t, **k))
     ok = True
     if src['type'] != 'youtube':
@@ -1268,7 +1268,7 @@ def send_recent(hours, dry=False):
     والمصدر الذي لا تاريخ فيه يُذكر في آخر رسالة."""
     cfg = load_json(CFG_PATH, None)
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec='seconds')
-    grp = Group(load_json(STATE_PATH, {}), create=False, cfg=cfg)     # مواضيع المواقع من state.json، و«عامّ» للعناوين
+    grp = Group(load_json(STATE_PATH, {}), create=False, cfg=cfg)     # تبويبات المواقع من state.json، و«عامّ» للعناوين
     show = (lambda t, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None:
             print('---\n' + (f'[صورة: {photo if isinstance(photo, str) else "مرفوعة"}]\n' if photo else '')
                   + (f'[ألبوم: {len(album)} صور]\n' if album else '') + t
@@ -1316,7 +1316,7 @@ def main():
         ok = bool(tg_send('✅ مراقب المواقع يعمل.'))
         grp = Group({}, create=False)
         if grp.id:      # والمجموعة: رسالةٌ في «عامّ»
-            j = tg_post(grp.id, '✅ مراقب المواقع يعمل في مجموعة المواضيع.')
+            j = tg_post(grp.id, '✅ مراقب المواقع يعمل في مجموعة «صندوق التنبيهات».')
             print('المجموعة:', 'تعمل' if j.get('ok') else j.get('description'))
             ok = bool(j.get('ok')) and ok
         sys.exit(0 if ok else 1)
