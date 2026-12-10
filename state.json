@@ -3110,6 +3110,7 @@
    "yt:video:JRxEKgJqDys",
    "yt:video:m7mivLWWcUc",
    "yt:video:V053yMD6dfI",
+   "yt:video:fgiOijyNg8Y",
    "yt:video:KvyCiXKTFdE",
    "yt:video:gm8JkpI1jcU",
    "yt:video:RFipCgGY_-g",
@@ -3124,7 +3125,6 @@
    "yt:video:tF11faKzv8E",
    "yt:video:iL1F8_JIVYo",
    "yt:video:5dcWh4eqyGI",
-   "yt:video:XP-5ScH6X4Q",
    "yt:video:S4neVGy33Ac",
    "yt:video:VNKCb5TuOBM",
    "yt:video:F3quHWek_N4",
@@ -4241,6 +4241,7 @@
    "yt:video:N_LUXBUlAx8",
    "yt:video:VEcpBSCfK-A",
    "yt:video:8SHKBPJSi2E",
+   "yt:video:Ijuq9uK41P8",
    "yt:video:lQuNOZc_3HE",
    "yt:video:QQtprV1AIMs",
    "yt:video:hkY4adjfST8",
@@ -4255,7 +4256,6 @@
    "yt:video:XKflLnC9e-U",
    "yt:video:9k20qLaIexY",
    "yt:video:IhW9XC14w08",
-   "yt:video:-HVOMF8yq3g",
    "yt:video:kjG6Le3MHp4",
    "yt:video:LTAtvpH8oDw",
    "yt:video:CskC30ik1xk",
@@ -5175,6 +5175,8 @@
    "yt:video:CNq4glcTzjo",
    "yt:video:qXD2jPxWJzU",
    "yt:video:Sv25I_9KdrU",
+   "yt:video:XP-5ScH6X4Q",
+   "yt:video:-HVOMF8yq3g",
    "yt:video:NXnnmZ2drRw",
    "yt:video:8gcng2ywR2E",
    "yt:video:EG4UV1yN_uY",
@@ -9948,8 +9950,8 @@
   ]
  },
  "fail": {
-  "mycima-series": 3,
-  "mycima-movies": 3
+  "mycima-series": 4,
+  "mycima-movies": 4
  },
  "groups": {
   "youtube": [
@@ -10148,9 +10150,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-10T07:21:44",
+ "last_run": "2026-12-10T08:22:32",
  "last_new": {
-  "youtube": "2026-12-10T06:19:46+03:00",
+  "youtube": "2026-12-10T08:22:20+03:00",
   "anime4up": "2026-12-10T07:21:27+03:00",
   "stardima": "2026-12-09T18:47:19+03:00",
   "fitgirl": "2026-12-10T03:41:10+03:00",
@@ -10199,17 +10201,17 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-10T07:21:20+03:00",
-  "anikoto": "2026-12-10T07:21:21+03:00",
-  "wco": "2026-12-10T07:21:22+03:00",
-  "anime4up": "2026-12-10T07:21:27+03:00",
-  "stardima": "2026-12-10T07:21:33+03:00",
-  "topcinema": "2026-12-10T07:21:35+03:00",
-  "impractical-jokers": "2026-12-10T07:21:36+03:00",
-  "laroza-series": "2026-12-10T07:21:42+03:00",
-  "laroza-movies": "2026-12-10T07:21:43+03:00",
-  "fitgirl": "2026-12-10T07:21:44+03:00",
-  "carateen": "2026-12-10T07:21:32+03:00",
+  "youtube": "2026-12-10T08:22:20+03:00",
+  "anikoto": "2026-12-10T08:22:20+03:00",
+  "wco": "2026-12-10T08:22:21+03:00",
+  "anime4up": "2026-12-10T08:22:22+03:00",
+  "stardima": "2026-12-10T08:22:26+03:00",
+  "topcinema": "2026-12-10T08:22:28+03:00",
+  "impractical-jokers": "2026-12-10T08:22:29+03:00",
+  "laroza-series": "2026-12-10T08:22:31+03:00",
+  "laroza-movies": "2026-12-10T08:22:31+03:00",
+  "fitgirl": "2026-12-10T08:22:32+03:00",
+  "carateen": "2026-12-10T08:22:26+03:00",
   "mycima-series": "2026-12-10T04:42:38+03:00",
   "mycima-movies": "2026-12-10T04:42:39+03:00"
  }
