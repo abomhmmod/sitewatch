@@ -2419,6 +2419,7 @@
    "yt:video:fF-R3GttpKs",
    "yt:video:nMry10irWEg",
    "yt:video:I11gBvOaTzI",
+   "yt:video:6iMxw6OGRGs",
    "yt:video:C3XjXvx1bOg",
    "yt:video:z6tvXB338O8",
    "yt:video:vWMfE_CnMRc",
@@ -2433,7 +2434,6 @@
    "yt:video:rVNNVD-v-r8",
    "yt:video:Wc_rCuNDUGA",
    "yt:video:_u5zGw2zvjA",
-   "yt:video:NqfERjjNDq4",
    "yt:video:F6y2mcUfLVA",
    "yt:video:eS-z2gQdI34",
    "yt:video:F7W1JVIhtT8",
@@ -4531,6 +4531,7 @@
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
    "yt:video:rTgwZR3T_uo",
+   "yt:video:-A8ZJ4f0jvc",
    "yt:video:6OG-B5M4Wrw",
    "yt:video:ZpSSMDOM3GY",
    "yt:video:eq56kpsyKxw",
@@ -4545,7 +4546,6 @@
    "yt:video:OfhgRCJwyDo",
    "yt:video:zB8UOl0Q7nY",
    "yt:video:ibue6Gqus-0",
-   "yt:video:9cz6XZzGJUA",
    "yt:video:Z0Ubfm9CkUo",
    "yt:video:KPezcvpfkto",
    "yt:video:dOHqXKxA8UU",
@@ -4921,6 +4921,7 @@
    "yt:video:7O_58BklxkU",
    "yt:video:PXJZmA7MYH4",
    "yt:video:iX4oo8j-mjQ",
+   "yt:video:RwuyqjbwMv8",
    "yt:video:FPgbOUoHEiw",
    "yt:video:qee5_2S27ew",
    "yt:video:FlHDvc-Julg",
@@ -4935,7 +4936,6 @@
    "yt:video:XOp7n9JNat0",
    "yt:video:8-Dmz0kcLzQ",
    "yt:video:4RElQW-Z7s4",
-   "yt:video:JqvVfsD8mcc",
    "yt:video:1MU18RCUR-w",
    "yt:video:kbUeL25BUF8",
    "yt:video:2VeiGxWpuho",
@@ -5210,6 +5210,9 @@
    "yt:video:CNq4glcTzjo",
    "yt:video:qXD2jPxWJzU",
    "yt:video:Sv25I_9KdrU",
+   "yt:video:NqfERjjNDq4",
+   "yt:video:9cz6XZzGJUA",
+   "yt:video:JqvVfsD8mcc",
    "yt:video:wc5IVG_ylHY",
    "yt:video:p0k4LSNbgqI",
    "yt:video:3vCFOM_9Hgs",
@@ -8370,10 +8373,7 @@
    "yt:video:JOaRN1tsv_E",
    "yt:video:gP3btRn1rNU",
    "yt:video:f2ivjQg8GEg",
-   "yt:video:iGVrRx1XUOE",
-   "yt:video:EGKRyhN9z18",
-   "yt:video:EWxAG9zpZOM",
-   "yt:video:x4rLD_v5dpU"
+   "yt:video:iGVrRx1XUOE"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=160913",
@@ -10343,7 +10343,10 @@
    "t:مشاهده فيلم مساله حياه او موت 2026 كامل اون لاين hd"
   ]
  },
- "fail": {},
+ "fail": {
+  "mycima-series": 1,
+  "mycima-movies": 1
+ },
  "groups": {
   "youtube": [
    "UC-4KnPMmZzwAzW7SbVATUZQ",
@@ -10541,9 +10544,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-12T11:01:28",
+ "last_run": "2026-12-12T12:02:26",
  "last_new": {
-  "youtube": "2026-12-12T11:00:23+03:00",
+  "youtube": "2026-12-12T12:02:10+03:00",
   "anime4up": "2026-12-11T23:11:57+03:00",
   "stardima": "2026-12-11T17:01:42+03:00",
   "fitgirl": "2026-12-12T06:21:50+03:00",
@@ -10592,17 +10595,17 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-12T11:00:23+03:00",
-  "anikoto": "2026-12-12T11:00:24+03:00",
-  "wco": "2026-12-12T11:00:25+03:00",
-  "anime4up": "2026-12-12T11:00:26+03:00",
-  "stardima": "2026-12-12T11:00:31+03:00",
-  "topcinema": "2026-12-12T11:00:32+03:00",
-  "impractical-jokers": "2026-12-12T11:00:34+03:00",
-  "laroza-series": "2026-12-12T11:01:26+03:00",
-  "laroza-movies": "2026-12-12T11:01:27+03:00",
-  "fitgirl": "2026-12-12T11:01:28+03:00",
-  "carateen": "2026-12-12T11:00:30+03:00",
+  "youtube": "2026-12-12T12:02:10+03:00",
+  "anikoto": "2026-12-12T12:02:10+03:00",
+  "wco": "2026-12-12T12:02:11+03:00",
+  "anime4up": "2026-12-12T12:02:12+03:00",
+  "stardima": "2026-12-12T12:02:18+03:00",
+  "topcinema": "2026-12-12T12:02:20+03:00",
+  "impractical-jokers": "2026-12-12T12:02:21+03:00",
+  "laroza-series": "2026-12-12T12:02:24+03:00",
+  "laroza-movies": "2026-12-12T12:02:25+03:00",
+  "fitgirl": "2026-12-12T12:02:26+03:00",
+  "carateen": "2026-12-12T12:02:17+03:00",
   "mycima-series": "2026-12-12T11:01:13+03:00",
   "mycima-movies": "2026-12-12T11:01:25+03:00"
  }
