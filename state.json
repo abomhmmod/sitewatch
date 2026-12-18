@@ -1209,8 +1209,8 @@
    "https://carateen.tv/watch/sp/61692499/92036087",
    "https://carateen.tv/watch/sp/61692515/32532091",
    "https://carateen.tv/watch/sp/61692504/92946850",
-   "https://carateen.tv/watch/sp/61692479/12815325",
    "https://carateen.tv/watch/sp/61692479/26479554",
+   "https://carateen.tv/watch/sp/61692479/12815325",
    "https://carateen.tv/watch/sp/61692463/13471833",
    "https://carateen.tv/watch/sp/959/49001808",
    "https://carateen.tv/watch/sp/61692469/69048664",
@@ -4658,6 +4658,7 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:G3DklW2xCCA",
    "yt:video:2DuKnwyJqeA",
    "yt:video:-9WQQb1JWXI",
    "yt:video:I6ReRwCApfQ",
@@ -4672,7 +4673,6 @@
    "yt:video:jqZyQTm5qFU",
    "yt:video:doqmdWXRDws",
    "yt:video:oQ_vK3i_0sE",
-   "yt:video:Kklo9m4Ol-8",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
    "yt:video:KPezcvpfkto",
@@ -5337,6 +5337,7 @@
    "yt:video:JVr_mTQUZ6E",
    "yt:video:2XlQZhFnty4",
    "yt:video:72l4GAIJSYI",
+   "yt:video:Kklo9m4Ol-8",
    "yt:video:xgL5vySXidQ",
    "yt:video:6PYLlJXCmy4",
    "yt:video:ImioOCgnAo0",
@@ -8497,10 +8498,12 @@
    "yt:video:A8x9jLl0RjE",
    "yt:video:5DaVf5G5GsU",
    "yt:video:NN-0mZYfARQ",
-   "yt:video:hn-yEMLpbq0",
-   "yt:video:rKHUOTnY5dE"
+   "yt:video:hn-yEMLpbq0"
   ],
   "anime4up": [
+   "https://animee4up.com/?post_type=episode&p=161191",
+   "https://animee4up.com/?post_type=episode&p=161190",
+   "https://animee4up.com/?post_type=episode&p=161189",
    "https://animee4up.com/?post_type=episode&p=161188",
    "https://animee4up.com/?post_type=episode&p=161187",
    "https://animee4up.com/?post_type=episode&p=161186",
@@ -9097,10 +9100,7 @@
    "https://w1.anime4up.rest/?post_type=episode&p=158126",
    "https://w1.anime4up.rest/?post_type=episode&p=158125",
    "https://w1.anime4up.rest/?post_type=episode&p=158124",
-   "https://w1.anime4up.rest/?post_type=episode&p=158123",
-   "https://w1.anime4up.rest/?post_type=episode&p=158122",
-   "https://w1.anime4up.rest/?post_type=episode&p=158121",
-   "https://w1.anime4up.rest/?post_type=episode&p=158170"
+   "https://w1.anime4up.rest/?post_type=episode&p=158123"
   ],
   "mycima-series": [
    "https://mycima.fly/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d8%a7%d9%84%d9%85-%d8%a7%d9%81%d8%aa%d8%b1%d8%a7%d8%b6%d9%8a-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%85-%d8%a7%d9%84%d8%a7%d9%88-2/",
@@ -10750,10 +10750,10 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-18T07:25:38",
+ "last_run": "2026-12-18T08:26:51",
  "last_new": {
-  "youtube": "2026-12-18T07:25:17+03:00",
-  "anime4up": "2026-12-18T07:25:22+03:00",
+  "youtube": "2026-12-18T08:26:29+03:00",
+  "anime4up": "2026-12-18T08:26:35+03:00",
   "stardima": "2026-12-17T23:03:21+03:00",
   "fitgirl": "2026-12-18T05:22:50+03:00",
   "topcinema": "2026-12-18T06:24:23+03:00",
@@ -10801,18 +10801,18 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-18T07:25:17+03:00",
-  "anikoto": "2026-12-18T07:25:17+03:00",
-  "wco": "2026-12-18T07:25:19+03:00",
-  "anime4up": "2026-12-18T07:25:22+03:00",
-  "stardima": "2026-12-18T07:25:28+03:00",
-  "topcinema": "2026-12-18T07:25:30+03:00",
-  "impractical-jokers": "2026-12-18T07:25:31+03:00",
-  "laroza-series": "2026-12-18T07:25:35+03:00",
-  "laroza-movies": "2026-12-18T07:25:36+03:00",
-  "fitgirl": "2026-12-18T07:25:38+03:00",
-  "carateen": "2026-12-18T07:25:27+03:00",
-  "mycima-series": "2026-12-18T07:25:33+03:00",
-  "mycima-movies": "2026-12-18T07:25:34+03:00"
+  "youtube": "2026-12-18T08:26:29+03:00",
+  "anikoto": "2026-12-18T08:26:30+03:00",
+  "wco": "2026-12-18T08:26:31+03:00",
+  "anime4up": "2026-12-18T08:26:35+03:00",
+  "stardima": "2026-12-18T08:26:40+03:00",
+  "topcinema": "2026-12-18T08:26:42+03:00",
+  "impractical-jokers": "2026-12-18T08:26:43+03:00",
+  "laroza-series": "2026-12-18T08:26:46+03:00",
+  "laroza-movies": "2026-12-18T08:26:47+03:00",
+  "fitgirl": "2026-12-18T08:26:51+03:00",
+  "carateen": "2026-12-18T08:26:39+03:00",
+  "mycima-series": "2026-12-18T08:26:45+03:00",
+  "mycima-movies": "2026-12-18T08:26:45+03:00"
  }
 }
