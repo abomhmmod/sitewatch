@@ -1209,8 +1209,8 @@
    "https://carateen.tv/watch/sp/61692499/92036087",
    "https://carateen.tv/watch/sp/61692515/32532091",
    "https://carateen.tv/watch/sp/61692504/92946850",
-   "https://carateen.tv/watch/sp/61692479/26479554",
    "https://carateen.tv/watch/sp/61692479/12815325",
+   "https://carateen.tv/watch/sp/61692479/26479554",
    "https://carateen.tv/watch/sp/61692463/13471833",
    "https://carateen.tv/watch/sp/959/49001808",
    "https://carateen.tv/watch/sp/61692469/69048664",
@@ -3643,6 +3643,7 @@
    "yt:video:UHsSZ7lUvKM",
    "yt:video:JjhyYOKmFGM",
    "yt:video:zkbgLhBmzGo",
+   "yt:video:vgRREf8FWfg",
    "yt:video:-GrYNCNEHT4",
    "yt:video:GNX5znTvIqA",
    "yt:video:6w01Y271uKw",
@@ -3657,7 +3658,6 @@
    "yt:video:UvAkk4HRR70",
    "yt:video:tCWHUtcksc0",
    "yt:video:TBFXlhSS7Yo",
-   "yt:video:pAOzC7OAQXA",
    "yt:video:3L6UWZcZ6dU",
    "yt:video:6yORF8vvGBQ",
    "yt:video:GdmsLSs4NoQ",
@@ -5337,6 +5337,7 @@
    "yt:video:JVr_mTQUZ6E",
    "yt:video:2XlQZhFnty4",
    "yt:video:72l4GAIJSYI",
+   "yt:video:pAOzC7OAQXA",
    "yt:video:Kklo9m4Ol-8",
    "yt:video:xgL5vySXidQ",
    "yt:video:6PYLlJXCmy4",
@@ -8497,8 +8498,7 @@
    "yt:video:Ilwj8p3z2HA",
    "yt:video:A8x9jLl0RjE",
    "yt:video:5DaVf5G5GsU",
-   "yt:video:NN-0mZYfARQ",
-   "yt:video:hn-yEMLpbq0"
+   "yt:video:NN-0mZYfARQ"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161191",
@@ -10750,9 +10750,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-18T08:26:51",
+ "last_run": "2026-12-18T08:37:29",
  "last_new": {
-  "youtube": "2026-12-18T08:26:29+03:00",
+  "youtube": "2026-12-18T08:37:13+03:00",
   "anime4up": "2026-12-18T08:26:35+03:00",
   "stardima": "2026-12-17T23:03:21+03:00",
   "fitgirl": "2026-12-18T05:22:50+03:00",
@@ -10801,18 +10801,18 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-18T08:26:29+03:00",
-  "anikoto": "2026-12-18T08:26:30+03:00",
-  "wco": "2026-12-18T08:26:31+03:00",
-  "anime4up": "2026-12-18T08:26:35+03:00",
-  "stardima": "2026-12-18T08:26:40+03:00",
-  "topcinema": "2026-12-18T08:26:42+03:00",
-  "impractical-jokers": "2026-12-18T08:26:43+03:00",
-  "laroza-series": "2026-12-18T08:26:46+03:00",
-  "laroza-movies": "2026-12-18T08:26:47+03:00",
-  "fitgirl": "2026-12-18T08:26:51+03:00",
-  "carateen": "2026-12-18T08:26:39+03:00",
-  "mycima-series": "2026-12-18T08:26:45+03:00",
-  "mycima-movies": "2026-12-18T08:26:45+03:00"
+  "youtube": "2026-12-18T08:37:13+03:00",
+  "anikoto": "2026-12-18T08:37:13+03:00",
+  "wco": "2026-12-18T08:37:14+03:00",
+  "anime4up": "2026-12-18T08:37:15+03:00",
+  "stardima": "2026-12-18T08:37:20+03:00",
+  "topcinema": "2026-12-18T08:37:22+03:00",
+  "impractical-jokers": "2026-12-18T08:37:23+03:00",
+  "laroza-series": "2026-12-18T08:37:26+03:00",
+  "laroza-movies": "2026-12-18T08:37:27+03:00",
+  "fitgirl": "2026-12-18T08:37:29+03:00",
+  "carateen": "2026-12-18T08:37:20+03:00",
+  "mycima-series": "2026-12-18T08:37:24+03:00",
+  "mycima-movies": "2026-12-18T08:37:25+03:00"
  }
 }
