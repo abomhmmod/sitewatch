@@ -3293,6 +3293,7 @@
    "yt:video:d0msRWiVWzU",
    "yt:video:9SrPGCh38Rs",
    "yt:video:557tZrlmGmI",
+   "yt:video:zMaAi3Hg6YQ",
    "yt:video:VhincJ4qqQM",
    "yt:video:zzotnvk6UDM",
    "yt:video:8n-2M0pRNHk",
@@ -3307,7 +3308,6 @@
    "yt:video:QANwlG1RrHE",
    "yt:video:FZTO9SE0OFM",
    "yt:video:_fM7HSeC8k8",
-   "yt:video:eGjsp39vT-k",
    "yt:video:v6re0zre4Ec",
    "yt:video:8Bb9EJGsNEc",
    "yt:video:ZMQcDfN6Hr0",
@@ -4681,6 +4681,7 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:ZMABJjcXppk",
    "yt:video:iOCqW2I5Gok",
    "yt:video:mMNZTDFT5Ic",
    "yt:video:wqoBx4Ion10",
@@ -4695,7 +4696,6 @@
    "yt:video:ZFJytwSETqA",
    "yt:video:tltj1ZH2O2g",
    "yt:video:NHnVlF2OE0c",
-   "yt:video:VdaKe0Kkri4",
    "yt:video:6tMwLVpYLpc",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
@@ -5330,6 +5330,7 @@
    "yt:video:6LVcQ0Nu4S0",
    "yt:video:-l42pQVGJYU",
    "yt:video:Gr0bUX8igtQ",
+   "yt:video:yxn5-9R3GMA",
    "yt:video:DTgRTylyqYY",
    "yt:video:AurNOjbrIXA",
    "yt:video:U0Wa9twT1jU",
@@ -5344,7 +5345,6 @@
    "yt:video:l2-SsNEJn_4",
    "yt:video:by2JML4Kmxk",
    "yt:video:i3aKzuEPYG8",
-   "yt:video:SXqclijbhLY",
    "yt:video:aCSDlpP9rP4",
    "yt:video:moIVNWizJ4E",
    "yt:video:bPwLfYUyaGU",
@@ -5360,6 +5360,9 @@
    "yt:video:OEr98CB1HFA",
    "yt:video:JVr_mTQUZ6E",
    "yt:video:2XlQZhFnty4",
+   "yt:video:eGjsp39vT-k",
+   "yt:video:VdaKe0Kkri4",
+   "yt:video:SXqclijbhLY",
    "yt:video:1_vNC6Ydq_A",
    "yt:video:Rek0YwauCPo",
    "yt:video:2bu_x96ttIs",
@@ -8518,10 +8521,7 @@
    "yt:video:61pfDCvc3IA",
    "yt:video:f3RQnojzPGI",
    "yt:video:H3ZxwxxfMHg",
-   "yt:video:5lYg056dU3M",
-   "yt:video:KVjsCG1z15c",
-   "yt:video:2jG9X4JV5LY",
-   "yt:video:DPhkFsZPfnM"
+   "yt:video:5lYg056dU3M"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161452",
@@ -10601,8 +10601,8 @@
   ]
  },
  "fail": {
-  "mycima-series": 4,
-  "mycima-movies": 4
+  "mycima-series": 5,
+  "mycima-movies": 5
  },
  "groups": {
   "youtube": [
@@ -10801,9 +10801,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-21T07:36:58",
+ "last_run": "2026-12-21T08:37:55",
  "last_new": {
-  "youtube": "2026-12-21T05:34:09+03:00",
+  "youtube": "2026-12-21T08:37:42+03:00",
   "anime4up": "2026-12-21T01:29:51+03:00",
   "stardima": "2026-12-20T22:24:54+03:00",
   "fitgirl": "2026-12-21T07:36:58+03:00",
@@ -10852,17 +10852,17 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-21T07:36:33+03:00",
-  "anikoto": "2026-12-21T07:36:33+03:00",
-  "wco": "2026-12-21T07:36:34+03:00",
-  "anime4up": "2026-12-21T07:36:35+03:00",
-  "stardima": "2026-12-21T07:36:42+03:00",
-  "topcinema": "2026-12-21T07:36:43+03:00",
-  "impractical-jokers": "2026-12-21T07:36:44+03:00",
-  "laroza-series": "2026-12-21T07:36:48+03:00",
-  "laroza-movies": "2026-12-21T07:36:49+03:00",
-  "fitgirl": "2026-12-21T07:36:58+03:00",
-  "carateen": "2026-12-21T07:36:41+03:00",
+  "youtube": "2026-12-21T08:37:42+03:00",
+  "anikoto": "2026-12-21T08:37:43+03:00",
+  "wco": "2026-12-21T08:37:44+03:00",
+  "anime4up": "2026-12-21T08:37:44+03:00",
+  "stardima": "2026-12-21T08:37:51+03:00",
+  "topcinema": "2026-12-21T08:37:52+03:00",
+  "impractical-jokers": "2026-12-21T08:37:53+03:00",
+  "laroza-series": "2026-12-21T08:37:54+03:00",
+  "laroza-movies": "2026-12-21T08:37:55+03:00",
+  "fitgirl": "2026-12-21T08:37:55+03:00",
+  "carateen": "2026-12-21T08:37:50+03:00",
   "mycima-series": "2026-12-21T03:31:16+03:00",
   "mycima-movies": "2026-12-21T03:31:17+03:00"
  }
