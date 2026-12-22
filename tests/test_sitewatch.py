@@ -6,9 +6,11 @@ import copy
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,7 +171,9 @@ class Topics(Base):
         g = sw.Group(self.state(), cfg=CFG)
         g.general('x')
         g.alert('y')
-        for d in self.tg.of('sendMessage'):
+        sent = self.tg.of('sendMessage')
+        self.assertEqual([d['text'] for d in sent], ['x', 'y'])
+        for d in sent:
             self.assertNotIn('message_thread_id', d)
         self.assertFalse([m for m, _ in self.tg.calls if 'General' in m])     # no editGeneralForumTopic and the like
 
@@ -315,9 +319,135 @@ class Run(Base):
         self.tg.fail['sendMessage'] = {'ok': False, 'error_code': 400, 'description': 'Bad Request: boom'}
         st = self.scan()
         self.assertEqual(st['seen']['anikoto'], [self.ep(1)['key']])
+        texts = [d for d in self.tg.of('sendMessage')]
+        self.assertNotIn('parse_mode', texts[1])                       # refused as it is, then tried without formatting
+        self.assertIn('ep-2', texts[1]['text'])
         del self.tg.fail['sendMessage']
         st = self.scan()
         self.assertEqual(st['seen']['anikoto'][0], self.ep(2)['key'])
+
+    def test_only_what_did_not_arrive_is_sent_again(self):
+        self.items['anikoto'] = [self.ep(1)]
+        self.scan()
+        # titles long enough for one message each
+        new = [{'key': f'https://site.example/{n}', 'title': f'Name{n} ' + 'م' * 190, 'url': f'https://site.example/{n}?' + 'x' * 2500}
+               for n in range(3)]
+        self.items['anikoto'] = new[::-1] + [self.ep(1)]
+        real = self.tg.__class__.__call__
+
+        def tg(method, files=None, **d):
+            j = real(self.tg, method, files, **d)
+            return {'ok': False, 'description': 'no answer'} if method == 'sendMessage' and 'Name1' in d['text'] else j
+        sw.tg = tg
+        before = self.state_file()['checked']['anikoto']
+        st = self.scan()
+        self.assertEqual(len([d for d in self.tg.of('sendMessage') if 'Name' in d['text']]), 3)
+        self.assertNotIn(new[1]['key'], st['seen']['anikoto'])
+        self.assertIn(new[0]['key'], st['seen']['anikoto'])
+        self.assertIn(new[2]['key'], st['seen']['anikoto'])
+        self.assertEqual(st['checked']['anikoto'], before)
+        sw.tg = self.tg
+        st = self.scan()
+        again = [d['text'] for d in self.tg.of('sendMessage') if 'Name' in d['text']]
+        self.assertEqual(len(again), 1)
+        self.assertIn('Name1', again[0])
+        self.assertIn(new[1]['key'], st['seen']['anikoto'])
+
+    def state_file(self):
+        return json.loads(sw.STATE_PATH.read_text(encoding='utf-8'))
+
+    def test_state_is_saved_after_each_site_that_sent(self):
+        self.items = {'anikoto': [self.ep(1)], 'fitgirl': [self.ep(7)]}
+        self.scan()
+        self.items['anikoto'] = [self.ep(2), self.ep(1)]
+        kept = sw.READERS['fake']
+
+        def reader(src):
+            if src['id'] == 'fitgirl':
+                raise KeyboardInterrupt                                # the run is cut in the middle
+            return kept(src)
+        sw.READERS = {'fake': reader}
+        with self.assertRaises(KeyboardInterrupt):
+            self.scan()
+        self.assertEqual(self.state_file()['seen']['anikoto'][0], self.ep(2)['key'])
+
+    def test_a_channel_left_and_taken_again_sends_nothing_old(self):
+        def vid(c, n):
+            return {'key': f'v:{c}:{n}', 'title': f'{c}{n}', 'url': f'https://v.example/{c}{n}', 'group': c}
+        subs, items = [], []
+
+        def reader(src):
+            src['_groups'] = list(subs)
+            return [it for it in items if it['group'] in subs]
+        sw.READERS = {'fake': reader}
+        self.cfg['sources'] = self.cfg['sources'][:1]
+        sw.CFG_PATH.write_text(json.dumps(self.cfg, ensure_ascii=False), encoding='utf-8')
+        subs[:], items[:] = ['A', 'B'], [vid('A', 1), vid('B', 1)]
+        self.assertEqual(self.scan()['groups']['anikoto'], ['A', 'B'])
+        subs[:], items[:] = ['A'], [vid('A', 1), vid('B', 2), vid('B', 1)]
+        self.assertEqual(self.scan()['groups']['anikoto'], ['A'])
+        subs[:] = ['A', 'B']
+        st = self.scan()
+        self.assertEqual([d for d in self.tg.of('sendMessage')], [])      # what came out meanwhile is recorded only
+        self.assertEqual(st['groups']['anikoto'], ['A', 'B'])
+        items.insert(0, vid('B', 3))
+        self.scan()
+        self.assertEqual(len(self.tg.of('sendMessage')), 1)
+
+    def test_a_silent_loss_is_said_once_and_its_return_too(self):
+        self.items['anikoto'] = [self.ep(1)]
+        kept, why = sw.READERS['fake'], ['']
+
+        def reader(src):
+            if why[0] is not None:
+                sw.HEALTH['yt_subs'] = why[0]
+            return kept(src)
+        sw.READERS = {'fake': reader}
+        said = []
+
+        def scans(n):
+            said.clear()
+            for _ in range(n):
+                self.scan()
+                said.extend(d['text'] for d in self.tg.of('sendMessage') if 'سبب' in d['text'] or 'عادت' in d['text'])
+        scans(1)
+        why[0] = 'سبب'
+        scans(2)
+        self.assertEqual(said, [])
+        scans(3)
+        self.assertEqual(said, ['⚠️ سبب'])
+        why[0] = None                                                  # not tried in this scan: nothing is known
+        scans(1)
+        self.assertEqual(said, [])
+        why[0] = ''
+        scans(2)
+        self.assertEqual(said, ['✅ عادت قراءة اشتراكاتك في يوتيوب.'])
+
+    def test_recent_of_zero_hours_is_refused(self):
+        argv, sys.argv = sys.argv, ['sitewatch.py', '--recent', '0']
+        err, sys.stderr = sys.stderr, open(os.devnull, 'w', encoding='utf-8')
+        try:
+            with self.assertRaises(SystemExit) as e:
+                sw.main()
+        finally:
+            sys.stderr.close()
+            sys.argv, sys.stderr = argv, err
+        self.assertEqual(e.exception.code, 2)
+        self.assertEqual(self.tg.calls, [])
+
+    def test_recent_reads_back_as_far_as_was_asked(self):
+        got = []
+
+        def reader(src):
+            got.append((src['pages_hours'], src['max_pages']))
+            src['_short'] = src['id'] == 'fitgirl'
+            return [dict(self.ep(1), date=datetime.now(timezone.utc).isoformat())]
+        sw.READERS = {'fake': reader}
+        sw.send_recent(24)
+        self.assertEqual(got, [(24, sw.CATCH_UP_PAGES)] * 2)
+        last = self.tg.of('sendMessage')[-1]['text']
+        self.assertIn('انتهى: 2', last)
+        self.assertIn('فالأقدم منها ناقص: ألعاب FitGirl', last)
 
     def test_a_removed_source_leaves_the_saved_state(self):
         self.items['anikoto'] = [self.ep(1)]
@@ -348,7 +478,8 @@ class Messages(Base):
     def test_episodes_of_one_series_share_a_line(self):
         src = {'id': 'x', 'icon': '🌸', 'name': 'أنمي فور أب'}
         items = [{'key': str(n), 'title': f'انمي Naruto الحلقة {n} مترجمة', 'url': f'https://a.example/{n}'} for n in (3, 4, 5)]
-        text = sw.fmt_site(src, items)[0]
+        text, inside = sw.fmt_site(src, items)[0]
+        self.assertEqual(inside, items)
         self.assertTrue(text.startswith('🌸 <b>أنمي فور أب</b> · 3 جديدة\n'))
         self.assertIn('Naruto</a> — الحلقات 3–5', text)
 
@@ -356,10 +487,157 @@ class Messages(Base):
         src = {'id': 'x', 'icon': '🎮', 'name': 'ألعاب FitGirl'}
         out = sw.site_albums(src, [{'key': 'a', 'title': 'Game One', 'url': 'https://g.example/1'}])
         self.assertEqual(len(out), 1)
-        text, pics, plain = out[0]
+        text, pics, plain, inside = out[0]
+        self.assertEqual([it['key'] for it in inside], ['a'])
         self.assertEqual(pics, [])
         self.assertEqual(text, plain)
         self.assertTrue(text.startswith('🎮 <b>ألعاب FitGirl</b> · جديدٌ واحد\n• '))
+
+
+    def test_a_long_list_with_encoded_links_is_cut_between_items(self):
+        src = {'id': 'x', 'icon': '📡', 'name': 'ماي سيما'}
+        items = [{'key': str(n), 'title': f'عمل {n}', 'url': f'https://a.example/{n}/' + '%D9%85' * 60} for n in range(30)]
+        out = sw.site_albums(src, items)
+        self.assertGreater(len(out), 1)
+        self.assertEqual([it['key'] for o in out for it in o[3]], [str(n) for n in range(30)])
+        for text, pics, plain, inside in out:
+            self.assertLessEqual(len(text), 4096)
+            sw.tg_post('1', text)
+        for d in self.tg.of('sendMessage'):
+            self.assertEqual(d['text'].count('<a '), d['text'].count('</a>'))
+
+    def test_a_too_long_text_is_cut_at_a_line(self):
+        sw.tg_post('1', '\n'.join(sw.a('https://a.example/', 'ن' * 200) for _ in range(40)))
+        text = self.tg.of('sendMessage')[0]['text']
+        self.assertEqual(text.count('<a '), text.count('</a>'))
+        self.assertLessEqual(sw.seen_len(text), 4096)
+
+
+class Answer:
+    def __init__(self, body=b'', status=200, js=None):
+        self.content, self.status_code, self.js, self.ok = body, status, js, status == 200
+        self.text = body.decode('utf-8')
+
+    def json(self):
+        return self.js
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise sw.requests.HTTPError(str(self.status_code), response=self)
+
+
+class Readers(Base):
+    def feed(self, pages, per=10, every=1.0):
+        """A feed of `pages` pages, `per` posts in each, one post every `every` hours."""
+        asked = []
+
+        def get(url, **k):
+            n = int((re.search(r'paged=(\d+)', url) or [0, 1])[1])
+            asked.append(n)
+            if n > pages:
+                return Answer(b'', 404)
+            now = datetime.now(timezone.utc)
+            its = ''.join(f'<item><guid>g{i}</guid><title>t{i}</title><link>https://a.example/{i}</link>'
+                          f'<pubDate>{sw.html.escape((now - timedelta(hours=i * every)).isoformat())}</pubDate></item>'
+                          for i in range((n - 1) * per, n * per))
+            return Answer(f'<rss><channel>{its}</channel></rss>'.encode())
+        sw.requests.get = get
+        return asked
+
+    def ago(self, h):
+        return (datetime.now(timezone.utc) - timedelta(hours=h)).astimezone().isoformat(timespec='seconds')
+
+    def test_after_an_outage_the_feed_is_read_back_to_the_last_good_check(self):
+        asked = self.feed(50)
+        src = {'id': 'x', 'url': 'https://a.example/feed/', 'pages_hours': 3}
+        self.assertEqual(len(sw.read_rss(dict(src, _since=self.ago(1)))), 10)
+        self.assertEqual(asked, [1])
+        s = dict(src, _since=self.ago(48))
+        self.assertGreaterEqual(len(sw.read_rss(s)), 49)
+        self.assertNotIn('_short', s)
+        s = dict(src, _since=self.ago(24 * 60))
+        self.assertEqual(len(sw.read_rss(s)), sw.CATCH_UP_PAGES * 10)
+        self.assertTrue(s['_short'])
+
+    def test_the_end_of_a_feed_is_not_an_error(self):
+        self.feed(2)
+        s = {'id': 'x', 'url': 'https://a.example/feed/', 'pages_hours': 500}
+        self.assertEqual(len(sw.read_rss(s)), 20)
+        self.assertNotIn('_short', s)
+
+    def test_an_empty_answer_is_a_failed_check(self):
+        sw.requests.get = lambda *a, **k: Answer(b'<rss><channel></channel></rss>')
+        with self.assertRaises(ValueError):
+            sw.read_rss({'url': 'https://a.example/feed/'})
+        self.assertEqual(sw.read_rss({'url': 'https://a.example/feed/', 'empty_ok': True}), [])
+        with self.assertRaises(ValueError):
+            sw.read_anikoto({'url': 'https://a.example/'})
+
+    def test_carateen_keeps_the_first_word_of_the_title(self):
+        code = (ROOT / 'sitewatch.py').read_text(encoding='utf-8')
+        pat = re.search(r"re\.sub\(r'(\^\(اليوم.+?)', '', text\)", code).group(1)
+        for card, title in (('منذ ساعة بيل الطيّب', 'بيل الطيّب'), ('منذ 3 أيّام بيل الطيّب', 'بيل الطيّب'),
+                            ('الأمس بيل الطيّب', 'بيل الطيّب'), ('2026-11-07 بيل', 'بيل')):
+            self.assertEqual(re.sub(pat, '', card), title)
+
+
+class YouTube(Base):
+    KEYS = ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN', 'YT_API_KEY', 'YT_SUBSCRIBER', 'YT_CHANNELS')
+
+    def setUp(self):
+        super().setUp()
+        self.env = {k: os.environ.pop(k, None) for k in self.KEYS}
+        sw._oauth.clear()
+        sw.HEALTH.clear()
+
+    def tearDown(self):
+        for k, v in self.env.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+        sw._oauth.clear()
+        sw.HEALTH.clear()
+        super().tearDown()
+
+    def test_no_line_to_google_costs_the_buttons_only(self):
+        os.environ.update(YT_CLIENT_ID='a', YT_CLIENT_SECRET='b', YT_REFRESH_TOKEN='c')
+
+        def post(*a, **k):
+            raise sw.requests.ConnectionError('down')
+        sw.requests.post = post
+        it = {'key': 'yt:video:abcdefghijk', 'title': 't', 'url': 'https://www.youtube.com/watch?v=abcdefghijk'}
+        got = []
+        lost = sw.send_new({}, {'id': 'youtube', 'name': 'يوتيوب', 'type': 'youtube'}, [it],
+                           lambda to, t, **k: got.append(k['markup']) or True)
+        self.assertEqual((lost, got), (set(), [None]))
+        self.assertIn('إذن حسابك', sw.HEALTH['yt_token'])
+        sw._oauth.clear()
+        sw.requests.post = lambda *a, **k: Answer(status=400, js={'error': 'invalid_grant'})
+        self.assertEqual(sw.yt_token(), '')
+        self.assertTrue(sw.HEALTH['yt_token'])
+        sw._oauth.clear()
+        sw.requests.post = lambda *a, **k: Answer(js={'access_token': 'T'})
+        self.assertEqual(sw.yt_token(), 'T')
+        self.assertEqual(sw.HEALTH['yt_token'], '')
+
+    def test_the_old_list_of_channels_is_not_used_in_silence(self):
+        old, new = 'UC' + 'a' * 22, 'UC' + 'b' * 22
+        os.environ.update(YT_API_KEY='k', YT_SUBSCRIBER='UC' + 'm' * 22, YT_CHANNELS=old)
+        saved = sw.yt_subscriptions, sw.yt_api
+        sw.yt_api = lambda cid, key, n=15: [{'key': f'yt:video:{cid}', 'title': 't', 'url': 'u', 'author': 'x'}]
+        try:
+            def refused(who, key):
+                raise RuntimeError('API HTTP 403 subscriptionForbidden')
+            sw.yt_subscriptions = refused
+            src = {'id': 'youtube'}
+            self.assertEqual([x['group'] for x in sw.read_youtube(src)], [old])
+            self.assertNotIn('_groups', src)
+            self.assertIn('اشتراكاتك', sw.HEALTH['yt_subs'])
+            sw.yt_subscriptions = lambda who, key: [new]
+            self.assertEqual([x['group'] for x in sw.read_youtube(src)], [new])
+            self.assertEqual((src['_groups'], sw.HEALTH['yt_subs']), ([new], ''))
+        finally:
+            sw.yt_subscriptions, sw.yt_api = saved
 
 
 class Naming(unittest.TestCase):
@@ -367,9 +645,13 @@ class Naming(unittest.TestCase):
     BAD = ['تيلغرام', 'بوت المواقع', 'My Works', 'My Programs', 'Arabic Series & Movies', 'فاحص التحديثات']
 
     def files(self):
-        for p in ROOT.rglob('*'):
-            if p.is_file() and '.git' not in p.parts and p.name != 'state.json' and p.parent.name not in ('__pycache__', 'secrets', 'tests') \
-                    and p.suffix in ('.py', '.md', '.json', '.yml', '.gs', '.cmd', '.txt'):
+        # only what git publishes: an ignored file on this computer is not in the public repo
+        names = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT,
+                               capture_output=True, check=True).stdout.decode('utf-8').split('\0')
+        self.assertIn('sitewatch.py', names)
+        for p in (ROOT / n for n in names if n):
+            if p.is_file() and p.name != 'state.json' and p.parent.name != 'tests' and p.suffix in (
+                    '.py', '.md', '.json', '.yml', '.gs', '.cmd', '.txt'):
                 yield p
 
     def test_no_old_names_anywhere(self):
@@ -407,6 +689,8 @@ class Naming(unittest.TestCase):
         for must in ('name: sitewatch\n', "cron: '23 */3 * * *'", 'workflow_dispatch:', 'name: wake-60', 'needs: run',
                      '/dispatches', 'python sitewatch.py\n'):
             self.assertIn(must, wf, must)
+        self.assertLess(wf.index('git push -q origin HEAD:main'), wf.index('curl -fsS -m 10 "$HEALTHCHECK_URL"'),
+                        'the heartbeat goes after the state is saved')
 
 
 if __name__ == '__main__':

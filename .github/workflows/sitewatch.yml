@@ -84,6 +84,7 @@ jobs:
 
       - name: الفحص
         if: env.TEST_NOTIFY != 'true'
+        timeout-minutes: 14     # دون حدّ المهمّة: فالفحص البطيء يُقطع وتُحفظ حالة ما أُرسل
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -96,14 +97,6 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: python sitewatch.py
 
-      - name: نبضة الصحّة (اختياريّة)
-        if: success() && env.TEST_NOTIFY != 'true'
-        env:
-          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
-        run: |
-          [ -n "$HEALTHCHECK_URL" ] || { echo "لا رابط نبضة"; exit 0; }
-          curl -fsS -m 10 "$HEALTHCHECK_URL" > /dev/null || echo "لم تصل النبضة (لا يؤثّر في الفحص)"
-
       - name: حفظ state.json
         if: always() && env.TEST_NOTIFY != 'true'
         run: |
@@ -114,6 +107,14 @@ jobs:
           git commit -q -m "state: $(date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           exit 1
+
+      - name: نبضة الصحّة (اختياريّة؛ بعد الحفظ، فإن لم تُحفظ الحالة لم تُرسل)
+        if: success() && env.TEST_NOTIFY != 'true'
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          [ -n "$HEALTHCHECK_URL" ] || { echo "لا رابط نبضة"; exit 0; }
+          curl -fsS -m 10 "$HEALTHCHECK_URL" > /dev/null || echo "لم تصل النبضة (لا يؤثّر في الفحص)"
 
   wake:
     # الإيقاظ الذاتيّ: بعد انتهاء النبضة ينتظر GitHub مدّة مؤقّت البيئة wake-60 (60 دقيقة؛ تُضبط من

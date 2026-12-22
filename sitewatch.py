@@ -43,6 +43,8 @@ KEEP_KEYS = 600          # ما يُحفظ من مفاتيح كلّ مصدر
 MAX_SINGLE = 10          # إن زاد جديد يوتيوب على هذا (أو max_single) جُمع كرسائل المواقع
 FAIL_ALERT = 3           # تنبيه بعد هذا العدد من الإخفاقات المتتالية
 MAX_PLAYLISTS = 8        # أقصى عدد أزرار القوائم تحت الفيديو
+CATCH_UP_PAGES = 40      # أقصى ما يُقرأ من صفحات الخلاصة بعد انقطاع، أو في «ما نُشر في آخر…»
+HEALTH = {}              # حال ما لا يُسقط الفحص (اشتراكات يوتيوب، وإذن أزراره): الاسم ← '' إن صلح، أو نصّ التنبيه
 
 
 class Blocked(Exception):
@@ -110,26 +112,45 @@ def rss_page(url):
 def read_rss(src):
     """خلاصة RSS أو Atom. ومعها اختياريًّا:
     pages_hours: تُقرأ صفحات الخلاصة الأقدم (?paged=2…) حتّى تبلغ ما نُشر قبل هذه الساعات، فلا يضيع ما يُنشر دفعةً
-                 واحدة أكثر من صفحة (حتّى max_pages صفحات).
+                 واحدة أكثر من صفحة (حتّى max_pages صفحات). فإن كان آخر فحصٍ ناجح (_since) أقدم منها بُلغ ما قبله،
+                 فلا يضيع ما نُشر أثناء انقطاع. وإن لم تكفِ الصفحات كُتب ذلك في src['_short'].
     series_list: صفحةٌ فيها أسماء المسلسلات المطلوبة (مثل قائمة الكرتون في WCO)، فلا يبقى إلّا ما تصنيفه منها.
     extra_urls: خلاصاتٌ أخرى تُضمّ إليها، و{year} فيها السنة الحاليّة (مثل تصنيف «مسلسلات رمضان» لكلّ سنة).
                 والتي لا توجد بعد (404) تُتخطّى."""
     def feed(url):
         out = rss_page(url)
         if src.get('pages_hours'):
-            cutoff = (datetime.now(timezone.utc) - timedelta(hours=src['pages_hours'])).isoformat()
+            cutoff, last = datetime.now(timezone.utc) - timedelta(hours=src['pages_hours']), src.get('max_pages', 10)
+            if src.get('_since'):
+                since = datetime.fromisoformat(src['_since']).astimezone(timezone.utc) - timedelta(hours=1)
+                if since < cutoff:
+                    cutoff, last = since, max(last, CATCH_UP_PAGES)
+            cutoff = cutoff.isoformat()
             sep = '&' if '?' in url else '?'
-            for n in range(2, src.get('max_pages', 10) + 1):
+            have = {it['key'] for it in out}
+            for n in range(2, last + 2):
                 dates = [it['date'] for it in out if it.get('date')]
                 if not dates or min(dates) < cutoff:
                     break
-                more = rss_page(f"{url}{sep}paged={n}")
-                if not more:
+                if n > last:
+                    src['_short'] = True
+                    print(f"    {src.get('id', '')}: قُرئت {last} صفحة ولم تبلغ ما نُشر منذ {cutoff[:16]}")
                     break
+                try:
+                    more = [it for it in rss_page(f"{url}{sep}paged={n}") if it['key'] not in have]
+                except requests.HTTPError as e:
+                    if e.response is None or e.response.status_code != 404:
+                        raise
+                    break           # آخر الخلاصة
+                if not more:        # آخرها، أو موقعٌ يعيد صفحته الأولى دائمًا
+                    break
+                have |= {it['key'] for it in more}
                 out += more
         return out
 
     out = feed(src['url'])
+    if not out and not src.get('empty_ok'):     # تغيّر القسم أو الموقع: فحصٌ متعذّر، لا «لا جديد»
+        raise ValueError('الخلاصة فارغة')
     for u in src.get('extra_urls', []):
         try:
             out += feed(u.format(year=datetime.now().year))
@@ -162,6 +183,8 @@ def read_anikoto(src):
         ep = clean(sub.get_text()) if sub else ''
         out.append({'key': f'{base}#{ep}', 'title': f'{clean(a.get_text())} — الحلقة {ep}' if ep else clean(a.get_text()),
                     'url': f'{base}/ep-{ep}' if ep.isdigit() else a['href']})
+    if not out:         # تغيّر شكل الصفحة: فحصٌ متعذّر، لا «لا جديد»
+        raise ValueError('لم أجد أعمالًا في الصفحة')
     return out
 
 
@@ -183,7 +206,8 @@ def read_carateen(src):
     out, seen = [], set()
     for href, text in links:
         # نصّ البطاقة يبدأ بتاريخ عرضها («الأمس»، «2026-11-07»…)، فيُحذف
-        text = re.sub(r'^(اليوم|الأمس|أمس|منذ \S+( \S+)?|\d{4}-\d{2}-\d{2})\s+', '', text)
+        # (و«منذ ساعة» كلمةٌ واحدة بعد «منذ»، و«منذ 3 أيّام» كلمتان: فلا تُؤخذ من العنوان كلمة)
+        text = re.sub(r'^(اليوم|الأمس|أمس|منذ (?:\d+ )?\S+|\d{4}-\d{2}-\d{2})\s+', '', text)
         if re.search(r'/watch/sp/\d+/\d+', href) and text and href not in seen:
             seen.add(href)
             out.append({'key': href, 'title': text, 'url': href})
@@ -213,16 +237,20 @@ def yt_token():
         _oauth['tok'] = ''
         cid, sec, ref = (os.environ.get(k, '').strip() for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
         if cid and sec and ref:
-            r = requests.post('https://oauth2.googleapis.com/token', timeout=30, data={
-                'client_id': cid, 'client_secret': sec, 'refresh_token': ref, 'grant_type': 'refresh_token'})
-            if r.ok:
-                _oauth['tok'] = r.json()['access_token']
-            else:   # لا يُطبع الردّ كلّه
-                try:
-                    why = r.json().get('error', '')
-                except ValueError:
-                    why = ''
-                print(f'    إذن يوتيوب: HTTP {r.status_code} {why}'.rstrip())
+            why = ''
+            try:
+                r = requests.post('https://oauth2.googleapis.com/token', timeout=30, data={
+                    'client_id': cid, 'client_secret': sec, 'refresh_token': ref, 'grant_type': 'refresh_token'})
+                j = r.json()
+                _oauth['tok'] = j.get('access_token', '')
+                why = '' if _oauth['tok'] else f"HTTP {r.status_code} {j.get('error', '')}".strip()     # لا يُطبع الردّ كلّه
+            except (requests.RequestException, ValueError) as e:    # بلا أزرارٍ هذه المرّة، ولا يسقط الفحص
+                why = type(e).__name__
+            if why:
+                print(f'    إذن يوتيوب: {why}')
+            HEALTH['yt_token'] = why and (
+                'أزرار «أضف إلى قائمة» غابت عن فيديوهات يوتيوب: رفض يوتيوب إذن حسابك أو لم يردّ. إن بقيت غائبة فجدّد الإذن '
+                'كما في «أين أسراره» من اقرأني (auth_youtube.py).')
     return _oauth['tok']
 
 
@@ -256,8 +284,10 @@ def my_playlists(cfg):
                     page = j.get('nextPageToken')
                     if not page:
                         break
+                HEALTH['yt_playlists'] = ''
             except Exception as e:
                 print(f'    قوائم التشغيل: تعذّرت قراءتها ({e})')
+                HEALTH['yt_playlists'] = 'أزرار «أضف إلى قائمة» غابت عن فيديوهات يوتيوب: تعذّرت قراءة قوائم التشغيل من حسابك.'
             for n in (list(have) if names == 'all' else names)[:MAX_PLAYLISTS]:
                 if n in have:
                     _oauth['pl'].append((have[n], n))
@@ -303,9 +333,9 @@ def yt_subscriptions(who, key):
     return list(dict.fromkeys(ids))
 
 
-def yt_api(cid, key):
-    """آخر فيديوهات القناة: قائمة رفعها (UU…)."""
-    j = yt_get('playlistItems', key, part='snippet', playlistId='UU' + cid[2:], maxResults=15)
+def yt_api(cid, key, n=15):
+    """آخر n فيديو في القناة (حتّى 50): قائمة رفعها (UU…)."""
+    j = yt_get('playlistItems', key, part='snippet', playlistId='UU' + cid[2:], maxResults=n)
     out = []
     for it in j.get('items', []):
         sn = it['snippet']
@@ -321,18 +351,23 @@ def read_youtube(src):
     """آخر فيديوهات كلّ قناةٍ تشترك فيها. القنوات من اشتراكاتك العامّة إن كان YT_SUBSCRIBER والمفتاح، فتتحدّث
     القائمة وحدها، وإلّا (أو إن تعذّرت قراءتها) فمن YT_CHANNELS. والفيديوهات من YouTube Data API إن كان المفتاح
     YT_API_KEY، وإلّا من خلاصة القناة العامّة (وهي تتعطّل عند يوتيوب من حينٍ لآخر).
-    والقناة المضافة حديثًا تُسجَّل فيديوهاتها الحاليّة بلا إرسال."""
+    والقناة المضافة حديثًا تُسجَّل فيديوهاتها الحاليّة بلا إرسال؛ ومثلها قناةٌ تركتَها ثمّ عدتَ إليها، ولذلك تُكتب
+    اشتراكاتك في src['_groups']."""
     key = os.environ.get('YT_API_KEY', '').strip()
     who = os.environ.get('YT_SUBSCRIBER', '').strip()
     ids = [c for c in re.split(r'[\s,;]+', os.environ.get('YT_CHANNELS', '')) if c.startswith('UC')]
     if who and key:
         try:
             ids = yt_subscriptions(who, key)
+            src['_groups'] = ids
+            HEALTH['yt_subs'] = ''
             print(f'    يوتيوب: {len(ids)} قناة من اشتراكاتك')
         except Exception as e:
             if not ids:
                 raise
             print(f'    يوتيوب: تعذّرت قراءة اشتراكاتك ({e})، فالقنوات من YT_CHANNELS ({len(ids)})')
+            HEALTH['yt_subs'] = ('تعذّرت قراءة اشتراكاتك في يوتيوب، فالفحص من قائمةٍ قديمة محفوظة: القنوات التي اشتركتَ فيها حديثًا '
+                                 'لا يصلك جديدها. تأكّد أنّ اشتراكاتك عامّة في إعدادات خصوصيّة يوتيوب.')
     if not ids:
         return None   # لا قنوات بعد: يُتخطّى المصدر
 
@@ -340,9 +375,9 @@ def read_youtube(src):
         pos = ids.index(cid) + 1   # رقم القناة في القائمة، لا معرّفها: سجلّ التشغيل عامّ
         try:
             if key:
-                items = yt_api(cid, key)
+                items = yt_api(cid, key, src.get('_per_channel', 15))
             else:
-                items = read_rss({'url': f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}'})
+                items = read_rss({'url': f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}', 'empty_ok': True})
             return [dict(x, group=cid, vtitle=x['title'],
                          title=f"{x['author']}: {x['title']}" if x.get('author') else x['title'])
                     for x in items], None
@@ -531,10 +566,29 @@ def tg_post(chat, text, preview=False, markup=None, silent=False, thread=None, p
             preview = True
         else:
             text = fallback
-    j = tg('sendMessage', text=text[:4096], link_preview_options={'is_disabled': not preview}, **data)
+    if seen_len(text) > TEXT_MAX:       # لا يبلغه نصٌّ من هنا؛ وإن بلغه قُطع عند آخر السطر، لا في وسط رابط
+        while seen_len(text) > TEXT_MAX and '\n' in text:
+            text = text.rsplit('\n', 1)[0]
+    j = tg('sendMessage', text=text, link_preview_options={'is_disabled': not preview}, **data)
+    why = j.get('description', '')
+    if j.get('error_code') == 400 and not THREAD_GONE.search(why) and not GROUP_GONE.search(why):
+        # رفض النصّ نفسه: يُرسل بلا تنسيق وروابطه ظاهرة، فلا يُعاد ويُرفض كلّ ساعة
+        print('    رُفض النصّ، فيُرسل بلا تنسيق:', why)
+        bare = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<a href="([^"]*)">(.*?)</a>', r'\2 \1', text)))
+        j = tg('sendMessage', text=bare[:2048], link_preview_options={'is_disabled': not preview},
+               **{k: v for k, v in data.items() if k != 'parse_mode'})
     if j.get('ok'):
         time.sleep(1.1)
     return j
+
+
+def u16(s):
+    return len(s.encode('utf-16-le')) // 2
+
+
+def seen_len(text):
+    """طول النصّ كما يعدّه تيليغرام: بلا وسومه وروابطه، بوحدات UTF-16."""
+    return u16(html.unescape(re.sub(r'<[^>]+>', '', text)))
 
 
 def tg_send(text, preview=False, markup=None, silent=False, photo=None, album=None, fallback=None):
@@ -547,6 +601,7 @@ def tg_send(text, preview=False, markup=None, silent=False, photo=None, album=No
     return j['result']['message_id']
 
 
+TEXT_MAX = 4096         # أقصى ما يقبله تيليغرام في رسالةٍ نصّيّة
 THREAD_GONE = re.compile(r'thread not found|TOPIC_DELETED|TOPIC_CLOSED|TOPIC_ID_INVALID', re.I)
 GROUP_GONE = re.compile(r'chat not found|not enough rights|not a forum|have no rights|CHAT_ADMIN_REQUIRED|'
                         r'administrator rights|CHAT_WRITE_FORBIDDEN|bot is not a member|group chat was upgraded', re.I)
@@ -773,13 +828,9 @@ def ranges(nums):
     return '، '.join(f'{x}' if x == y else f'{x}–{y}' for x, y in out)
 
 
-def site_lines(items):
-    """أسطر رسالة الموقع: حلقات المسلسل الواحد في سطرٍ واحد، برابط أحدثها."""
-    return ['• ' + body for _, body in site_entries(items)]
-
-
 def site_entries(items):
-    """(أحدث عنصرٍ في السطر، نصّ السطر بلا علامته) لكلّ سطرٍ من أسطر رسالة الموقع."""
+    """(أحدث عنصرٍ في السطر، نصّ السطر بلا علامته، عناصره كلّها) لكلّ سطرٍ من أسطر رسالة الموقع:
+    حلقات المسلسل الواحد في سطرٍ واحد، برابط أحدثها."""
     groups, order = {}, []
     for it in items:
         name, ep, rest = split_episode(it['title'])
@@ -792,13 +843,14 @@ def site_entries(items):
     for k in order:
         g = groups[k]
         ep, rest, last = max(g, key=lambda x: x[0] or 0)
+        whole = [it for _, _, it in g]
         final = ' (الأخيرة)' if FINAL.search(last['title']) else ''
         if ep is None:
-            lines.append((last, a(last['url'], tidy(last['title'])[:200])))
+            lines.append((last, a(last['url'], tidy(last['title'])[:200]), whole))
         elif len(g) == 1:
-            lines.append((last, f"{a(last['url'], k)} — الحلقة {ep}{html.escape(rest, False)}{final}"))
+            lines.append((last, f"{a(last['url'], k)} — الحلقة {ep}{html.escape(rest, False)}{final}", whole))
         else:
-            lines.append((last, f"{a(last['url'], k)} — الحلقات {ranges(e for e, _, _ in g)}{final}"))
+            lines.append((last, f"{a(last['url'], k)} — الحلقات {ranges(e for e, _, _ in g)}{final}", whole))
     return lines
 
 
@@ -811,15 +863,16 @@ def count_ar(n):
 
 
 def fmt_site(src, items, limit=3500):
-    """جديد الموقع في رسالةٍ واحدة (أو أكثر إن طال)، والأقدم أوّلًا."""
+    """جديد الموقع في رسالةٍ واحدة (أو أكثر إن طال)، والأقدم أوّلًا: (النصّ، عناصره) لكلّ رسالة."""
     head = f"{src.get('icon', '🔔')} <b>{html.escape(src['name'])}</b> · {count_ar(len(items))}"
-    msgs, cur = [], head
-    for line in site_lines(items):
-        if len(cur) + len(line) + 1 > limit:
-            msgs.append(cur)
-            cur = f"{src.get('icon', '🔔')} <b>{html.escape(src['name'])}</b> (تابع)"
-        cur += '\n' + line
-    msgs.append(cur)
+    msgs, cur, inside = [], head, []
+    for _, body, whole in site_entries(items):
+        if inside and len(cur) + len(body) + 3 > limit:
+            msgs.append((cur, inside))
+            cur, inside = f"{src.get('icon', '🔔')} <b>{html.escape(src['name'])}</b> (تابع)", []
+        cur += '\n• ' + body
+        inside += whole
+    msgs.append((cur, inside))
     return msgs
 
 
@@ -895,8 +948,9 @@ def entry_photo(src, it):
 
 
 def site_albums(src, items):
-    """جديد الموقع رسائلَ: (نصّ تحت الصور، صورها، النصّ نفسه بلا صور). حتّى عشر صورٍ في الرسالة،
-    ونصّها في حدود ما يقبله تيليغرام تحت الصور (1024)، أو 3500 إن لم تكن فيها صورة."""
+    """جديد الموقع رسائلَ: (نصّ تحت الصور، صورها، النصّ نفسه بلا صور، عناصرها). حتّى عشر صورٍ في الرسالة،
+    ونصّها في حدود ما يقبله تيليغرام تحت الصور (1024)، أو 3500 إن لم تكن فيها صورة. ولا يزيد نصّها بروابطه
+    على 4096 (والروابط العربيّة المرمّزة طويلة)."""
     entries = site_entries(items)
     with ThreadPoolExecutor(6) as ex:
         photos = list(ex.map(lambda e: entry_photo(src, e[0]), entries))
@@ -907,30 +961,30 @@ def site_albums(src, items):
     first = f"{icon} <b>{name}</b> · {count_ar(len(items))}"
 
     def build(head, chunk):
-        pics = [p for _, p in chunk if p]
+        pics = [p for _, p, _ in chunk if p]
         numbered = len(pics) > 1
         lines, n = [head], 0
-        for body, p in chunk:
+        for body, p, _ in chunk:
             if p and numbered:
                 lines.append(f'{KEYCAPS[n]} {body}')
                 n += 1
             else:
                 lines.append('• ' + body)
-        plain = '\n'.join([head] + ['• ' + b for b, _ in chunk])
-        return '\n'.join(lines), pics, plain
+        plain = '\n'.join([head] + ['• ' + b for b, _, _ in chunk])
+        return '\n'.join(lines), pics, plain, [it for _, _, whole in chunk for it in whole]
 
     def fits(head, chunk):
-        if sum(1 for _, p in chunk if p) > ALBUM_MAX:
+        if sum(1 for _, p, _ in chunk if p) > ALBUM_MAX:
             return False
-        text, pics, _ = build(head, chunk)
-        return u16(html.unescape(re.sub(r'<[^>]+>', '', text))) <= (CAPTION_MAX if pics else 3500)
+        text, pics, plain, _ = build(head, chunk)
+        return seen_len(text) <= (CAPTION_MAX if pics else 3500) and u16(plain) <= TEXT_MAX
 
     out, head, cur = [], first, []
-    for (it, body), p in zip(entries, photos):
-        if cur and not fits(head, cur + [(body, p)]):
+    for (_, body, whole), p in zip(entries, photos):
+        if cur and not fits(head, cur + [(body, p, whole)]):
             out.append(build(head, cur))
             head, cur = f"{icon} <b>{name}</b> (تابع)", []
-        cur.append((body, p))
+        cur.append((body, p, whole))
     if cur:
         out.append(build(head, cur))
     return out
@@ -994,7 +1048,7 @@ def fmt_video(src, it, d):
     text = '\n'.join(lines)
     # نبذة الفيديو في اقتباسٍ مطويّ (تُفتح بالضغط)، على قدر ما يبقى من 1024 حرفًا تحت الصورة (قرار المستخدم 2026-12-02)
     desc = re.sub(r'\n{3,}', '\n\n', (d.get('desc') or '').strip())
-    room = CAPTION_MAX - u16(html.unescape(re.sub(r'<[^>]+>', '', text))) - 1
+    room = CAPTION_MAX - seen_len(text) - 1
     if desc and room > 40:
         if u16(desc) > room:
             while u16(desc) > room - 1:
@@ -1005,10 +1059,6 @@ def fmt_video(src, it, d):
 
 
 CAPTION_MAX = 1024      # أقصى نصٍّ تحت صورةٍ في تيليغرام، بوحدات UTF-16 (الرمز التعبيريّ بوحدتين)
-
-
-def u16(s):
-    return len(s.encode('utf-16-le')) // 2
 
 
 DAYS = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
@@ -1041,19 +1091,30 @@ def shorts_of(src):
 
 def send_new(cfg, src, items, out=None):
     """يرسل جديد مصدرٍ (الأقدم أوّلًا) بـ out(وجهة، نصّ): فيديوهات يوتيوب كلٌّ في رسالة بأزرارها،
-    والـShorts في تبويبها إن كان لها تبويب، ولا تُرسل إن كان إعدادها "skip"؛ وغيرها رسالةٌ للموقع."""
+    والـShorts في تبويبها إن كان لها تبويب، ولا تُرسل إن كان إعدادها "skip"؛ وغيرها رسالةٌ للموقع.
+    ويعيد مفاتيح ما لم يصل، فيُعاد وحده في الفحص القادم ولا يتكرّر ما وصل."""
     out = out or (lambda to, t, **k: tg_send(t, **k))
-    ok = True
+    lost = set()
+
+    def give(inside, to, text, **k):
+        try:
+            ok = bool(out(to, text, **k))
+        except Exception as e:      # رسالةٌ واحدة لا تُسقط ما بعدها
+            print(f'    لم تُرسل رسالة: {type(e).__name__}: {str(e)[:150]}')
+            ok = False
+        if not ok:
+            lost.update(it['key'] for it in inside)
+
     if src['type'] != 'youtube':
         one = len(items) == 1 and src.get('preview', False)
-        for text, pics, plain in site_albums(src, items):
+        for text, pics, plain, inside in site_albums(src, items):
             if len(pics) > 1:
-                ok = bool(out(src, text, album=pics, fallback=plain)) and ok
+                give(inside, src, text, album=pics, fallback=plain)
             elif pics:
-                ok = bool(out(src, text, photo=pics[0], fallback=plain)) and ok
+                give(inside, src, text, photo=pics[0], fallback=plain)
             else:
-                ok = bool(out(src, text, preview=one)) and ok
-        return ok
+                give(inside, src, text, preview=one)
+        return lost
     det = yt_details(items)
     shorts = shorts_of(src)
     parts = {}          # الوجهة ← فيديوهاتها، بترتيبها
@@ -1072,12 +1133,11 @@ def send_new(cfg, src, items, out=None):
         if len(part) <= src.get('max_single', MAX_SINGLE):
             for it in part:     # صورة الفيديو يرسلها البوت بنفسه: معاينة تيليغرام لرابط يوتيوب تغيب أحيانًا (2026-12-02)
                 d = det.get(it['key'][9:]) or {}
-                ok = bool(out(to, fmt_video(src, it, d), preview=True, photo=d.get('thumb'),
-                              markup=yt_buttons(cfg, it))) and ok
+                give([it], to, fmt_video(src, it, d), preview=True, photo=d.get('thumb'), markup=yt_buttons(cfg, it))
         else:
-            for m in fmt_site(to, part):
-                ok = bool(out(to, m)) and ok
-    return ok
+            for m, inside in fmt_site(to, part):
+                give(inside, to, m)
+    return lost
 
 
 def update_status(cfg, state, results, grp):
@@ -1155,7 +1215,30 @@ def prune_state(cfg, state):
     return sorted(gone)
 
 
+def save_state(state):
+    tmp = STATE_PATH.with_suffix('.tmp')
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
+    tmp.replace(STATE_PATH)
+
+
+def tell_health(state, grp):
+    """تنبيهٌ واحد بما تعذّر ولم يُسقط الفحص (HEALTH) ثلاث مرّاتٍ متتالية، وآخر حين يعود. وما لم يُجرَّب في هذا الفحص
+    (إذن الأزرار بلا فيديو جديد) يبقى على حاله."""
+    bad = state.setdefault('health', {})
+    for k, why in HEALTH.items():
+        n = bad.get(k, 0)
+        if why:
+            if n < FAIL_ALERT and (n + 1 < FAIL_ALERT or grp.alert(f'⚠️ {why}')):      # إن لم يصل التنبيه أُعيد
+                bad[k] = n + 1
+        elif k in bad:
+            if n < FAIL_ALERT or grp.alert({'yt_subs': '✅ عادت قراءة اشتراكاتك في يوتيوب.'}.get(
+                    k, '✅ عادت أزرار «أضف إلى قائمة» تحت فيديوهات يوتيوب.')):
+                del bad[k]
+
+
 def run(args):
+    HEALTH.clear()
+    _oauth.clear()
     cfg = load_json(CFG_PATH, None)
     state = load_json(STATE_PATH, {})
     state.setdefault('seen', {})
@@ -1185,8 +1268,9 @@ def run(args):
             results[sid] = ('none', 0)      # لا يُفحص في كلّ نبضة (every_hours)
             continue
         t0 = time.time()
+        reading = {**src, '_known': seen, '_since': last if seen_list and sid not in state['off'] else None}
         try:
-            items = READERS[src['type']]({**src, '_known': seen})
+            items = READERS[src['type']](reading)
         except Exception as e:
             n = state['fail'].get(sid, 0) + 1
             print(f'✗ {sid}: {type(e).__name__}: {str(e) if args.probe else str(e)[:200]}')
@@ -1202,6 +1286,8 @@ def run(args):
             continue
         if send and state['fail'].get(sid, 0) >= src.get('fail_alert', FAIL_ALERT):
             grp.alert(f"✅ عاد فحص «{html.escape(src['name'])}» يعمل.")
+        if send and reading.get('_short') and reading['_since']:
+            grp.alert(f"⚠️ «{html.escape(src['name'])}»: نُشر فيه منذ آخر فحصٍ أكثر ممّا يُقرأ في مرّة، فربّما فاتك بعض القديم منه.")
         state['fail'].pop(sid, None)
 
         # العنصر الواحد بعنوانين للموقع (أثناء انتقاله) عنصرٌ واحد
@@ -1209,6 +1295,8 @@ def run(args):
         items = [it for it in items if not (same(it['key']) in uniq or uniq.add(same(it['key'])))]
         groups = set(state['groups'].get(sid, []))
         fresh = [it for it in items if same(it['key']) not in seen]
+        if reading.get('_groups'):      # قناةٌ تركتَها تُنسى، فإن عدتَ إليها سُجّل ما فاتك منها بلا إرسال
+            groups &= set(reading['_groups'])
         if 'group' in (items[0] if items else {}):
             # مجموعةٌ جديدة (قناة أو مستودع أُضيف): تُسجَّل عناصرها بلا إرسال
             fresh = [it for it in fresh if it['group'] in groups]
@@ -1231,26 +1319,27 @@ def run(args):
         if not send:
             continue
         fresh.reverse()  # الأقدم أوّلًا
-        ok = send_new(cfg, src, fresh, grp.send) if fresh else True
-        if fresh and ok:
+        lost = send_new(cfg, src, fresh, grp.send) if fresh else set()
+        if len(lost) < len(fresh):
             state['last_new'][sid] = datetime.now().astimezone().isoformat(timespec='seconds')
-        if not ok:
-            print(f'  لم يُرسل كلّ جديد {sid}، فلن يُسجَّل حتّى يُرسل في الفحص القادم')
-            continue
-        total += len(fresh)
-        keys = [it['key'] for it in items] + [k for k in seen_list if same(k) not in uniq]
+        total += len(fresh) - len(lost)
+        keys = [it['key'] for it in items if it['key'] not in lost] + [k for k in seen_list if same(k) not in uniq]
         state['seen'][sid] = keys[:max(src.get('keep', KEEP_KEYS), len(items))]
-        state['checked'][sid] = datetime.now().astimezone().isoformat(timespec='seconds')
+        if lost:        # وقت آخر فحصٍ تامّ يبقى على حاله، فيُقرأ في القادم من قبله
+            print(f'  لم يصل {len(lost)} من جديد {sid}، فيُعاد وحده في الفحص القادم')
+        else:
+            state['checked'][sid] = datetime.now().astimezone().isoformat(timespec='seconds')
         if groups:
             state['groups'][sid] = sorted(groups)
         if revived:
             state['off'].remove(sid)
+        if fresh:           # يُحفظ بعد كلّ موقعٍ أُرسل، فإن توقّف الفحص بعده لم يتكرّر ما وصل
+            save_state(state)
     if send:
+        tell_health(state, grp)
         state['last_run'] = datetime.now().isoformat(timespec='seconds')
         update_status(cfg, state, results, grp)
-        tmp = STATE_PATH.with_suffix('.tmp')
-        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
-        tmp.replace(STATE_PATH)
+        save_state(state)
         print(f'أُرسل {total} عنصرًا.')
 
 
@@ -1275,12 +1364,14 @@ def send_recent(hours, dry=False):
                   + (f'\n[أزرار: {len(markup["inline_keyboard"])} صفّ]' if markup else '')) or True)
     out = show if dry else grp.general
     out(f'🕒 ما نُشر في آخر {hours_ar(hours)}')
-    undated, total = [], 0
+    undated, short, total, missed = [], [], 0, 0
     for src in cfg['sources']:
         if not src.get('enabled', True) or src.get('every_hours'):     # ما يُفحص على مواعيد لا تاريخ نشرٍ فيه
             continue
+        # يُقرأ من كلّ خلاصةٍ ما يبلغ المدّة المطلوبة كلّها، لا ما يكفي الفحص المعتاد
+        reading = {**src, 'pages_hours': max(hours, src.get('pages_hours', 0)), 'max_pages': CATCH_UP_PAGES, '_per_channel': 50}
         try:
-            items = READERS[src['type']](src)
+            items = READERS[src['type']](reading)
         except Exception as e:
             print(f"✗ {src['id']}: {type(e).__name__}: {str(e)[:200]}")
             out(f"⚠️ «{html.escape(src['name'])}»: تعذّر فحصه الآن.")
@@ -1292,10 +1383,14 @@ def send_recent(hours, dry=False):
             continue
         recent = sorted((it for it in items if it.get('date', '') >= cutoff), key=lambda it: it['date'])
         print(f"✓ {src['id']}: {len(recent)} في آخر {hours_ar(hours)}")
-        total += len(recent)
-        if recent:
-            send_new(cfg, src, recent, (lambda to, t, **k: show(t, **k)) if dry else grp.send)
-    note = f'انتهى: {total} عنصرًا.'
+        if reading.get('_short'):
+            short.append(src['name'])
+        lost = send_new(cfg, src, recent, (lambda to, t, **k: show(t, **k)) if dry else grp.send) if recent else set()
+        total += len(recent) - len(lost)
+        missed += len(lost)
+    note = f'انتهى: {total} عنصرًا.' + (f'\n⚠️ ولم يصل {missed}: رفضها تيليغرام أو لم يردّ.' if missed else '')
+    if short:
+        note += '\nوهذه نشرت أكثر ممّا يُقرأ في مرّة، فالأقدم منها ناقص: ' + '، '.join(short)
     if undated:
         note += ('\nهذه المواقع لا تذكر وقت النشر، فلا يُعرف منها ما نُشر في ساعاتٍ بعينها، '
                  'ويصلك جديدها في الفحص المعتاد كلّ ساعة: ' + '، '.join(undated))
@@ -1320,7 +1415,9 @@ def main():
             print('المجموعة:', 'تعمل' if j.get('ok') else j.get('description'))
             ok = bool(j.get('ok')) and ok
         sys.exit(0 if ok else 1)
-    if args.recent:
+    if args.recent is not None:
+        if not args.recent > 0:
+            ap.error('عدد الساعات يجب أن يكون أكبر من صفر')
         send_recent(args.recent, args.dry)
         return
     run(args)
