@@ -4162,10 +4162,10 @@
    "yt:video:UsMX7ZDxiFI",
    "yt:video:Rszrj6t_RJQ",
    "yt:video:9DiakroU0M0",
+   "yt:video:xH6LsG81-0o",
    "yt:video:MmKEjRt93D4",
    "yt:video:4Vx1DA8wdK8",
    "yt:video:0Daz-eWf4Fc",
-   "yt:video:YI-ATPOQyyU",
    "yt:video:YchNJPsMlVk",
    "yt:video:8lPgeq47ZD0",
    "yt:video:9p-5EgZGQIU",
@@ -5383,6 +5383,7 @@
    "yt:video:-45tkxoe0kQ",
    "yt:video:yW-7MRBBg70",
    "yt:video:OEr98CB1HFA",
+   "yt:video:YI-ATPOQyyU",
    "yt:video:c03jUSZEUCc",
    "yt:video:fF_S-LORiPg",
    "yt:video:UznC0QrvtEU",
@@ -8543,8 +8544,7 @@
    "yt:video:LgrMTrb57zg",
    "yt:video:t1DabfJYFu0",
    "yt:video:FTk8fUleOmk",
-   "yt:video:886pE9z9rIM",
-   "yt:video:jADlIieSzio"
+   "yt:video:886pE9z9rIM"
   ],
   "anime4up": [
    "https://w1.anime4up.rest/?post_type=episode&p=150014",
@@ -10845,9 +10845,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-24T04:18:04",
+ "last_run": "2026-12-24T04:34:30",
  "last_new": {
-  "youtube": "2026-12-24T04:17:34+03:00",
+  "youtube": "2026-12-24T04:34:05+03:00",
   "anime4up": "2026-12-24T02:15:06+03:00",
   "stardima": "2026-12-23T22:08:28+03:00",
   "fitgirl": "2026-12-24T01:14:04+03:00",
@@ -10896,19 +10896,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-24T04:17:34+03:00",
-  "anikoto": "2026-12-24T04:17:34+03:00",
-  "wco": "2026-12-24T04:17:49+03:00",
-  "anime4up": "2026-12-24T04:17:50+03:00",
-  "stardima": "2026-12-24T04:17:54+03:00",
-  "topcinema": "2026-12-24T04:17:57+03:00",
-  "impractical-jokers": "2026-12-24T04:17:58+03:00",
-  "laroza-series": "2026-12-24T04:18:02+03:00",
-  "laroza-movies": "2026-12-24T04:18:03+03:00",
-  "fitgirl": "2026-12-24T04:18:04+03:00",
-  "carateen": "2026-12-24T04:17:53+03:00",
-  "mycima-series": "2026-12-24T04:18:00+03:00",
-  "mycima-movies": "2026-12-24T04:18:00+03:00"
+  "youtube": "2026-12-24T04:34:05+03:00",
+  "anikoto": "2026-12-24T04:34:05+03:00",
+  "wco": "2026-12-24T04:34:15+03:00",
+  "anime4up": "2026-12-24T04:34:16+03:00",
+  "stardima": "2026-12-24T04:34:21+03:00",
+  "topcinema": "2026-12-24T04:34:23+03:00",
+  "impractical-jokers": "2026-12-24T04:34:25+03:00",
+  "laroza-series": "2026-12-24T04:34:28+03:00",
+  "laroza-movies": "2026-12-24T04:34:29+03:00",
+  "fitgirl": "2026-12-24T04:34:30+03:00",
+  "carateen": "2026-12-24T04:34:21+03:00",
+  "mycima-series": "2026-12-24T04:34:26+03:00",
+  "mycima-movies": "2026-12-24T04:34:27+03:00"
  },
  "health": {}
 }
