@@ -2,7 +2,6 @@
  "seen": {
   "anikoto": [
    "https://anikototv.bz/watch/aoki-denshou-welsh-shedar-626fd#9",
-   "https://anikototv.bz/watch/soar-high-isami-1e6b7#11",
    "https://anikototv.bz/watch/the-iceblade-sorcerer-shall-rule-the-world-ii-afe13#12",
    "https://anikototv.bz/watch/grotesqqque-41d18#3",
    "https://anikototv.bz/watch/dragon-ball-super-beerus-353c1#11",
@@ -32,6 +31,7 @@
    "https://anikototv.bz/watch/suikoden-the-anime-b6de9#12",
    "https://anikototv.bz/watch/choujun-choujou-senpai-7b7f4#12",
    "https://anikototv.bz/watch/battle-spirits-re-zekkai-no-ku-f403d#11",
+   "https://anikototv.bz/watch/soar-high-isami-1e6b7#11",
    "https://anikototv.bz/watch/shiotaiou-no-satou-san-ga-ore-ni-dake-amai-20763#12",
    "https://anikototv.bz/watch/xenosaga-the-animation-b3e47#12",
    "https://anikototv.bz/watch/mahou-shoujo-ikusei-keikaku-restart-4afdc#12",
@@ -4153,6 +4153,7 @@
    "yt:video:NwFDonyI-go",
    "yt:video:pOLT585Bxtk",
    "yt:video:i_tmjqbYCmk",
+   "yt:video:xMzTMxLCLtw",
    "yt:video:yIhJ7Jtyp0Y",
    "yt:video:39GNSsQAC0k",
    "yt:video:IY2PwGjlvr8",
@@ -4167,7 +4168,6 @@
    "yt:video:GBsOxNZGWUs",
    "yt:video:arfBXY9zV1c",
    "yt:video:UsMX7ZDxiFI",
-   "yt:video:Rszrj6t_RJQ",
    "yt:video:YchNJPsMlVk",
    "yt:video:8lPgeq47ZD0",
    "yt:video:9p-5EgZGQIU",
@@ -5385,6 +5385,7 @@
    "yt:video:xUZf8xtJ-WE",
    "yt:video:-45tkxoe0kQ",
    "yt:video:yW-7MRBBg70",
+   "yt:video:Rszrj6t_RJQ",
    "yt:video:mPPJAsNCgy4",
    "yt:video:9DiakroU0M0",
    "yt:video:pG7QAAeUUpY",
@@ -8545,10 +8546,11 @@
    "yt:video:ErVXoULuWiI",
    "yt:video:ETCMdQdKUCo",
    "yt:video:ggGtAECzVJI",
-   "yt:video:RcDXxmgyghM",
-   "yt:video:bPwd7XM21u8"
+   "yt:video:RcDXxmgyghM"
   ],
   "anime4up": [
+   "https://animee4up.com/?post_type=episode&p=161606",
+   "https://animee4up.com/?post_type=episode&p=161605",
    "https://animee4up.com/?post_type=episode&p=161604",
    "https://animee4up.com/?post_type=episode&p=161598",
    "https://w1.anime4up.rest/?post_type=episode&p=145869",
@@ -9146,9 +9148,7 @@
    "https://w1.anime4up.rest/?post_type=episode&p=158607",
    "https://w1.anime4up.rest/?post_type=episode&p=158606",
    "https://w1.anime4up.rest/?post_type=episode&p=158605",
-   "https://w1.anime4up.rest/?post_type=episode&p=158604",
-   "https://w1.anime4up.rest/?post_type=episode&p=158603",
-   "https://w1.anime4up.rest/?post_type=episode&p=158602"
+   "https://w1.anime4up.rest/?post_type=episode&p=158604"
   ],
   "mycima-series": [
    "https://mycima.fly/%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9-%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%81%d9%88%d8%a8%d9%8a%d8%a7-%d8%a7%d9%84%d8%ad%d9%84%d9%82%d8%a9-8/",
@@ -10873,10 +10873,10 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-25T04:27:23",
+ "last_run": "2026-12-25T05:28:23",
  "last_new": {
-  "youtube": "2026-12-25T03:03:07+03:00",
-  "anime4up": "2026-12-25T04:04:13+03:00",
+  "youtube": "2026-12-25T05:28:07+03:00",
+  "anime4up": "2026-12-25T05:28:13+03:00",
   "stardima": "2026-12-23T22:08:28+03:00",
   "fitgirl": "2026-12-24T23:59:23+03:00",
   "topcinema": "2026-12-25T01:00:29+03:00",
@@ -10924,19 +10924,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-25T04:27:10+03:00",
-  "anikoto": "2026-12-25T04:27:10+03:00",
-  "wco": "2026-12-25T04:27:12+03:00",
-  "anime4up": "2026-12-25T04:27:13+03:00",
-  "stardima": "2026-12-25T04:27:17+03:00",
-  "topcinema": "2026-12-25T04:27:18+03:00",
-  "impractical-jokers": "2026-12-25T04:27:19+03:00",
-  "laroza-series": "2026-12-25T04:27:22+03:00",
-  "laroza-movies": "2026-12-25T04:27:23+03:00",
-  "fitgirl": "2026-12-25T04:27:23+03:00",
-  "carateen": "2026-12-25T04:27:16+03:00",
-  "mycima-series": "2026-12-25T04:27:20+03:00",
-  "mycima-movies": "2026-12-25T04:27:21+03:00"
+  "youtube": "2026-12-25T05:28:07+03:00",
+  "anikoto": "2026-12-25T05:28:07+03:00",
+  "wco": "2026-12-25T05:28:09+03:00",
+  "anime4up": "2026-12-25T05:28:13+03:00",
+  "stardima": "2026-12-25T05:28:16+03:00",
+  "topcinema": "2026-12-25T05:28:18+03:00",
+  "impractical-jokers": "2026-12-25T05:28:18+03:00",
+  "laroza-series": "2026-12-25T05:28:21+03:00",
+  "laroza-movies": "2026-12-25T05:28:22+03:00",
+  "fitgirl": "2026-12-25T05:28:23+03:00",
+  "carateen": "2026-12-25T05:28:15+03:00",
+  "mycima-series": "2026-12-25T05:28:20+03:00",
+  "mycima-movies": "2026-12-25T05:28:20+03:00"
  },
  "health": {}
 }
