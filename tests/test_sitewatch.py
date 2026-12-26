@@ -394,6 +394,21 @@ class Run(Base):
         self.scan()
         self.assertEqual(len(self.tg.of('sendMessage')), 1)
 
+    def test_a_burst_too_big_to_read_is_said_with_its_hours(self):
+        self.items['anikoto'] = [self.ep(1)]
+        self.scan()
+        kept = sw.READERS['fake']
+
+        def reader(src):
+            if src['id'] == 'anikoto':
+                src['_short'] = '2026-12-24T01:38:00+00:00'
+            return kept(src)
+        sw.READERS = {'fake': reader}
+        self.scan()
+        said = [d['text'] for d in self.tg.of('sendMessage') if 'فلم أقرأ' in d['text']]
+        self.assertEqual(len(said), 1)
+        self.assertRegex(said[0], r'بين \d\d/\d\d \d\d:\d\d و2[34]/12 \d\d:38')
+
     def test_a_silent_loss_is_said_once_and_its_return_too(self):
         self.items['anikoto'] = [self.ep(1)]
         kept, why = sw.READERS['fake'], ['']
@@ -557,7 +572,32 @@ class Readers(Base):
         self.assertNotIn('_short', s)
         s = dict(src, _since=self.ago(24 * 60))
         self.assertEqual(len(sw.read_rss(s)), sw.CATCH_UP_PAGES * 10)
-        self.assertTrue(s['_short'])
+        self.assertTrue(s['_short'] > self.ago(500))
+
+    def test_a_burst_is_read_whole_and_an_old_one_is_not_warned_about(self):
+        self.feed(30, every=0.001)                                   # 300 posts within minutes
+        src = {'id': 'x', 'url': 'https://a.example/feed/', 'pages_hours': 3}
+        s = dict(src, _since=self.ago(1))
+        self.assertEqual(len(sw.read_rss(s)), 300)
+        self.assertNotIn('_short', s)
+        self.feed(90, every=0.001)
+        s = dict(src, _since=self.ago(1))
+        self.assertEqual(len(sw.read_rss(s)), 400)
+        self.assertTrue(s['_short'])                                 # more than is read at once: said
+        s = dict(src, _since=self.ago(0.2))
+        sw.read_rss(s)
+        self.assertNotIn('_short', s)                                # the next check meets the same burst: not said again
+
+    def test_anikoto_counts_every_episode_since_the_last_check(self):
+        def get(url, **k):
+            return Answer(('<div id="list-items">' + ''.join(
+                f'<div class="item"><a class="name" href="https://a.to/watch/{n}/ep-{e}">{n}</a><span class="ep-status sub">{e}</span></div>'
+                for n, e in (('guan', 23), ('new', 4), ('same', 7))) + '</div>').encode())
+        sw.requests.get = get
+        out = sw.read_anikoto({'url': 'https://a.to/', '_known': {'/watch/guan#18', '/watch/guan#19', '/watch/same#7'}})
+        self.assertEqual([i['key'].rsplit('/', 1)[1] for i in out], ['guan#23', 'guan#22', 'guan#21', 'guan#20', 'new#4', 'same#7'])
+        self.assertIn('الحلقات 20–23', sw.fmt_site({'name': 'x'}, out[:4])[0][0])
+        self.assertEqual(out[1]['url'], 'https://a.to/watch/guan/ep-22')
 
     def test_the_end_of_a_feed_is_not_an_error(self):
         self.feed(2)

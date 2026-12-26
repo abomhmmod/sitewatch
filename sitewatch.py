@@ -43,7 +43,7 @@ KEEP_KEYS = 600          # ما يُحفظ من مفاتيح كلّ مصدر
 MAX_SINGLE = 10          # إن زاد جديد يوتيوب على هذا (أو max_single) جُمع كرسائل المواقع
 FAIL_ALERT = 3           # تنبيه بعد هذا العدد من الإخفاقات المتتالية
 MAX_PLAYLISTS = 8        # أقصى عدد أزرار القوائم تحت الفيديو
-CATCH_UP_PAGES = 40      # أقصى ما يُقرأ من صفحات الخلاصة بعد انقطاع، أو في «ما نُشر في آخر…»
+CATCH_UP_PAGES = 40      # أقصى ما يُقرأ من صفحات الخلاصة
 HEALTH = {}              # حال ما لا يُسقط الفحص (اشتراكات يوتيوب، وإذن أزراره): الاسم ← '' إن صلح، أو نصّ التنبيه
 
 
@@ -112,19 +112,20 @@ def rss_page(url):
 def read_rss(src):
     """خلاصة RSS أو Atom. ومعها اختياريًّا:
     pages_hours: تُقرأ صفحات الخلاصة الأقدم (?paged=2…) حتّى تبلغ ما نُشر قبل هذه الساعات، فلا يضيع ما يُنشر دفعةً
-                 واحدة أكثر من صفحة (حتّى max_pages صفحات). فإن كان آخر فحصٍ ناجح (_since) أقدم منها بُلغ ما قبله،
-                 فلا يضيع ما نُشر أثناء انقطاع. وإن لم تكفِ الصفحات كُتب ذلك في src['_short'].
+                 واحدة أكثر من صفحة (حتّى CATCH_UP_PAGES صفحة: نشر WCO أكثر من 100 حلقةٍ في دقائق يوم 2026-12-24).
+                 فإن كان آخر فحصٍ ناجح (_since) أقدم منها بُلغ ما قبله، فلا يضيع ما نُشر أثناء انقطاع. وإن لم تكفِ
+                 الصفحات كُتب في src['_short'] وقت أقدم ما قُرئ، ما لم يكن قبل آخر فحص (فما قبله قُرئ في حينه).
     series_list: صفحةٌ فيها أسماء المسلسلات المطلوبة (مثل قائمة الكرتون في WCO)، فلا يبقى إلّا ما تصنيفه منها.
     extra_urls: خلاصاتٌ أخرى تُضمّ إليها، و{year} فيها السنة الحاليّة (مثل تصنيف «مسلسلات رمضان» لكلّ سنة).
                 والتي لا توجد بعد (404) تُتخطّى."""
     def feed(url):
         out = rss_page(url)
         if src.get('pages_hours'):
-            cutoff, last = datetime.now(timezone.utc) - timedelta(hours=src['pages_hours']), src.get('max_pages', 10)
+            cutoff, last = datetime.now(timezone.utc) - timedelta(hours=src['pages_hours']), src.get('max_pages', CATCH_UP_PAGES)
+            checked = ''
             if src.get('_since'):
-                since = datetime.fromisoformat(src['_since']).astimezone(timezone.utc) - timedelta(hours=1)
-                if since < cutoff:
-                    cutoff, last = since, max(last, CATCH_UP_PAGES)
+                since = datetime.fromisoformat(src['_since']).astimezone(timezone.utc)
+                checked, cutoff = since.isoformat(), min(cutoff, since - timedelta(hours=1))
             cutoff = cutoff.isoformat()
             sep = '&' if '?' in url else '?'
             have = {it['key'] for it in out}
@@ -133,7 +134,8 @@ def read_rss(src):
                 if not dates or min(dates) < cutoff:
                     break
                 if n > last:
-                    src['_short'] = True
+                    if min(dates) > checked:
+                        src['_short'] = min(dates)
                     print(f"    {src.get('id', '')}: قُرئت {last} صفحة ولم تبلغ ما نُشر منذ {cutoff[:16]}")
                     break
                 try:
@@ -170,10 +172,15 @@ def read_rss(src):
 
 
 def read_anikoto(src):
-    """صفحة الفرز في anikoto: كلّ عملٍ بعدد حلقاته المترجمة؛ والجديد حلقةٌ زادت."""
+    """صفحة الفرز في anikoto: كلّ عملٍ بعدد حلقاته المترجمة؛ والجديد حلقةٌ زادت. فإن زادت أكثر من واحدة منذ آخر
+    فحص (_known) عُدّت كلّها، فتُكتب «الحلقات 20–23» لا الأخيرة وحدها."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(get(src['url']).text, 'html.parser')
-    out = []
+    out, before = [], {}
+    for k in src.get('_known') or ():
+        base, _, n = k.rpartition('#')
+        if n.isdigit():
+            before[base] = max(before.get(base, 0), int(n))
     for item in soup.select('#list-items .item'):
         a = item.select_one('a.name')
         sub = item.select_one('.ep-status.sub')
@@ -181,7 +188,12 @@ def read_anikoto(src):
             continue
         base = a['href'].rsplit('/ep-', 1)[0]
         ep = clean(sub.get_text()) if sub else ''
-        out.append({'key': f'{base}#{ep}', 'title': f'{clean(a.get_text())} — الحلقة {ep}' if ep else clean(a.get_text()),
+        name, last = clean(a.get_text()), before.get(same(base))
+        if ep.isdigit() and last and last < int(ep):
+            out += [{'key': f'{base}#{n}', 'title': f'{name} — الحلقة {n}', 'url': f'{base}/ep-{n}'}
+                    for n in range(int(ep), max(last, int(ep) - 100), -1)]
+            continue
+        out.append({'key': f'{base}#{ep}', 'title': f'{name} — الحلقة {ep}' if ep else name,
                     'url': f'{base}/ep-{ep}' if ep.isdigit() else a['href']})
     if not out:         # تغيّر شكل الصفحة: فحصٌ متعذّر، لا «لا جديد»
         raise ValueError('لم أجد أعمالًا في الصفحة')
@@ -1287,7 +1299,9 @@ def run(args):
         if send and state['fail'].get(sid, 0) >= src.get('fail_alert', FAIL_ALERT):
             grp.alert(f"✅ عاد فحص «{html.escape(src['name'])}» يعمل.")
         if send and reading.get('_short') and reading['_since']:
-            grp.alert(f"⚠️ «{html.escape(src['name'])}»: نُشر فيه منذ آخر فحصٍ أكثر ممّا يُقرأ في مرّة، فربّما فاتك بعض القديم منه.")
+            t1, t2 = (datetime.fromisoformat(x).astimezone() for x in (reading['_since'], reading['_short']))
+            grp.alert(f"⚠️ «{html.escape(src['name'])}»: نُشر فيه منذ آخر فحصٍ أكثر ممّا يُقرأ في مرّة، فلم أقرأ ما نُشر فيه "
+                      f"بين {t1:%d/%m %H:%M} و{t2:%d/%m %H:%M}. راجعه في الموقع إن همّك.")
         state['fail'].pop(sid, None)
 
         # العنصر الواحد بعنوانين للموقع (أثناء انتقاله) عنصرٌ واحد
