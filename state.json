@@ -1205,6 +1205,7 @@
    "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-15-episode-26-grown-ups-do-the-silliest-things"
   ],
   "carateen": [
+   "https://carateen.tv/watch/sp/61692463/71692053",
    "https://carateen.tv/watch/sp/61692515/93181049",
    "https://carateen.tv/watch/sp/1195/54796394",
    "https://carateen.tv/watch/sp/61692469/89184006",
@@ -2628,6 +2629,7 @@
    "yt:video:wA7Qc6NfuTg",
    "yt:video:cQXPXkxEcb4",
    "yt:video:UtwtHg0BmPo",
+   "yt:video:k2dcdrTURDI",
    "yt:video:Q5Th9_7u_lI",
    "yt:video:SFJunG4nwvs",
    "yt:video:4TLmvugMe7k",
@@ -2642,7 +2644,6 @@
    "yt:video:tb1J0uzrJbw",
    "yt:video:kQt4m_Col3w",
    "yt:video:mLYU33wkePw",
-   "yt:video:a9Zblt8zMWY",
    "yt:video:6uYOnnz8o0g",
    "yt:video:UWFfmD8n-xA",
    "yt:video:V8KmVtswHpg",
@@ -3095,6 +3096,8 @@
    "yt:video:6DJBExeh94w",
    "yt:video:_NsobjWpIZg",
    "yt:video:2n5h3VFdxSE",
+   "yt:video:QpP1skLvX_8",
+   "yt:video:1yyY0jmKezQ",
    "yt:video:puYQ-VRhVUA",
    "yt:video:o92lFS3BlSg",
    "yt:video:sqVCL9Bef-k",
@@ -3108,8 +3111,6 @@
    "yt:video:RqZj3nxCZF8",
    "yt:video:BIqKTwtmdXU",
    "yt:video:IjqONOx3uHw",
-   "yt:video:ciaUcxgTeyM",
-   "yt:video:cbdlH_p_PXs",
    "yt:video:UuPoIBXOttw",
    "yt:video:_9Jn2j6tcO0",
    "yt:video:565uU9YEP18",
@@ -3637,6 +3638,7 @@
    "yt:video:aus1WO2d7-Y",
    "yt:video:Co_xtD-xvJM",
    "yt:video:aDEJvbS9lvc",
+   "yt:video:4AH25124OMo",
    "yt:video:PrPlltXT8Og",
    "yt:video:arD4MvOSajY",
    "yt:video:WuQqlIR1l88",
@@ -3651,7 +3653,6 @@
    "yt:video:Pf3dQjkW-O0",
    "yt:video:tRGlTBSYpwo",
    "yt:video:KB0w7o6RUXE",
-   "yt:video:EHTo-2kykNU",
    "yt:video:SdfrRDPmgE8",
    "yt:video:E_U-OHaRkYM",
    "yt:video:6B3ilSBRYTk",
@@ -4727,6 +4728,7 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:m9LMBCoTNdM",
    "yt:video:zoOHFepErDo",
    "yt:video:b4JAWREwOsM",
    "yt:video:EZMMw_9lyLU",
@@ -4741,7 +4743,6 @@
    "yt:video:S8MUt9r9ocU",
    "yt:video:Oi-NYeKB6ZE",
    "yt:video:JZPX9zbk1_8",
-   "yt:video:YrddBkjCrDA",
    "yt:video:6tMwLVpYLpc",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
@@ -5406,6 +5407,11 @@
    "yt:video:xUZf8xtJ-WE",
    "yt:video:-45tkxoe0kQ",
    "yt:video:yW-7MRBBg70",
+   "yt:video:a9Zblt8zMWY",
+   "yt:video:ciaUcxgTeyM",
+   "yt:video:cbdlH_p_PXs",
+   "yt:video:EHTo-2kykNU",
+   "yt:video:YrddBkjCrDA",
    "yt:video:YScQsUEa6uA",
    "yt:video:ZmzDHzGmxTM",
    "yt:video:HkrS1r3A26A",
@@ -8562,12 +8568,7 @@
    "yt:video:iL1F8_JIVYo",
    "yt:video:0OqgB8Lnu7I",
    "yt:video:hZFIiRblags",
-   "yt:video:fvlAvKVe1lU",
-   "yt:video:4tw9c0RKQGM",
-   "yt:video:uvsgtdaPvLw",
-   "yt:video:4Q1FG2oyo7A",
-   "yt:video:csKaIIGTJMA",
-   "yt:video:h9fnT9QjEWE"
+   "yt:video:fvlAvKVe1lU"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161757",
@@ -10753,7 +10754,7 @@
   ]
  },
  "fail": {
-  "stardima": 17
+  "stardima": 18
  },
  "groups": {
   "youtube": [
@@ -10952,16 +10953,16 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-28T12:31:53",
+ "last_run": "2026-12-28T13:33:11",
  "last_new": {
-  "youtube": "2026-12-28T12:31:30+03:00",
+  "youtube": "2026-12-28T13:32:49+03:00",
   "anime4up": "2026-12-27T21:48:18+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-28T12:31:53+03:00",
   "topcinema": "2026-12-28T05:23:39+03:00",
   "mycima-movies": "2026-12-20T23:27:02+03:00",
   "wco": "2026-12-28T08:27:01+03:00",
-  "carateen": "2026-12-28T12:31:41+03:00",
+  "carateen": "2026-12-28T13:33:01+03:00",
   "mycima-series": "2026-12-28T00:55:22+03:00",
   "anikoto": "2026-12-27T23:53:47+03:00",
   "laroza-series": "2026-12-27T22:50:21+03:00",
@@ -11003,19 +11004,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-28T12:31:30+03:00",
-  "anikoto": "2026-12-28T12:31:31+03:00",
-  "wco": "2026-12-28T12:31:32+03:00",
-  "anime4up": "2026-12-28T12:31:33+03:00",
+  "youtube": "2026-12-28T13:32:49+03:00",
+  "anikoto": "2026-12-28T13:32:49+03:00",
+  "wco": "2026-12-28T13:32:51+03:00",
+  "anime4up": "2026-12-28T13:32:51+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-28T12:31:44+03:00",
-  "impractical-jokers": "2026-12-28T12:31:45+03:00",
-  "laroza-series": "2026-12-28T12:31:49+03:00",
-  "laroza-movies": "2026-12-28T12:31:49+03:00",
-  "fitgirl": "2026-12-28T12:31:53+03:00",
-  "carateen": "2026-12-28T12:31:41+03:00",
-  "mycima-series": "2026-12-28T12:31:46+03:00",
-  "mycima-movies": "2026-12-28T12:31:47+03:00"
+  "topcinema": "2026-12-28T13:33:03+03:00",
+  "impractical-jokers": "2026-12-28T13:33:04+03:00",
+  "laroza-series": "2026-12-28T13:33:09+03:00",
+  "laroza-movies": "2026-12-28T13:33:10+03:00",
+  "fitgirl": "2026-12-28T13:33:11+03:00",
+  "carateen": "2026-12-28T13:33:01+03:00",
+  "mycima-series": "2026-12-28T13:33:06+03:00",
+  "mycima-movies": "2026-12-28T13:33:07+03:00"
  },
  "health": {}
 }
