@@ -675,6 +675,11 @@
    "https://wcopanel.cizgifilmlerizle.com/the-new-woody-woodpecker-show-season-2-episode-12-teachers-pet-dirty-derby-hooray-for-hollywoody",
    "https://wcopanel.cizgifilmlerizle.com/the-new-woody-woodpecker-show-season-2-episode-11-eenie-meany-out-you-go-stage-fright-gone-fishin",
    "https://wcopanel.cizgifilmlerizle.com/teen-wolf-episode-12-under-my-spell-2",
+   "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-14-episode-10-pontypandy-wonderland-part-2",
+   "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-14-episode-9-pontypandy-wonderland-part-1",
+   "https://wcopanel.cizgifilmlerizle.com/blaze-and-the-monster-machines-season-7-episode-8-paramedic-power",
+   "https://wcopanel.cizgifilmlerizle.com/blaze-and-the-monster-machines-season-7-episode-4-knights-in-sparkling-armor",
+   "https://wcopanel.cizgifilmlerizle.com/lloyd-of-the-flies-episode-38-no-grape-like-home",
    "https://wcopanel.cizgifilmlerizle.com/supercar-episode-20-trapped-in-the-depths",
    "https://wcopanel.cizgifilmlerizle.com/lego-nexo-knights-episode-7-the-maze-of-amazement",
    "https://wcopanel.cizgifilmlerizle.com/blark-and-son-episode-7-a-friendship-so-good-itll-make-you-jealous",
@@ -684,11 +689,6 @@
    "https://wcopanel.cizgifilmlerizle.com/roland-and-rattfink-episode-15-the-great-continental-overland-cross-country-race",
    "https://wcopanel.cizgifilmlerizle.com/we-baby-bears-season-2-episode-29-intergalactic-party-crashers",
    "https://wcopanel.cizgifilmlerizle.com/we-baby-bears-season-2-episode-19-first-day-of-art-school",
-   "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-14-episode-10-pontypandy-wonderland-part-2",
-   "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-14-episode-9-pontypandy-wonderland-part-1",
-   "https://wcopanel.cizgifilmlerizle.com/blaze-and-the-monster-machines-season-7-episode-8-paramedic-power",
-   "https://wcopanel.cizgifilmlerizle.com/blaze-and-the-monster-machines-season-7-episode-4-knights-in-sparkling-armor",
-   "https://wcopanel.cizgifilmlerizle.com/lloyd-of-the-flies-episode-38-no-grape-like-home",
    "https://wcopanel.cizgifilmlerizle.com/team-umizoomi-episode-15-the-elephant-sprinkler",
    "https://wcopanel.cizgifilmlerizle.com/oggy-and-the-cockroaches-season-8-episode-75-copycat",
    "https://wcopanel.cizgifilmlerizle.com/oggy-and-the-cockroaches-season-8-episode-73-dog-day-afternoon",
@@ -10751,7 +10751,7 @@
   ]
  },
  "fail": {
-  "stardima": 10
+  "stardima": 11
  },
  "groups": {
   "youtube": [
@@ -10950,7 +10950,7 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-28T05:23:50",
+ "last_run": "2026-12-28T06:25:10",
  "last_new": {
   "youtube": "2026-12-28T05:23:03+03:00",
   "anime4up": "2026-12-27T21:48:18+03:00",
@@ -11001,19 +11001,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-28T05:23:03+03:00",
-  "anikoto": "2026-12-28T05:23:04+03:00",
-  "wco": "2026-12-28T05:23:18+03:00",
-  "anime4up": "2026-12-28T05:23:19+03:00",
+  "youtube": "2026-12-28T06:24:34+03:00",
+  "anikoto": "2026-12-28T06:24:34+03:00",
+  "wco": "2026-12-28T06:24:51+03:00",
+  "anime4up": "2026-12-28T06:24:52+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-28T05:23:39+03:00",
-  "impractical-jokers": "2026-12-28T05:23:41+03:00",
-  "laroza-series": "2026-12-28T05:23:48+03:00",
-  "laroza-movies": "2026-12-28T05:23:48+03:00",
-  "fitgirl": "2026-12-28T05:23:50+03:00",
-  "carateen": "2026-12-28T05:23:23+03:00",
-  "mycima-series": "2026-12-28T05:23:42+03:00",
-  "mycima-movies": "2026-12-28T05:23:43+03:00"
+  "topcinema": "2026-12-28T06:25:03+03:00",
+  "impractical-jokers": "2026-12-28T06:25:05+03:00",
+  "laroza-series": "2026-12-28T06:25:08+03:00",
+  "laroza-movies": "2026-12-28T06:25:09+03:00",
+  "fitgirl": "2026-12-28T06:25:10+03:00",
+  "carateen": "2026-12-28T06:24:56+03:00",
+  "mycima-series": "2026-12-28T06:25:06+03:00",
+  "mycima-movies": "2026-12-28T06:25:07+03:00"
  },
  "health": {}
 }
