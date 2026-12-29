@@ -4181,6 +4181,7 @@
    "yt:video:NwFDonyI-go",
    "yt:video:pOLT585Bxtk",
    "yt:video:i_tmjqbYCmk",
+   "yt:video:lt3tsVc_6o0",
    "yt:video:VNDnK_ABTkU",
    "yt:video:8vQurDhtfDM",
    "yt:video:u8UGo05ADLw",
@@ -4195,7 +4196,6 @@
    "yt:video:PCWUT7m94mM",
    "yt:video:T7zvQOC-g2k",
    "yt:video:W1pbDuIpPx0",
-   "yt:video:BF9DpheR-S8",
    "yt:video:BnkciJrg3vU",
    "yt:video:YchNJPsMlVk",
    "yt:video:8lPgeq47ZD0",
@@ -5413,6 +5413,7 @@
    "yt:video:wxlFNIhcRSo",
    "yt:video:vsPAqHTVSIo",
    "yt:video:xUZf8xtJ-WE",
+   "yt:video:BF9DpheR-S8",
    "yt:video:qUPxLcm6yOw",
    "yt:video:7qJea4mjS7Q",
    "yt:video:Lb7DaRTANsM",
@@ -8573,8 +8574,7 @@
    "yt:video:kLol83knSQA",
    "yt:video:-98iY1V__Dk",
    "yt:video:kx3lt-hvsEw",
-   "yt:video:z8f_vb_C72I",
-   "yt:video:TtIxFlqcOrQ"
+   "yt:video:z8f_vb_C72I"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161776",
@@ -10726,6 +10726,12 @@
    "t:مسلسل وننسي اللي كان الحلقه 8 الثامنه"
   ],
   "laroza-movies": [
+   "t:مشاهده فيلم القيد 2025 كامل اون لاين hd",
+   "t:مشاهده فيلم حزام 2026 كامل اون لاين hd",
+   "t:مشاهده فيلم رقيه 2025 كامل اون لاين hd",
+   "t:مشاهده فيلم اركالا حلم كلكامش 2026 كامل اون لاين hd",
+   "t:مشاهده فيلم سلمي 2024 كامل اون لاين hd",
+   "t:مشاهده فيلم سطار 2022 كامل اون لاين hd",
    "t:مشاهده فيلم لص بغداد كامل اون لاين hd",
    "t:مشاهده فيلم سفن دوجز 7dogs كامل اون لاين hd",
    "t:مشاهده فيلم الجواهرجي كامل اون لاين hd",
@@ -10790,7 +10796,7 @@
   ]
  },
  "fail": {
-  "stardima": 34
+  "stardima": 35
  },
  "groups": {
   "youtube": [
@@ -10989,9 +10995,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-29T04:46:10",
+ "last_run": "2026-12-29T05:47:18",
  "last_new": {
-  "youtube": "2026-12-29T03:44:47+03:00",
+  "youtube": "2026-12-29T05:46:59+03:00",
   "anime4up": "2026-12-28T19:59:44+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-28T22:05:18+03:00",
@@ -11002,7 +11008,7 @@
   "mycima-series": "2026-12-29T01:10:04+03:00",
   "anikoto": "2026-12-28T22:04:34+03:00",
   "laroza-series": "2026-12-29T04:46:08+03:00",
-  "laroza-movies": "2026-12-28T18:57:55+03:00"
+  "laroza-movies": "2026-12-29T05:47:17+03:00"
  },
  "status_msg": 25,
  "off": [
@@ -11040,19 +11046,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-29T04:45:52+03:00",
-  "anikoto": "2026-12-29T04:45:53+03:00",
-  "wco": "2026-12-29T04:45:54+03:00",
-  "anime4up": "2026-12-29T04:45:54+03:00",
+  "youtube": "2026-12-29T05:46:59+03:00",
+  "anikoto": "2026-12-29T05:46:59+03:00",
+  "wco": "2026-12-29T05:47:01+03:00",
+  "anime4up": "2026-12-29T05:47:01+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-29T04:46:00+03:00",
-  "impractical-jokers": "2026-12-29T04:46:01+03:00",
-  "laroza-series": "2026-12-29T04:46:08+03:00",
-  "laroza-movies": "2026-12-29T04:46:09+03:00",
-  "fitgirl": "2026-12-29T04:46:10+03:00",
-  "carateen": "2026-12-29T04:45:58+03:00",
-  "mycima-series": "2026-12-29T04:46:02+03:00",
-  "mycima-movies": "2026-12-29T04:46:03+03:00"
+  "topcinema": "2026-12-29T05:47:08+03:00",
+  "impractical-jokers": "2026-12-29T05:47:09+03:00",
+  "laroza-series": "2026-12-29T05:47:13+03:00",
+  "laroza-movies": "2026-12-29T05:47:17+03:00",
+  "fitgirl": "2026-12-29T05:47:18+03:00",
+  "carateen": "2026-12-29T05:47:05+03:00",
+  "mycima-series": "2026-12-29T05:47:11+03:00",
+  "mycima-movies": "2026-12-29T05:47:11+03:00"
  },
  "health": {}
 }
