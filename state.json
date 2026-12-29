@@ -1205,6 +1205,7 @@
    "https://wcopanel.cizgifilmlerizle.com/fireman-sam-season-16-episode-15-pink-pollock"
   ],
   "carateen": [
+   "https://carateen.tv/watch/sp/1249981639/94008268",
    "https://carateen.tv/watch/sp/61692504/72842212",
    "https://carateen.tv/watch/sp/61692463/71692053",
    "https://carateen.tv/watch/sp/61692515/93181049",
@@ -3156,6 +3157,7 @@
    "yt:video:df0CRoLImyY",
    "yt:video:M28sd5LAMIw",
    "yt:video:tWoQxmmDr1o",
+   "yt:video:nRzNZW26uAU",
    "yt:video:mxEHgUUtEfg",
    "yt:video:W-Q8F7lhm74",
    "yt:video:qEIiCI_yVPQ",
@@ -3170,7 +3172,6 @@
    "yt:video:WUwfGlD5U0c",
    "yt:video:7saPnxFLcTc",
    "yt:video:cDk7im9mtRU",
-   "yt:video:wlwMwfLogWA",
    "yt:video:ND9h26bTW0w",
    "yt:video:XTeU9y6woOA",
    "yt:video:0Th74XNp25Q",
@@ -3649,6 +3650,7 @@
    "yt:video:aus1WO2d7-Y",
    "yt:video:Co_xtD-xvJM",
    "yt:video:aDEJvbS9lvc",
+   "yt:video:ItdqfRIqekk",
    "yt:video:Jw5f6q7IsH8",
    "yt:video:N4ZwV7hnCJE",
    "yt:video:PvenaG4ZgOo",
@@ -3663,7 +3665,6 @@
    "yt:video:arD4MvOSajY",
    "yt:video:WuQqlIR1l88",
    "yt:video:xv1_4eiqbAc",
-   "yt:video:BQbtVCuhf5s",
    "yt:video:SdfrRDPmgE8",
    "yt:video:E_U-OHaRkYM",
    "yt:video:6B3ilSBRYTk",
@@ -4724,6 +4725,8 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:EZ9wvWMTCdg",
+   "yt:video:LSJtieakxEw",
    "yt:video:Tq_TvtneHSY",
    "yt:video:fY4QpryFJTE",
    "yt:video:04cI1zDcawU",
@@ -4737,8 +4740,6 @@
    "yt:video:nSxliXS7pCA",
    "yt:video:H54wsqLsufc",
    "yt:video:YFxa4ClwMs0",
-   "yt:video:yNsW_YXZoMs",
-   "yt:video:jcBTttkEiHQ",
    "yt:video:6tMwLVpYLpc",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
@@ -5403,6 +5404,10 @@
    "yt:video:wxlFNIhcRSo",
    "yt:video:vsPAqHTVSIo",
    "yt:video:xUZf8xtJ-WE",
+   "yt:video:wlwMwfLogWA",
+   "yt:video:BQbtVCuhf5s",
+   "yt:video:yNsW_YXZoMs",
+   "yt:video:jcBTttkEiHQ",
    "yt:video:jtUqsb31enI",
    "yt:video:GClyvepEfe0",
    "yt:video:OSwbyH_f6rE",
@@ -8575,11 +8580,7 @@
    "yt:video:zspgoJn3j8M",
    "yt:video:C3B-UCj9S80",
    "yt:video:t36bOZlA55U",
-   "yt:video:_xaVK1t8-iM",
-   "yt:video:1NoHNWvANFg",
-   "yt:video:SNNsW-6QKPU",
-   "yt:video:JxJ8-1sFgxU",
-   "yt:video:e1r9BQBqQKI"
+   "yt:video:_xaVK1t8-iM"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161776",
@@ -10801,7 +10802,7 @@
   ]
  },
  "fail": {
-  "stardima": 42
+  "stardima": 43
  },
  "groups": {
   "youtube": [
@@ -10999,16 +11000,16 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-29T12:26:38",
+ "last_run": "2026-12-29T13:28:02",
  "last_new": {
-  "youtube": "2026-12-29T12:26:21+03:00",
+  "youtube": "2026-12-29T13:27:40+03:00",
   "anime4up": "2026-12-28T19:59:44+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-29T12:26:38+03:00",
   "topcinema": "2026-12-29T00:08:42+03:00",
   "mycima-movies": "2026-12-20T23:27:02+03:00",
   "wco": "2026-12-29T01:09:52+03:00",
-  "carateen": "2026-12-28T14:34:24+03:00",
+  "carateen": "2026-12-29T13:27:53+03:00",
   "mycima-series": "2026-12-29T01:10:04+03:00",
   "anikoto": "2026-12-29T06:48:03+03:00",
   "laroza-series": "2026-12-29T04:46:08+03:00",
@@ -11050,19 +11051,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-29T12:26:21+03:00",
-  "anikoto": "2026-12-29T12:26:22+03:00",
-  "wco": "2026-12-29T12:26:24+03:00",
-  "anime4up": "2026-12-29T12:26:24+03:00",
+  "youtube": "2026-12-29T13:27:40+03:00",
+  "anikoto": "2026-12-29T13:27:41+03:00",
+  "wco": "2026-12-29T13:27:42+03:00",
+  "anime4up": "2026-12-29T13:27:43+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-29T12:26:29+03:00",
-  "impractical-jokers": "2026-12-29T12:26:30+03:00",
-  "laroza-series": "2026-12-29T12:26:32+03:00",
-  "laroza-movies": "2026-12-29T12:26:33+03:00",
-  "fitgirl": "2026-12-29T12:26:38+03:00",
-  "carateen": "2026-12-29T12:26:27+03:00",
-  "mycima-series": "2026-12-29T12:26:31+03:00",
-  "mycima-movies": "2026-12-29T12:26:31+03:00"
+  "topcinema": "2026-12-29T13:27:55+03:00",
+  "impractical-jokers": "2026-12-29T13:27:56+03:00",
+  "laroza-series": "2026-12-29T13:28:00+03:00",
+  "laroza-movies": "2026-12-29T13:28:01+03:00",
+  "fitgirl": "2026-12-29T13:28:02+03:00",
+  "carateen": "2026-12-29T13:27:53+03:00",
+  "mycima-series": "2026-12-29T13:27:58+03:00",
+  "mycima-movies": "2026-12-29T13:27:59+03:00"
  },
  "health": {}
 }
