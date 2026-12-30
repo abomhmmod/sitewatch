@@ -3163,6 +3163,7 @@
    "yt:video:df0CRoLImyY",
    "yt:video:M28sd5LAMIw",
    "yt:video:tWoQxmmDr1o",
+   "yt:video:blF7RmRStwI",
    "yt:video:PtFNd5FYdYU",
    "yt:video:nEVaXe57OEo",
    "yt:video:OcZVVjXXRKQ",
@@ -3177,7 +3178,6 @@
    "yt:video:qEIiCI_yVPQ",
    "yt:video:oNesGrFpzM4",
    "yt:video:ukaVYhky828",
-   "yt:video:9XnonZAsO2I",
    "yt:video:ND9h26bTW0w",
    "yt:video:XTeU9y6woOA",
    "yt:video:0Th74XNp25Q",
@@ -4731,6 +4731,7 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:NMLJq7UZp9g",
    "yt:video:vR1mxO1tdec",
    "yt:video:uuOxx5O_2aE",
    "yt:video:V1QZUvuZ8qY",
@@ -4745,7 +4746,6 @@
    "yt:video:61Ab17FkNGY",
    "yt:video:Pq-xcexD0JI",
    "yt:video:-uPvw4hquEM",
-   "yt:video:b1XVvm3Tp60",
    "yt:video:6tMwLVpYLpc",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
@@ -5410,6 +5410,8 @@
    "yt:video:wxlFNIhcRSo",
    "yt:video:vsPAqHTVSIo",
    "yt:video:xUZf8xtJ-WE",
+   "yt:video:9XnonZAsO2I",
+   "yt:video:b1XVvm3Tp60",
    "yt:video:XZu0kHEYSpo",
    "yt:video:LsSbmIG6E70",
    "yt:video:-ikQNDT_Q54",
@@ -8584,9 +8586,7 @@
    "yt:video:GjRk0AtsyoI",
    "yt:video:RDov7M1xG2A",
    "yt:video:3UCx3G9mUcY",
-   "yt:video:jf_G-C9K5kw",
-   "yt:video:miJHLuAZoDk",
-   "yt:video:xeqPNXcq1Pc"
+   "yt:video:jf_G-C9K5kw"
   ],
   "anime4up": [
    "https://w1.anime4up.rest/?post_type=episode&p=146943",
@@ -10818,7 +10818,7 @@
   ]
  },
  "fail": {
-  "stardima": 64
+  "stardima": 65
  },
  "groups": {
   "youtube": [
@@ -11016,9 +11016,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-30T09:49:22",
+ "last_run": "2026-12-30T10:50:24",
  "last_new": {
-  "youtube": "2026-12-30T09:49:09+03:00",
+  "youtube": "2026-12-30T10:50:09+03:00",
   "anime4up": "2026-12-29T22:29:36+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-30T01:34:22+03:00",
@@ -11067,19 +11067,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-30T09:49:09+03:00",
-  "anikoto": "2026-12-30T09:49:10+03:00",
-  "wco": "2026-12-30T09:49:11+03:00",
-  "anime4up": "2026-12-30T09:49:11+03:00",
+  "youtube": "2026-12-30T10:50:09+03:00",
+  "anikoto": "2026-12-30T10:50:09+03:00",
+  "wco": "2026-12-30T10:50:10+03:00",
+  "anime4up": "2026-12-30T10:50:11+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-30T09:49:16+03:00",
-  "impractical-jokers": "2026-12-30T09:49:17+03:00",
-  "laroza-series": "2026-12-30T09:49:20+03:00",
-  "laroza-movies": "2026-12-30T09:49:21+03:00",
-  "fitgirl": "2026-12-30T09:49:22+03:00",
-  "carateen": "2026-12-30T09:49:14+03:00",
-  "mycima-series": "2026-12-30T09:49:18+03:00",
-  "mycima-movies": "2026-12-30T09:49:18+03:00"
+  "topcinema": "2026-12-30T10:50:17+03:00",
+  "impractical-jokers": "2026-12-30T10:50:18+03:00",
+  "laroza-series": "2026-12-30T10:50:22+03:00",
+  "laroza-movies": "2026-12-30T10:50:23+03:00",
+  "fitgirl": "2026-12-30T10:50:24+03:00",
+  "carateen": "2026-12-30T10:50:15+03:00",
+  "mycima-series": "2026-12-30T10:50:19+03:00",
+  "mycima-movies": "2026-12-30T10:50:20+03:00"
  },
  "health": {}
 }
