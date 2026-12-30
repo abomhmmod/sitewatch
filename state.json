@@ -2,7 +2,6 @@
  "seen": {
   "anikoto": [
    "https://anikototv.bz/watch/the-guardian-of-daxia-2d496#29",
-   "https://anikototv.bz/watch/the-guardian-of-daxia-2d496#28",
    "https://anikototv.bz/watch/chiikawa-pxt1t#382",
    "https://anikototv.bz/watch/way-of-choices-pchnu#26",
    "https://anikototv.bz/watch/one-piece-odmau#1180",
@@ -32,6 +31,7 @@
    "https://anikototv.bz/watch/the-seven-knights-of-the-marronnier-kingdom-f9130#12",
    "https://anikototv.bz/watch/beyond-time-s-gaze-2nd-season-2d737#27",
    "https://anikototv.bz/watch/magical-sisters-lulutto-lilly-part-2-d08b1#12",
+   "https://anikototv.bz/watch/the-guardian-of-daxia-2d496#28",
    "https://anikototv.bz/watch/case-closed-w8ehk#1225",
    "https://anikototv.bz/watch/my-girlfriend-s-friend-5cc36#12",
    "https://anikototv.bz/watch/ghost-meets-gal-4faa9#14",
@@ -5121,9 +5121,9 @@
    "yt:video:7O_58BklxkU",
    "yt:video:PXJZmA7MYH4",
    "yt:video:iX4oo8j-mjQ",
+   "yt:video:5UTNCNrk3FU",
    "yt:video:v9NqOkulRpE",
    "yt:video:2Ule_pcpjRk",
-   "yt:video:5UTNCNrk3FU",
    "yt:video:zBfCBd2kxyA",
    "yt:video:EIfI-GgXAC0",
    "yt:video:aIQL9yaI618",
@@ -5380,6 +5380,7 @@
    "yt:video:6LVcQ0Nu4S0",
    "yt:video:-l42pQVGJYU",
    "yt:video:Gr0bUX8igtQ",
+   "yt:video:7MzdYOWypbo",
    "yt:video:8zAZGaWLgVw",
    "yt:video:r_RvX6wbgj0",
    "yt:video:aINE78FpwzQ",
@@ -5394,7 +5395,6 @@
    "yt:video:U0Wa9twT1jU",
    "yt:video:O2beT1yt0Vs",
    "yt:video:Q7mXt_cHhBQ",
-   "yt:video:IoICWRuYjiM",
    "yt:video:u6OLtBl5CLI",
    "yt:video:gh47p-bGBlU",
    "yt:video:_5ymy-2SKo0",
@@ -5410,6 +5410,7 @@
    "yt:video:wxlFNIhcRSo",
    "yt:video:vsPAqHTVSIo",
    "yt:video:xUZf8xtJ-WE",
+   "yt:video:IoICWRuYjiM",
    "yt:video:mS0Bvo2Rwo8",
    "yt:video:ha9sgonKGZE",
    "yt:video:E4blu0cuDDc",
@@ -8585,8 +8586,7 @@
    "yt:video:miJHLuAZoDk",
    "yt:video:xeqPNXcq1Pc",
    "yt:video:N5nGfXbGmek",
-   "yt:video:K6NFA0wRVVA",
-   "yt:video:sahLpxiGpek"
+   "yt:video:K6NFA0wRVVA"
   ],
   "anime4up": [
    "https://w1.anime4up.rest/?post_type=episode&p=146943",
@@ -10818,7 +10818,7 @@
   ]
  },
  "fail": {
-  "stardima": 61
+  "stardima": 62
  },
  "groups": {
   "youtube": [
@@ -11016,9 +11016,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2026-12-30T06:52:02",
+ "last_run": "2026-12-30T07:53:06",
  "last_new": {
-  "youtube": "2026-12-30T04:49:25+03:00",
+  "youtube": "2026-12-30T07:52:54+03:00",
   "anime4up": "2026-12-29T22:29:36+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-30T01:34:22+03:00",
@@ -11067,19 +11067,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2026-12-30T06:51:43+03:00",
-  "anikoto": "2026-12-30T06:51:47+03:00",
-  "wco": "2026-12-30T06:51:48+03:00",
-  "anime4up": "2026-12-30T06:51:49+03:00",
+  "youtube": "2026-12-30T07:52:54+03:00",
+  "anikoto": "2026-12-30T07:52:55+03:00",
+  "wco": "2026-12-30T07:52:57+03:00",
+  "anime4up": "2026-12-30T07:52:57+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2026-12-30T06:51:55+03:00",
-  "impractical-jokers": "2026-12-30T06:51:57+03:00",
-  "laroza-series": "2026-12-30T06:52:00+03:00",
-  "laroza-movies": "2026-12-30T06:52:01+03:00",
-  "fitgirl": "2026-12-30T06:52:02+03:00",
-  "carateen": "2026-12-30T06:51:53+03:00",
-  "mycima-series": "2026-12-30T06:51:58+03:00",
-  "mycima-movies": "2026-12-30T06:51:59+03:00"
+  "topcinema": "2026-12-30T07:53:02+03:00",
+  "impractical-jokers": "2026-12-30T07:53:03+03:00",
+  "laroza-series": "2026-12-30T07:53:05+03:00",
+  "laroza-movies": "2026-12-30T07:53:06+03:00",
+  "fitgirl": "2026-12-30T07:53:06+03:00",
+  "carateen": "2026-12-30T07:53:01+03:00",
+  "mycima-series": "2026-12-30T07:53:04+03:00",
+  "mycima-movies": "2026-12-30T07:53:05+03:00"
  },
  "health": {}
 }
