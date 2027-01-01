@@ -3179,6 +3179,7 @@
    "yt:video:df0CRoLImyY",
    "yt:video:M28sd5LAMIw",
    "yt:video:tWoQxmmDr1o",
+   "yt:video:LgMLbWXHPtM",
    "yt:video:cgYdj6dqVBs",
    "yt:video:Mef75dlHATo",
    "yt:video:6G5aHioSC7s",
@@ -3193,7 +3194,6 @@
    "yt:video:KSWJsxDwMiM",
    "yt:video:Jb9vFg6f0ls",
    "yt:video:hX7aKGW4lMg",
-   "yt:video:BsPUyv50RTA",
    "yt:video:ND9h26bTW0w",
    "yt:video:XTeU9y6woOA",
    "yt:video:0Th74XNp25Q",
@@ -4657,6 +4657,7 @@
    "yt:video:aE1OxpT1qMM",
    "yt:video:VRRyaC-_Q0w",
    "yt:video:WVnOMthoRDg",
+   "yt:video:ZkxaR2sx-9Y",
    "yt:video:9Thq7Wf9xu0",
    "yt:video:ItBMtaTBRMs",
    "yt:video:AJ0ERu86bxA",
@@ -4671,7 +4672,6 @@
    "yt:video:VC6yHqGe8Pw",
    "yt:video:Td_dIt5ITxE",
    "yt:video:UIp_HNVFE04",
-   "yt:video:3KmjACzwq_w",
    "yt:video:sJMVbKZuR0Q",
    "yt:video:vfmVLNqYqLU",
    "yt:video:nxN5eQnhyFQ",
@@ -4747,6 +4747,8 @@
    "yt:video:RSIsGomGZcc",
    "yt:video:3lO0Jc1hQnE",
    "yt:video:bIwX4QuL90k",
+   "yt:video:-QNT1tgy07Y",
+   "yt:video:KqF6i0xIucg",
    "yt:video:xzCy8vBSjgE",
    "yt:video:o1bQdlDuubI",
    "yt:video:aumg5UKhGe8",
@@ -4760,8 +4762,6 @@
    "yt:video:aLECed-fm3E",
    "yt:video:bB9SHjfXHsk",
    "yt:video:F_Es5tUTJbc",
-   "yt:video:ufgWmaCqNIY",
-   "yt:video:qQNuEg2v438",
    "yt:video:6tMwLVpYLpc",
    "yt:video:IH68Qi0nZb8",
    "yt:video:Z0Ubfm9CkUo",
@@ -5137,6 +5137,7 @@
    "yt:video:7O_58BklxkU",
    "yt:video:PXJZmA7MYH4",
    "yt:video:iX4oo8j-mjQ",
+   "yt:video:PAn8MBY1_Zk",
    "yt:video:hV-WuHzM-H8",
    "yt:video:mUKdcRa9KwY",
    "yt:video:8L7P1EkKC_Q",
@@ -5151,7 +5152,6 @@
    "yt:video:aIQL9yaI618",
    "yt:video:hjF98_fxcaI",
    "yt:video:Af62gEkXZt8",
-   "yt:video:Aps7DR4rfLA",
    "yt:video:1MU18RCUR-w",
    "yt:video:kbUeL25BUF8",
    "yt:video:2VeiGxWpuho",
@@ -5426,6 +5426,11 @@
    "yt:video:JibNMXXDlFs",
    "yt:video:wxlFNIhcRSo",
    "yt:video:vsPAqHTVSIo",
+   "yt:video:BsPUyv50RTA",
+   "yt:video:3KmjACzwq_w",
+   "yt:video:ufgWmaCqNIY",
+   "yt:video:qQNuEg2v438",
+   "yt:video:Aps7DR4rfLA",
    "yt:video:5nZOMdCsjN0",
    "yt:video:mUuLNoAVgOM",
    "yt:video:3CuHV-cNTDU",
@@ -8597,12 +8602,7 @@
    "yt:video:p0bZnr6lAA4",
    "yt:video:e51ElzF9pEw",
    "yt:video:9ZKbMRhpk0E",
-   "yt:video:UJW9g00cNNs",
-   "yt:video:W5hdbQJjFEI",
-   "yt:video:UtOww1oBRbQ",
-   "yt:video:f-ZqVc6RIcw",
-   "yt:video:qJXpJ0sBkaI",
-   "yt:video:_TF6Oaz4M98"
+   "yt:video:UJW9g00cNNs"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161848",
@@ -10870,7 +10870,7 @@
   ]
  },
  "fail": {
-  "stardima": 116
+  "stardima": 117
  },
  "groups": {
   "youtube": [
@@ -11068,9 +11068,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2027-01-01T11:15:56",
+ "last_run": "2027-01-01T12:16:58",
  "last_new": {
-  "youtube": "2027-01-01T11:15:41+03:00",
+  "youtube": "2027-01-01T12:16:43+03:00",
   "anime4up": "2026-12-31T20:03:28+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2026-12-31T23:25:19+03:00",
@@ -11119,19 +11119,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2027-01-01T11:15:41+03:00",
-  "anikoto": "2027-01-01T11:15:42+03:00",
-  "wco": "2027-01-01T11:15:43+03:00",
-  "anime4up": "2027-01-01T11:15:44+03:00",
+  "youtube": "2027-01-01T12:16:43+03:00",
+  "anikoto": "2027-01-01T12:16:44+03:00",
+  "wco": "2027-01-01T12:16:45+03:00",
+  "anime4up": "2027-01-01T12:16:46+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2027-01-01T11:15:50+03:00",
-  "impractical-jokers": "2027-01-01T11:15:51+03:00",
-  "laroza-series": "2027-01-01T11:15:53+03:00",
-  "laroza-movies": "2027-01-01T11:15:54+03:00",
-  "fitgirl": "2027-01-01T11:15:56+03:00",
-  "carateen": "2027-01-01T11:15:48+03:00",
-  "mycima-series": "2027-01-01T11:15:52+03:00",
-  "mycima-movies": "2027-01-01T11:15:53+03:00"
+  "topcinema": "2027-01-01T12:16:52+03:00",
+  "impractical-jokers": "2027-01-01T12:16:54+03:00",
+  "laroza-series": "2027-01-01T12:16:56+03:00",
+  "laroza-movies": "2027-01-01T12:16:57+03:00",
+  "fitgirl": "2027-01-01T12:16:58+03:00",
+  "carateen": "2027-01-01T12:16:51+03:00",
+  "mycima-series": "2027-01-01T12:16:55+03:00",
+  "mycima-movies": "2027-01-01T12:16:56+03:00"
  },
  "health": {}
 }
