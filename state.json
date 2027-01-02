@@ -2,12 +2,6 @@
  "seen": {
   "anikoto": [
    "https://anikototv.bz/watch/lingwu-continent-bccgl#246",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#245",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#244",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#243",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#242",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#241",
-   "https://anikototv.bz/watch/lingwu-continent-bccgl#240",
    "https://anikototv.bz/watch/soul-land-2-peerless-tang-sect-h1lj2#186",
    "https://anikototv.bz/watch/spiritual-realm-walker-b7e0d#19",
    "https://anikototv.bz/watch/star-gate-e1e60#2",
@@ -37,6 +31,12 @@
    "https://anikototv.bz/watch/koupen-chan-ln1xa#88",
    "https://anikototv.bz/watch/hotaru-no-yomeiri-choitashi-bae19#12",
    "https://anikototv.bz/watch/way-of-choices-pchnu#26",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#245",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#244",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#243",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#242",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#241",
+   "https://anikototv.bz/watch/lingwu-continent-bccgl#240",
    "https://anikototv.bz/watch/lingwu-continent-bccgl#239",
    "https://anikototv.bz/watch/spiritual-realm-walker-b7e0d#18",
    "https://anikototv.bz/watch/spiritual-realm-walker-b7e0d#17",
@@ -1206,8 +1206,8 @@
   ],
   "carateen": [
    "https://carateen.tv/watch/sp/1833967593/39620851",
-   "https://carateen.tv/watch/sp/1506266853/34881355",
    "https://carateen.tv/watch/sp/1506266853/45381640",
+   "https://carateen.tv/watch/sp/1506266853/34881355",
    "https://carateen.tv/watch/sp/61692499/40400989",
    "https://carateen.tv/watch/sp/1249981639/94008268",
    "https://carateen.tv/watch/sp/61692504/72842212",
@@ -1304,8 +1304,8 @@
    "https://carateen.tv/watch/sp/61692496/74741105"
   ],
   "topcinema": [
-   "https://topcineema.cc/?p=271753",
    "https://topcineema.cc/?p=247636",
+   "https://topcineema.cc/?p=271753",
    "https://topcineema.cc/?p=271751",
    "https://topcineema.cc/?p=271744",
    "https://topcineema.cc/?p=271746",
@@ -3223,6 +3223,7 @@
    "yt:video:5VgKVKeL0PQ",
    "yt:video:QnvftORoSlc",
    "yt:video:bANxTHV3WAA",
+   "yt:video:6B40FrfQKXs",
    "yt:video:uM6RLlZWOO0",
    "yt:video:gQ22POeUAIg",
    "yt:video:R5h7j7XQKFQ",
@@ -3237,7 +3238,6 @@
    "yt:video:ZXQgxkvo9jI",
    "yt:video:WwuGxsIOOoM",
    "yt:video:zzIgAinwwhE",
-   "yt:video:G69N66Ed0HM",
    "yt:video:B819XDtnE4w",
    "yt:video:rditUWnew5A",
    "yt:video:rPEgQ6saw7Q",
@@ -3731,6 +3731,7 @@
    "yt:video:q8GIhzN8x1M",
    "yt:video:RsGmIO_zmxY",
    "yt:video:T_mYCnfZi88",
+   "yt:video:NdvBrhBJmTE",
    "yt:video:93r2yo8zYy0",
    "yt:video:d-4MjCGwRUA",
    "yt:video:STYL5qRlThY",
@@ -3745,7 +3746,6 @@
    "yt:video:RczoOeJIpfA",
    "yt:video:97HzpG5I3Iw",
    "yt:video:HwlP3Yc_Vmg",
-   "yt:video:CHnr_MDGLcQ",
    "yt:video:ElVSJc7ya7c",
    "yt:video:Wt1upLNFeDg",
    "yt:video:OshGmNgfoIs",
@@ -5440,6 +5440,8 @@
    "yt:video:gvXMsuqJFYA",
    "yt:video:JibNMXXDlFs",
    "yt:video:wxlFNIhcRSo",
+   "yt:video:G69N66Ed0HM",
+   "yt:video:CHnr_MDGLcQ",
    "yt:video:podpWGd69zM",
    "yt:video:sWr8CUNdiY8",
    "yt:video:_WHs6ZGNRsY",
@@ -8614,9 +8616,7 @@
    "yt:video:QNfKMCECQXU",
    "yt:video:QaplekAYa1U",
    "yt:video:KvyCiXKTFdE",
-   "yt:video:FcEc58KJBBk",
-   "yt:video:RZ3QhFM5IEI",
-   "yt:video:H7j8cIqo5Vw"
+   "yt:video:FcEc58KJBBk"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161959",
@@ -10885,7 +10885,7 @@
   ]
  },
  "fail": {
-  "stardima": 134
+  "stardima": 135
  },
  "groups": {
   "youtube": [
@@ -11083,9 +11083,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2027-01-02T03:52:13",
+ "last_run": "2027-01-02T04:53:20",
  "last_new": {
-  "youtube": "2027-01-02T03:51:50+03:00",
+  "youtube": "2027-01-02T04:53:07+03:00",
   "anime4up": "2027-01-01T19:25:37+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2027-01-02T03:52:13+03:00",
@@ -11134,19 +11134,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2027-01-02T03:51:50+03:00",
-  "anikoto": "2027-01-02T03:51:53+03:00",
-  "wco": "2027-01-02T03:51:55+03:00",
-  "anime4up": "2027-01-02T03:51:56+03:00",
+  "youtube": "2027-01-02T04:53:07+03:00",
+  "anikoto": "2027-01-02T04:53:07+03:00",
+  "wco": "2027-01-02T04:53:08+03:00",
+  "anime4up": "2027-01-02T04:53:09+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2027-01-02T03:52:01+03:00",
-  "impractical-jokers": "2027-01-02T03:52:02+03:00",
-  "laroza-series": "2027-01-02T03:52:05+03:00",
-  "laroza-movies": "2027-01-02T03:52:06+03:00",
-  "fitgirl": "2027-01-02T03:52:13+03:00",
-  "carateen": "2027-01-02T03:51:59+03:00",
-  "mycima-series": "2027-01-02T03:52:04+03:00",
-  "mycima-movies": "2027-01-02T03:52:04+03:00"
+  "topcinema": "2027-01-02T04:53:15+03:00",
+  "impractical-jokers": "2027-01-02T04:53:17+03:00",
+  "laroza-series": "2027-01-02T04:53:19+03:00",
+  "laroza-movies": "2027-01-02T04:53:20+03:00",
+  "fitgirl": "2027-01-02T04:53:20+03:00",
+  "carateen": "2027-01-02T04:53:14+03:00",
+  "mycima-series": "2027-01-02T04:53:18+03:00",
+  "mycima-movies": "2027-01-02T04:53:19+03:00"
  },
  "health": {}
 }
