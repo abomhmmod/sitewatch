@@ -1,6 +1,7 @@
 {
  "seen": {
   "anikoto": [
+   "https://anikototv.bz/watch/don-t-touch-kotesashi-km6ll#12",
    "https://anikototv.bz/watch/lingwu-continent-bccgl#246",
    "https://anikototv.bz/watch/soul-land-2-peerless-tang-sect-h1lj2#186",
    "https://anikototv.bz/watch/spiritual-realm-walker-b7e0d#19",
@@ -274,7 +275,6 @@
    "https://anikototv.bz/watch/ghost-meets-gal-4faa9#14",
    "https://anikototv.bz/watch/huowang-34276#6",
    "https://anikototv.bz/watch/the-vermilion-mask-cc670#12",
-   "https://anikototv.bz/watch/don-t-touch-kotesashi-km6ll#12",
    "https://anikototv.bz/watch/rilakkuma-qvmgp#38",
    "https://anikototv.bz/watch/spiritual-realm-walker-b7e0d#8",
    "https://anikototv.bz/watch/a-good-day-to-ascend-f2029#26",
@@ -4208,6 +4208,7 @@
    "yt:video:NwFDonyI-go",
    "yt:video:pOLT585Bxtk",
    "yt:video:i_tmjqbYCmk",
+   "yt:video:v3S_8TxkyQg",
    "yt:video:QjEVXy3ftT8",
    "yt:video:5UYTpUSfA7s",
    "yt:video:fWQMgpf3_tI",
@@ -4222,7 +4223,6 @@
    "yt:video:VUE6pWwy1cs",
    "yt:video:k38Ea3D8uSY",
    "yt:video:oAyOkQmA_tg",
-   "yt:video:AVhuZVC-DH0",
    "yt:video:BnkciJrg3vU",
    "yt:video:YchNJPsMlVk",
    "yt:video:8lPgeq47ZD0",
@@ -4266,6 +4266,7 @@
    "yt:video:9RKGn2cWsuU",
    "yt:video:IA9lW02Cl44",
    "yt:video:LxlAniVYj70",
+   "yt:video:m50Z1857LE4",
    "yt:video:fbK204qeiks",
    "yt:video:5aEoUYZ5Jvk",
    "yt:video:r0SVxYT5B3c",
@@ -4280,7 +4281,6 @@
    "yt:video:8s6UA1MacZU",
    "yt:video:vJR94n3U7Qw",
    "yt:video:4Y_T4LA8rZM",
-   "yt:video:Tjj3KNfD5v4",
    "yt:video:zCkhbf-C5VI",
    "yt:video:67ZlIWJxsnk",
    "yt:video:5AUS0uo8l2Q",
@@ -5440,6 +5440,8 @@
    "yt:video:gvXMsuqJFYA",
    "yt:video:JibNMXXDlFs",
    "yt:video:wxlFNIhcRSo",
+   "yt:video:AVhuZVC-DH0",
+   "yt:video:Tjj3KNfD5v4",
    "yt:video:G69N66Ed0HM",
    "yt:video:CHnr_MDGLcQ",
    "yt:video:podpWGd69zM",
@@ -8614,9 +8616,7 @@
    "yt:video:hSrUgENpuxA",
    "yt:video:Lq3_XAhkI6k",
    "yt:video:QNfKMCECQXU",
-   "yt:video:QaplekAYa1U",
-   "yt:video:KvyCiXKTFdE",
-   "yt:video:FcEc58KJBBk"
+   "yt:video:QaplekAYa1U"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161959",
@@ -10885,7 +10885,7 @@
   ]
  },
  "fail": {
-  "stardima": 135
+  "stardima": 136
  },
  "groups": {
   "youtube": [
@@ -11083,9 +11083,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2027-01-02T04:53:20",
+ "last_run": "2027-01-02T05:54:08",
  "last_new": {
-  "youtube": "2027-01-02T04:53:07+03:00",
+  "youtube": "2027-01-02T05:53:58+03:00",
   "anime4up": "2027-01-01T19:25:37+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2027-01-02T03:52:13+03:00",
@@ -11134,19 +11134,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2027-01-02T04:53:07+03:00",
-  "anikoto": "2027-01-02T04:53:07+03:00",
-  "wco": "2027-01-02T04:53:08+03:00",
-  "anime4up": "2027-01-02T04:53:09+03:00",
+  "youtube": "2027-01-02T05:53:58+03:00",
+  "anikoto": "2027-01-02T05:53:58+03:00",
+  "wco": "2027-01-02T05:53:59+03:00",
+  "anime4up": "2027-01-02T05:54:00+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2027-01-02T04:53:15+03:00",
-  "impractical-jokers": "2027-01-02T04:53:17+03:00",
-  "laroza-series": "2027-01-02T04:53:19+03:00",
-  "laroza-movies": "2027-01-02T04:53:20+03:00",
-  "fitgirl": "2027-01-02T04:53:20+03:00",
-  "carateen": "2027-01-02T04:53:14+03:00",
-  "mycima-series": "2027-01-02T04:53:18+03:00",
-  "mycima-movies": "2027-01-02T04:53:19+03:00"
+  "topcinema": "2027-01-02T05:54:04+03:00",
+  "impractical-jokers": "2027-01-02T05:54:05+03:00",
+  "laroza-series": "2027-01-02T05:54:07+03:00",
+  "laroza-movies": "2027-01-02T05:54:07+03:00",
+  "fitgirl": "2027-01-02T05:54:08+03:00",
+  "carateen": "2027-01-02T05:54:03+03:00",
+  "mycima-series": "2027-01-02T05:54:06+03:00",
+  "mycima-movies": "2027-01-02T05:54:06+03:00"
  },
  "health": {}
 }
