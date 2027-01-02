@@ -2878,6 +2878,7 @@
    "yt:video:0y7C3A_H3y8",
    "yt:video:wF5oa7DuvpY",
    "yt:video:P3_fzqE-DiA",
+   "yt:video:setWkI9RsMo",
    "yt:video:zdC35Tw_T-w",
    "yt:video:sd_qHGsap0w",
    "yt:video:v0Y2IuaZQHI",
@@ -2886,7 +2887,6 @@
    "yt:video:JLgHZlmXA5Q",
    "yt:video:vMsttkGC5eM",
    "yt:video:apQI9KBxqmM",
-   "yt:video:rb-0H5UjUqA",
    "yt:video:JFs6KkdMZ8M",
    "yt:video:yf9GjCIX-cU",
    "yt:video:dog8z4AhxDU",
@@ -5440,6 +5440,7 @@
    "yt:video:gvXMsuqJFYA",
    "yt:video:JibNMXXDlFs",
    "yt:video:wxlFNIhcRSo",
+   "yt:video:rb-0H5UjUqA",
    "yt:video:GVs6dscmsz8",
    "yt:video:AVhuZVC-DH0",
    "yt:video:Tjj3KNfD5v4",
@@ -8615,8 +8616,7 @@
    "yt:video:jVZ5jyIxuMM",
    "yt:video:hSrUgENpuxA",
    "yt:video:Lq3_XAhkI6k",
-   "yt:video:QNfKMCECQXU",
-   "yt:video:QaplekAYa1U"
+   "yt:video:QNfKMCECQXU"
   ],
   "anime4up": [
    "https://animee4up.com/?post_type=episode&p=161959",
@@ -10885,7 +10885,7 @@
   ]
  },
  "fail": {
-  "stardima": 137
+  "stardima": 138
  },
  "groups": {
   "youtube": [
@@ -11083,9 +11083,9 @@
    "UCzfPgw5WN9bvMiBz-JJYVyw"
   ]
  },
- "last_run": "2027-01-02T06:55:17",
+ "last_run": "2027-01-02T07:56:07",
  "last_new": {
-  "youtube": "2027-01-02T05:53:58+03:00",
+  "youtube": "2027-01-02T07:55:55+03:00",
   "anime4up": "2027-01-01T19:25:37+03:00",
   "stardima": "2026-12-27T18:41:57+03:00",
   "fitgirl": "2027-01-02T03:52:13+03:00",
@@ -11134,19 +11134,19 @@
  },
  "status_chat": "-1003928536381",
  "checked": {
-  "youtube": "2027-01-02T06:55:02+03:00",
-  "anikoto": "2027-01-02T06:55:03+03:00",
-  "wco": "2027-01-02T06:55:04+03:00",
-  "anime4up": "2027-01-02T06:55:04+03:00",
+  "youtube": "2027-01-02T07:55:55+03:00",
+  "anikoto": "2027-01-02T07:55:55+03:00",
+  "wco": "2027-01-02T07:55:57+03:00",
+  "anime4up": "2027-01-02T07:55:57+03:00",
   "stardima": "2026-12-27T20:46:55+03:00",
-  "topcinema": "2027-01-02T06:55:11+03:00",
-  "impractical-jokers": "2027-01-02T06:55:12+03:00",
-  "laroza-series": "2027-01-02T06:55:15+03:00",
-  "laroza-movies": "2027-01-02T06:55:16+03:00",
-  "fitgirl": "2027-01-02T06:55:17+03:00",
-  "carateen": "2027-01-02T06:55:10+03:00",
-  "mycima-series": "2027-01-02T06:55:14+03:00",
-  "mycima-movies": "2027-01-02T06:55:15+03:00"
+  "topcinema": "2027-01-02T07:56:02+03:00",
+  "impractical-jokers": "2027-01-02T07:56:03+03:00",
+  "laroza-series": "2027-01-02T07:56:06+03:00",
+  "laroza-movies": "2027-01-02T07:56:06+03:00",
+  "fitgirl": "2027-01-02T07:56:07+03:00",
+  "carateen": "2027-01-02T07:56:01+03:00",
+  "mycima-series": "2027-01-02T07:56:05+03:00",
+  "mycima-movies": "2027-01-02T07:56:05+03:00"
  },
  "health": {}
 }
